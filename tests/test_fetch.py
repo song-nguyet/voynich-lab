@@ -1,0 +1,114 @@
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.fetch import (
+    HashMismatchError,
+    download,
+    fetch_sources,
+    load_manifest,
+    main,
+    save_manifest,
+    sha256_file,
+    upsert_entry,
+)
+
+
+class FetchTests(unittest.TestCase):
+    def test_sha256_file_known_bytes(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "hello.txt"
+            p.write_bytes(b"hello\n")
+            self.assertEqual(
+                sha256_file(p),
+                hashlib.sha256(b"hello\n").hexdigest(),
+            )
+
+    def test_download_file_uri(self):
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "hello.txt"
+            src.write_bytes(b"hello\n")
+            dest = Path(td) / "copy.txt"
+            entry = download(src.as_uri(), dest)
+            self.assertEqual(entry["bytes"], 6)
+            self.assertEqual(entry["sha256"], hashlib.sha256(b"hello\n").hexdigest())
+            self.assertEqual(dest.read_bytes(), b"hello\n")
+
+    def test_manifest_roundtrip(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "manifest.json"
+            manifest = {"schema_version": "voynich-manifest/1.0", "sources": []}
+            save_manifest(path, manifest)
+            self.assertEqual(load_manifest(path), manifest)
+
+    def test_upsert_entry_replaces_same_id(self):
+        manifest = {"schema_version": "voynich-manifest/1.0", "sources": [{"id": "a", "sha256": "1"}]}
+        manifest = upsert_entry(manifest, {"id": "a", "sha256": "2"})
+        self.assertEqual(len(manifest["sources"]), 1)
+        self.assertEqual(manifest["sources"][0]["sha256"], "2")
+
+    def test_fetch_sources_records_error_when_allow_fail(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            manifest_path = td / "manifest.json"
+            sources = [{"id": "missing", "url": (td / "nope.txt").as_uri(), "path": "raw/nope.txt"}]
+            manifest = fetch_sources(sources, td / "raw", manifest_path, allow_fail=True)
+            self.assertEqual(manifest["sources"][0]["status"], "error")
+            self.assertIn("error", manifest["sources"][0])
+
+    def test_fetch_sources_raises_without_allow_fail(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            sources = [{"id": "missing", "url": (td / "nope.txt").as_uri(), "path": "raw/nope.txt"}]
+            with self.assertRaises(FileNotFoundError):
+                fetch_sources(sources, td / "raw", td / "manifest.json", allow_fail=False)
+
+    def test_hash_mismatch_detected(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            src = td / "hello.txt"
+            src.write_bytes(b"one")
+            dest = td / "raw" / "hello.txt"
+            sources = [{"id": "hello", "url": src.as_uri(), "path": "raw/hello.txt"}]
+            manifest = fetch_sources(sources, td / "raw", td / "manifest.json")
+            src.write_bytes(b"two")
+            with self.assertRaises(HashMismatchError):
+                fetch_sources(sources, td / "raw", td / "manifest.json", allow_fail=False)
+
+    def test_main_fetches_configured_sources(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            src = td / "hello.txt"
+            src.write_bytes(b"hi\n")
+            sources_path = td / "sources.json"
+            sources_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": "voynich-sources/1.0",
+                        "sources": [
+                            {
+                                "id": "hello",
+                                "kind": "test",
+                                "url": src.as_uri(),
+                                "path": "hello.txt",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            rc = main(
+                [
+                    "--sources",
+                    str(sources_path),
+                    "--raw-dir",
+                    str(td / "raw"),
+                    "--manifest",
+                    str(td / "manifest.json"),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            manifest = load_manifest(td / "manifest.json")
+            self.assertEqual(manifest["sources"][0]["status"], "ok")

@@ -1,0 +1,12 @@
+{
+  "schema_version": "voynich-sources/1.0",
+  "sources": [
+    {"id": "zl3b", "kind": "transcription", "url": "https://www.voynich.nu/data/ZL3b-n.txt", "path": "transcriptions/ZL3b-n.txt"},
+    {"id": "it2a", "kind": "transcription", "url": "https://www.voynich.nu/data/IT2a-n.txt", "path": "transcriptions/IT2a-n.txt"},
+    {"id": "rf1b", "kind": "transcription", "url": "https://www.voynich.nu/data/RF1b-er.txt", "path": "transcriptions/RF1b-er.txt"},
+    {"id": "cd2a", "kind": "transcription", "url": "https://www.voynich.nu/data/CD2a-n.txt", "path": "transcriptions/CD2a-n.txt"},
+    {"id": "gc2a", "kind": "transcription", "url": "https://www.voynich.nu/data/GC2a-n.txt", "path": "transcriptions/GC2a-n.txt"},
+    {"id": "voynich_pdf", "kind": "image_archive", "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Voynich_Manuscript.pdf", "path": "images/Voynich_Manuscript.pdf"},
+    {"id": "yale_manifest", "kind": "metadata", "url": "https://collections.library.yale.edu/manifests/2002046", "path": "metadata/yale_2002046.json"}
+  ]
+}
