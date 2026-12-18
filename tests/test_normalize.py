@@ -147,6 +147,25 @@ class NormalizeTests(unittest.TestCase):
             back = read_token_csv(path)
             self.assertEqual([r.currier for r in back], ["A", "B"])
 
+    def test_currier_hand_from_page_vars_and_roundtrip(self):
+        sample = (
+            "#=IVTFF Eva- 2.0 M 5\n"
+            "<f1r> <! $L=A $H=1 $C=1>\n"
+            "<f1r.1,@P0> alpha\n"
+            "<f1v> <! $L=B $H=2 $C=X>\n"
+            "<f1v.1,@P0> beta\n"
+        )
+        t = parse_ivtff(sample, source="sample")
+        records = list(iter_token_records(t, "sample"))
+        self.assertEqual([r.currier_hand for r in records], ["1", "X"])
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "tokens.csv"
+            write_token_csv(records, path)
+            header = path.read_text(encoding="utf-8").splitlines()[0]
+            self.assertIn("currier_hand", header)
+            back = read_token_csv(path)
+            self.assertEqual([r.currier_hand for r in back], ["1", "X"])
+
     def test_iter_and_csv_roundtrip(self):
         t = parse_ivtff(SAMPLE, source="sample")
         records = list(iter_token_records(t, "sample"))

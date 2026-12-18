@@ -23,15 +23,31 @@ def shannon_entropy(counts: Mapping[str, int]) -> float:
 
 def entropy_glyph_conditional(tokens: Iterable[str]) -> float:
     """Conditional glyph entropy H(next | previous) within tokens, in bits."""
-    pair_counts: Counter[tuple[str, str]] = Counter()
-    previous_counts: Counter[str] = Counter()
-    for token in tokens:
-        for left, right in zip(token, token[1:]):
-            pair_counts[(left, right)] += 1
-            previous_counts[left] += 1
+    token_list = list(tokens)
+    if not token_list:
+        return 0.0
+    separator = "\x00"
+    if any(separator in token for token in token_list):
+        pair_counts: Counter[tuple[str, str]] = Counter()
+        for token in token_list:
+            for left, right in zip(token, token[1:]):
+                pair_counts[(left, right)] += 1
+    else:
+        text = separator.join(token_list)
+        pair_counts = Counter(zip(text, text[1:]))
+        pair_counts = Counter(
+            {
+                pair: count
+                for pair, count in pair_counts.items()
+                if pair[0] != separator and pair[1] != separator
+            }
+        )
     total = sum(pair_counts.values())
     if total == 0:
         return 0.0
+    previous_counts: Counter[str] = Counter()
+    for (left, _right), count in pair_counts.items():
+        previous_counts[left] += count
     entropy = 0.0
     for (left, _right), count in pair_counts.items():
         joint = count / total
@@ -59,6 +75,49 @@ def js_divergence(
         if q > 0:
             divergence += 0.5 * q * math.log2(q / mean)
     return divergence
+
+
+def kl_divergence(
+    counts_a: Mapping[str, int],
+    counts_b: Mapping[str, int],
+    smoothing: float = 1e-9,
+) -> float:
+    """Kullback-Leibler divergence D_KL(A || B) in bits with smoothing."""
+    total_a = sum(count for count in counts_a.values() if count > 0)
+    total_b = sum(count for count in counts_b.values() if count > 0)
+    if total_a == 0 or total_b == 0:
+        return 0.0
+    keys = set(counts_a) | set(counts_b)
+    size = len(keys)
+    if size == 0:
+        return 0.0
+    eps = max(0.0, float(smoothing))
+    denom_a = total_a + eps * size
+    denom_b = total_b + eps * size
+    divergence = 0.0
+    for key in keys:
+        p = (max(0, counts_a.get(key, 0)) + eps) / denom_a
+        q = (max(0, counts_b.get(key, 0)) + eps) / denom_b
+        if p > 0.0 and q > 0.0:
+            divergence += p * math.log2(p / q)
+    return max(0.0, divergence)
+
+
+def benjamini_hochberg(p_values: Sequence[float]) -> list[float]:
+    """Benjamini-Hochberg FDR-adjusted q-values, in input order."""
+    values = [float(value) for value in p_values]
+    count = len(values)
+    if count == 0:
+        return []
+    order = sorted(range(count), key=lambda index: values[index])
+    adjusted = [0.0] * count
+    running = 1.0
+    for rank in range(count, 0, -1):
+        index = order[rank - 1]
+        candidate = values[index] * count / rank
+        running = min(running, candidate)
+        adjusted[index] = min(1.0, max(0.0, running))
+    return adjusted
 
 
 def index_of_coincidence(text: str) -> float:
@@ -139,14 +198,15 @@ def _token_metrics(tokens: Sequence[str]) -> dict[str, object]:
 def subset_summaries(
     records: Sequence[TokenRecord],
 ) -> dict[str, dict[str, dict[str, object]]]:
-    """Descriptive metrics grouped by section, hand, and Currier language."""
+    """Descriptive metrics grouped by section, hand, Currier language, and Currier hand."""
     groups: dict[str, dict[str, list[str]]] = {
         "section": {},
         "hand": {},
         "currier": {},
+        "currier_hand": {},
     }
     for record in records:
-        for field in ("section", "hand", "currier"):
+        for field in ("section", "hand", "currier", "currier_hand"):
             value = str(getattr(record, field))
             groups[field].setdefault(value, []).append(record.normalized)
     return {
@@ -165,6 +225,7 @@ def baseline_report(records: Sequence[TokenRecord]) -> dict[str, object]:
     section_counts = Counter(record.section for record in records)
     hand_counts = Counter(record.hand for record in records)
     currier_counts = Counter(record.currier for record in records)
+    currier_hand_counts = Counter(record.currier_hand for record in records)
     combined_text = "".join(tokens)
     line_initial = [
         record.normalized for record in records if record.token_index == 0
@@ -205,6 +266,7 @@ def baseline_report(records: Sequence[TokenRecord]) -> dict[str, object]:
         "section_counts": dict(section_counts),
         "hand_counts": dict(hand_counts),
         "currier_counts": dict(currier_counts),
+        "currier_hand_counts": dict(currier_hand_counts),
         "subset_summaries": subset_summaries(records),
         "top_words": [
             [word, count] for word, count in word_counts.most_common(20)

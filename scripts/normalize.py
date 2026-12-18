@@ -32,6 +32,7 @@ TOKEN_CSV_COLUMNS = (
     "hand",
     "alphabet",
     "currier",
+    "currier_hand",
 )
 
 
@@ -58,6 +59,7 @@ class TokenRecord:
     hand: str
     alphabet: str
     currier: str = ""
+    currier_hand: str = ""
 
 
 def _find_bracket_end(text: str, start: int) -> int:
@@ -317,6 +319,7 @@ def iter_token_records(
         section = infer_section(comments)
         page_hand = page.vars.get("$H", "") if page is not None else ""
         page_currier = page.vars.get("$L", "") if page is not None else ""
+        page_currier_hand = page.vars.get("$C", "") if page is not None else ""
         current_hand = hand_state.get(locus.page_id, page_hand)
         token_index = 0
         segments, current_hand = _split_by_hand(locus.raw_text, current_hand)
@@ -337,6 +340,7 @@ def iter_token_records(
                     hand=hand,
                     alphabet=alphabet,
                     currier=page_currier,
+                    currier_hand=page_currier_hand,
                 )
                 token_index += 1
 
@@ -363,6 +367,7 @@ def write_token_csv(records: Iterable[TokenRecord], path: Path) -> None:
                     "hand": record.hand,
                     "alphabet": record.alphabet,
                     "currier": record.currier,
+                    "currier_hand": record.currier_hand,
                 }
             )
 
@@ -387,6 +392,7 @@ def read_token_csv(path: Path) -> list[TokenRecord]:
                     hand=row["hand"],
                     alphabet=row["alphabet"],
                     currier=row.get("currier", ""),
+                    currier_hand=row.get("currier_hand", ""),
                 )
             )
     return records

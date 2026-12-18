@@ -91,6 +91,7 @@ def render_baseline_markdown(report: dict[str, object]) -> str:
     sections = report.get("section_counts", {}) or {}
     hands = report.get("hand_counts", {}) or {}
     currier = report.get("currier_counts", {}) or {}
+    currier_hands = report.get("currier_hand_counts", {}) or {}
     lines.extend(
         _render_counts_section(
             "Sections", sections if isinstance(sections, Mapping) else {}
@@ -104,6 +105,36 @@ def render_baseline_markdown(report: dict[str, object]) -> str:
             "Currier languages", currier if isinstance(currier, Mapping) else {}
         )
     )
+    lines.extend(
+        _render_counts_section(
+            "Currier hands",
+            currier_hands if isinstance(currier_hands, Mapping) else {},
+        )
+    )
+
+    positions = report.get("glyph_position_counts", {})
+    if isinstance(positions, Mapping) and positions:
+        lines.extend(["", "## Glyph positions", ""])
+        lines.extend(
+            [
+                "| Glyph | First | Middle | Last |",
+                "| --- | --- | --- | --- |",
+            ]
+        )
+        ordered = sorted(
+            positions.items(),
+            key=lambda item: (
+                -(sum(item[1].values()) if isinstance(item[1], Mapping) else 0),
+                str(item[0]),
+            ),
+        )
+        for glyph, counts in ordered:
+            if not isinstance(counts, Mapping):
+                continue
+            lines.append(
+                f"| {_escape_md(str(glyph))} | {counts.get('first', 0)} | "
+                f"{counts.get('middle', 0)} | {counts.get('last', 0)} |"
+            )
 
     subsets = report.get("subset_summaries", {})
     if isinstance(subsets, Mapping) and subsets:
@@ -114,7 +145,7 @@ def render_baseline_markdown(report: dict[str, object]) -> str:
                 "| --- | --- | --- | --- | --- | --- |",
             ]
         )
-        for group in ("section", "hand", "currier"):
+        for group in ("section", "hand", "currier", "currier_hand"):
             group_values = subsets.get(group, {})
             if not isinstance(group_values, Mapping):
                 continue

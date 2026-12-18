@@ -27,6 +27,27 @@ class ReportTests(unittest.TestCase):
         self.assertIn("3", text)
         self.assertIn("daiin", text)
 
+    def test_markdown_contains_positions_and_currier_hands(self):
+        report = {
+            "n_tokens": 4,
+            "n_types": 2,
+            "glyph_position_counts": {
+                "a": {"first": 1, "middle": 0, "last": 2},
+                "b": {"first": 0, "middle": 1, "last": 0},
+            },
+            "currier_counts": {"A": 4},
+            "currier_hand_counts": {"1": 4},
+            "subset_summaries": {
+                "currier_hand": {
+                    "1": {"n_tokens": 4, "n_types": 2, "entropy_word": 1.0, "zipf_slope": -0.5}
+                }
+            },
+        }
+        text = render_baseline_markdown(report)
+        self.assertIn("Glyph positions", text)
+        self.assertIn("Currier hands", text)
+        self.assertIn("| currier_hand | 1 |", text)
+
     def test_svg_contains_polyline(self):
         svg = render_zipf_svg({"a": 4, "b": 2, "c": 1})
         self.assertIn("<svg", svg)
