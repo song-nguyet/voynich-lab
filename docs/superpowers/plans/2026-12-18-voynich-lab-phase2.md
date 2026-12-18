@@ -561,7 +561,7 @@ git status --short HYPOTHESES.md
 git log -1 --format=%H -- HYPOTHESES.md
 python3 -m unittest discover -s tests -v
 ```
-Expected: clean HYPOTHESES status, 40-char commit hash, all tests `OK` (count = 81 Phase 1 + new Phase 2 tests; record actual count and wall time).
+Expected: clean HYPOTHESES status, 40-char commit hash, all tests `OK` (count = 82 existing Phase 1 tests including the determinism regression + new Phase 2 tests; record actual count and wall time).
 
 - [ ] **Step 2: Run Phase 2 on real data**
 
