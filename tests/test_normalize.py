@@ -95,6 +95,33 @@ class NormalizeTests(unittest.TestCase):
             ],
         )
 
+    def test_inline_hand_markers_persist_within_page(self):
+        sample = """#=IVTFF Eva- 2.0 M 5
+<f115r> <! $H=@>
+<f115r.1,@P0> <%><@H=2>alpha.beta
+<f115r.2,+P0> gamma.delta
+<f115r.3,+P0> epsilon<@H=3>zeta.eta
+<f115r.4,+P0> theta
+<f116r> <! $H=1>
+<f116r.1,@P0> iota
+"""
+        t = parse_ivtff(sample, source="sample")
+        records = list(iter_token_records(t, "sample"))
+        self.assertEqual(
+            [(r.normalized, r.hand) for r in records],
+            [
+                ("alpha", "2"),
+                ("beta", "2"),
+                ("gamma", "2"),
+                ("delta", "2"),
+                ("epsilon", "2"),
+                ("zeta", "3"),
+                ("eta", "3"),
+                ("theta", "3"),
+                ("iota", "1"),
+            ],
+        )
+
     def test_normalized_preserves_case(self):
         sample = "#=IVTFF v101 2.0 M 1\n<f1r> <! $H=1>\n<f1r.1,@P0> Daiin.CHOL\n"
         t = parse_ivtff(sample, source="sample")

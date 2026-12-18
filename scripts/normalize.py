@@ -286,11 +286,12 @@ def infer_section(comments: tuple[str, ...] | list[str]) -> str:
     return ""
 
 
-def _split_by_hand(raw_text: str, default_hand: str) -> list[tuple[str, str]]:
+def _split_by_hand(
+    raw_text: str, current_hand: str
+) -> tuple[list[tuple[str, str]], str]:
     if not _HAND_TAG_RE.search(raw_text):
-        return [(default_hand, raw_text)]
+        return [(current_hand, raw_text)], current_hand
     segments: list[tuple[str, str]] = []
-    current_hand = default_hand
     position = 0
     for match in _HAND_TAG_RE.finditer(raw_text):
         if match.start() > position:
@@ -299,7 +300,7 @@ def _split_by_hand(raw_text: str, default_hand: str) -> list[tuple[str, str]]:
         position = match.end()
     if position < len(raw_text):
         segments.append((current_hand, raw_text[position:]))
-    return segments
+    return segments, current_hand
 
 
 def iter_token_records(
@@ -307,13 +308,17 @@ def iter_token_records(
 ) -> Iterator[TokenRecord]:
     pages = {page.page_id: page for page in transcription.pages}
     alphabet = transcription.header.get("alphabet", "")
+    hand_state: dict[str, str] = {}
     for locus in transcription.loci:
         page = pages.get(locus.page_id)
         comments = page.comments if page is not None else ()
         section = infer_section(comments)
         page_hand = page.vars.get("$H", "") if page is not None else ""
+        current_hand = hand_state.get(locus.page_id, page_hand)
         token_index = 0
-        for hand, segment in _split_by_hand(locus.raw_text, page_hand):
+        segments, current_hand = _split_by_hand(locus.raw_text, current_hand)
+        hand_state[locus.page_id] = current_hand
+        for hand, segment in segments:
             for token in tokenize_locus(segment):
                 yield TokenRecord(
                     source=source,
