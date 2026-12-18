@@ -13,6 +13,21 @@ from scripts.nulls import (
 TOKENS = ["daiin", "chol", "shol", "qokaiin", "otol", "daiin", "chol", "shol"]
 
 
+class CountingTokens:
+    def __init__(self, items):
+        self._items = items
+        self.reads = 0
+
+    def __len__(self):
+        return len(self._items)
+
+    def __getitem__(self, index):
+        self.reads += 1
+        if self.reads > 500:
+            raise AssertionError("grille_generate read too many cells")
+        return self._items[index]
+
+
 class NullTests(unittest.TestCase):
     def test_shuffle_words_is_permutation_and_deterministic(self):
         a = shuffle_words(TOKENS, seed=1)
@@ -38,3 +53,9 @@ class NullTests(unittest.TestCase):
 
     def test_grille_length(self):
         self.assertEqual(len(grille_generate(TOKENS, seed=1, n=20)), 20)
+
+    def test_grille_generate_does_not_materialize_full_grid(self):
+        tokens = CountingTokens(TOKENS * 50)
+        output = grille_generate(tokens, seed=1, n=20)
+        self.assertEqual(len(output), 20)
+        self.assertLess(tokens.reads, 500)

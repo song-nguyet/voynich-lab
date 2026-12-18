@@ -149,13 +149,18 @@ def fetch_sources(
                 ):
                     raise exc.reason from exc
                 raise
+            prior_sha = (
+                prior.get("sha256") if isinstance(prior, dict) else ""
+            ) or ""
             entry = {
                 "id": source_id,
                 "kind": source.get("kind", ""),
                 "url": source.get("url", ""),
                 "path": str(dest),
-                "sha256": "",
-                "bytes": 0,
+                # Never erase a frozen hash on a failed/skipped fetch: a later
+                # run must still detect that upstream content changed.
+                "sha256": prior_sha,
+                "bytes": int(prior.get("bytes", 0)) if prior_sha else 0,
                 "content_type": "",
                 "retrieved_at": datetime.now(timezone.utc).isoformat(),
                 "status": "error",

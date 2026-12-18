@@ -112,3 +112,22 @@ class FetchTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             manifest = load_manifest(td / "manifest.json")
             self.assertEqual(manifest["sources"][0]["status"], "ok")
+
+    def test_allow_fail_preserves_prior_hash_for_future_mismatch(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            src = td / "hello.txt"
+            src.write_bytes(b"one")
+            sources = [
+                {"id": "hello", "url": src.as_uri(), "path": "hello.txt"}
+            ]
+            fetch_sources(sources, td / "raw", td / "manifest.json")
+            src.write_bytes(b"two")
+            failed = fetch_sources(
+                sources, td / "raw", td / "manifest.json", allow_fail=True
+            )
+            self.assertEqual(failed["sources"][0]["status"], "error")
+            with self.assertRaises(HashMismatchError):
+                fetch_sources(
+                    sources, td / "raw", td / "manifest.json", allow_fail=False
+                )

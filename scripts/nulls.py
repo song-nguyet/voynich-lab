@@ -120,15 +120,11 @@ def grille_generate(
         return []
     rng = random.Random(seed)
     width = max(1, len(tokens))
-    grid = [
-        [tokens[(row * width + column) % len(tokens)] for column in range(width)]
-        for row in range(width)
-    ]
     output: list[str] = []
     for index in range(count):
         row = index % width
         column = rng.randrange(width)
-        token = grid[row][column]
+        token = tokens[(row * width + column) % len(tokens)]
         if not token:
             output.append("a")
             continue
