@@ -1,6 +1,6 @@
 # Voynich Lab Phase 1 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Build a reproducible text-data foundation for Voynich Lab: fetch and hash sources, parse IVTFF 2.0 transcriptions, reconcile multiple transcriptions, compute a descriptive baseline, generate null models, and emit a report.
 
@@ -47,7 +47,7 @@
 - `fetch_sources(sources: list[dict[str, object]], raw_dir: Path, manifest_path: Path, allow_fail: bool = False, force: bool = False) -> dict[str, object]`
 - `class HashMismatchError(RuntimeError)`
 
-- [ ] **Step 1: Initialize repository and write the failing tests**
+- [x] **Step 1: Initialize repository and write the failing tests**
 
 ```bash
 git init
@@ -134,12 +134,12 @@ class FetchTests(unittest.TestCase):
                 fetch_sources(sources, td / "raw", td / "manifest.json", allow_fail=False)
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_fetch -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.fetch'`.
 
-- [ ] **Step 3: Implement `scripts/fetch.py` and config files**
+- [x] **Step 3: Implement `scripts/fetch.py` and config files**
 
 Create `.gitignore`:
 
@@ -179,12 +179,12 @@ Implement:
 - `save_manifest` writes JSON with `indent=2, sort_keys=True` and a trailing newline.
 - `upsert_entry` replaces by `id`, preserving order.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_fetch -v`
 Expected: `OK` (7 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add .gitignore README.md RIGHTS.md requirements.txt data/sources.json data/manifest.json data/raw/.gitkeep scripts/__init__.py scripts/fetch.py tests/__init__.py tests/test_fetch.py tests/fixtures/hello.txt
@@ -206,7 +206,7 @@ git commit -m "feat: bootstrap Voynich Lab data fetcher with hash manifest"
 - `parse_ivtff(text: str, source: str = "<memory>") -> Transcription`
 - `parse_ivtff_file(path: Path) -> Transcription`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 # tests/test_ivtff.py
@@ -271,12 +271,12 @@ class IvtffTests(unittest.TestCase):
             self.assertEqual(len(t.loci), 4)
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_ivtff -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.ivtff'`.
 
-- [ ] **Step 3: Implement `scripts/ivtff.py`**
+- [x] **Step 3: Implement `scripts/ivtff.py`**
 
 Parsing rules:
 - Header line starts `#=IVTFF`; split on whitespace into `format`, `alphabet`, `version`, and optional flags.
@@ -288,12 +288,12 @@ Parsing rules:
 - Unknown lines starting with `<` raise; other unknown lines append to `warnings`.
 - Preserve raw text exactly (do not strip internal markup).
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_ivtff -v`
 Expected: `OK` (4 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/ivtff.py tests/test_ivtff.py tests/fixtures/sample.ivtff
@@ -317,7 +317,7 @@ git commit -m "feat: parse IVTFF 2.0 pages and loci"
 - `write_token_csv(records: Iterable[TokenRecord], path: Path) -> None`
 - `read_token_csv(path: Path) -> list[TokenRecord]`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 # tests/test_normalize.py
@@ -383,12 +383,12 @@ class NormalizeTests(unittest.TestCase):
             self.assertEqual([r.uncertain for r in back], [r.uncertain for r in records])
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_normalize -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.normalize'`.
 
-- [ ] **Step 3: Implement `scripts/normalize.py`**
+- [x] **Step 3: Implement `scripts/normalize.py`**
 
 Rules:
 - Replace `<->` with `.`; remove `<%>` and `<$>`; remove `<...>` tags.
@@ -403,12 +403,12 @@ Rules:
 - `infer_section` lowercases comments and returns the first of `herbal`, `astronomical`, `biological`, `cosmological`, `pharmaceutical`, `recipes` found; else `""`.
 - CSV columns: `source,page,locus,line_no,token_index,raw,normalized,uncertain,illegible,section,hand,alphabet`; booleans as `1`/`0`.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_normalize -v`
 Expected: `OK` (5 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/normalize.py tests/test_normalize.py
@@ -428,7 +428,7 @@ git commit -m "feat: tokenize IVTFF markup and write canonical token CSV"
 - `reconcile_records(primary: Sequence[TokenRecord], replication: Sequence[TokenRecord], allow_cross_alphabet: bool = False) -> dict[str, object]`
 - `write_reconciliation_json(report: dict[str, object], path: Path) -> None`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 # tests/test_reconcile.py
@@ -486,12 +486,12 @@ class ReconcileTests(unittest.TestCase):
             self.assertTrue(path.exists())
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_reconcile -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.reconcile'`.
 
-- [ ] **Step 3: Implement `scripts/reconcile.py`**
+- [x] **Step 3: Implement `scripts/reconcile.py`**
 
 Rules:
 - `levenshtein` uses dynamic programming over sequences of strings.
@@ -499,12 +499,12 @@ Rules:
 - `reconcile_records`: check `alphabet` equality; if not equal and not `allow_cross_alphabet`, raise `ValueError`. Group by `(page, locus)`, sort by `token_index`. Sum distances; count unstable loci. Return keys: `primary_source`, `replication_source`, `n_loci`, `n_tokens_primary`, `n_tokens_replication`, `total_edit_distance`, `normalized_edit_distance`, `exact_match_rate`, `unstable_loci`, `per_page` (dict), `per_locus` (list of dicts with `page`, `locus`, `distance`, `max_len`).
 - `write_reconciliation_json` uses `json.dump(..., indent=2, sort_keys=True)` and trailing newline.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_reconcile -v`
 Expected: `OK` (4 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/reconcile.py tests/test_reconcile.py
@@ -527,7 +527,7 @@ git commit -m "feat: reconcile transcriptions with edit distance"
 - `baseline_report(records: Sequence[TokenRecord]) -> dict[str, object]`
 - `write_baseline_json(report: dict[str, object], path: Path) -> None`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 # tests/test_stats.py
@@ -587,12 +587,12 @@ class StatsTests(unittest.TestCase):
             self.assertTrue(path.exists())
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_stats -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.stats'`.
 
-- [ ] **Step 3: Implement `scripts/stats.py`**
+- [x] **Step 3: Implement `scripts/stats.py`**
 
 Rules:
 - `shannon_entropy` uses base-2 logs over counts; return 0.0 for empty or single symbol.
@@ -603,12 +603,12 @@ Rules:
 - `baseline_report` includes `n_tokens`, `n_types`, `glyph_counts`, `word_counts`, `word_length_histogram`, `entropy_glyph`, `entropy_word`, `index_of_coincidence`, `zipf_slope`, `section_counts`, `hand_counts`, `top_words` (top 20).
 - Use plain dicts/lists so JSON serialization is trivial.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_stats -v`
 Expected: `OK` (6 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/stats.py tests/test_stats.py
@@ -630,7 +630,7 @@ git commit -m "feat: add descriptive Voynich baseline statistics"
 - `self_citation(tokens: Sequence[str], seed: int, copy_prob: float = 0.7, mutate_prob: float = 0.2) -> list[str]`
 - `grille_generate(tokens: Sequence[str], seed: int, n: int | None = None) -> list[str]`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 # tests/test_nulls.py
@@ -676,12 +676,12 @@ class NullTests(unittest.TestCase):
         self.assertEqual(len(grille_generate(TOKENS, seed=1, n=20)), 20)
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_nulls -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.nulls'`.
 
-- [ ] **Step 3: Implement `scripts/nulls.py`**
+- [x] **Step 3: Implement `scripts/nulls.py`**
 
 Rules:
 - Use `random.Random(seed)`; never global random.
@@ -693,12 +693,12 @@ Rules:
 - `grille_generate`: approximate Rugg-style; build a repeated grid of tokens, select a pseudo-random column per row and concatenate a syllable from each selected token; docstring must say "approximation, not exact replication". The test only checks length.
 - All functions return `list[str]`.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_nulls -v`
 Expected: `OK` (5 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/nulls.py tests/test_nulls.py
@@ -717,7 +717,7 @@ git commit -m "feat: add null models and generator approximations"
 - `render_zipf_svg(counts: Mapping[str, int], width: int = 640, height: int = 400) -> str`
 - `write_baseline_report(report: dict[str, object], markdown_path: Path, svg_path: Path) -> None`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 # tests/test_report.py
@@ -767,24 +767,24 @@ class ReportTests(unittest.TestCase):
             self.assertTrue((td / "zipf.svg").exists())
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_report -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.report'`.
 
-- [ ] **Step 3: Implement `scripts/report.py`**
+- [x] **Step 3: Implement `scripts/report.py`**
 
 Rules:
 - Markdown starts with `# Voynich baseline`, includes a table of key metrics, top words, section counts, hand counts.
 - `render_zipf_svg` computes log10 ranks and frequencies, maps to SVG coordinates, returns a string with `<svg>`, `<polyline points="...">`, and axis labels. Handle fewer than 2 points by returning an SVG with a message.
 - `write_baseline_report` writes both files UTF-8 and creates parent dirs.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_report -v`
 Expected: `OK` (3 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/report.py tests/test_report.py
@@ -803,7 +803,7 @@ git commit -m "feat: render baseline report and Zipf SVG"
 - `run_phase1(primary_path: Path, replication_paths: Sequence[Path], out_dir: Path) -> dict[str, object]`
 - `main(argv: Sequence[str] | None = None) -> int`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 # tests/test_pipeline.py
@@ -834,12 +834,12 @@ class PipelineTests(unittest.TestCase):
             self.assertTrue((out / "reconciliation_RF1b-er.json").exists())
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_pipeline -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.pipeline'`.
 
-- [ ] **Step 3: Create fixtures and implement pipeline**
+- [x] **Step 3: Create fixtures and implement pipeline**
 
 Fixtures: copy a small valid IVTFF sample into each of the three files, with at least two pages and three loci. Use the same page/locus structure but vary one token so reconciliation is non-trivial.
 
@@ -876,12 +876,12 @@ clean:
 
 Update `README.md` with the Phase 1 commands and the note that raw data is gitignored.
 
-- [ ] **Step 4: Run all tests**
+- [x] **Step 4: Run all tests**
 
 Run: `python3 -m unittest discover -s tests -v`
 Expected: `OK` (all tests from Tasks 1–8).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/pipeline.py tests/test_pipeline.py tests/fixtures/phase1 Makefile README.md
