@@ -64,7 +64,7 @@ def js_divergence(
     total_b = sum(count for count in counts_b.values() if count > 0)
     if total_a == 0 or total_b == 0:
         return 0.0
-    keys = set(counts_a) | set(counts_b)
+    keys = sorted(set(counts_a) | set(counts_b))
     divergence = 0.0
     for key in keys:
         p = max(0, counts_a.get(key, 0)) / total_a
@@ -87,7 +87,7 @@ def kl_divergence(
     total_b = sum(count for count in counts_b.values() if count > 0)
     if total_a == 0 or total_b == 0:
         return 0.0
-    keys = set(counts_a) | set(counts_b)
+    keys = sorted(set(counts_a) | set(counts_b))
     size = len(keys)
     if size == 0:
         return 0.0

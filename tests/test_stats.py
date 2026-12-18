@@ -1,4 +1,7 @@
 import math
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -75,6 +78,23 @@ class StatsTests(unittest.TestCase):
             adjusted, [0.02, 0.04, 0.04, 0.008], strict=True
         ):
             self.assertAlmostEqual(actual, expected, places=6)
+
+    def test_divergences_deterministic_across_hash_seeds(self):
+        code = (
+            "from scripts.stats import js_divergence, kl_divergence; "
+            "a = {f'k{i}': i + 1 for i in range(60)}; "
+            "b = {f'k{i}': (i * 7) % 13 + 1 for i in range(60)}; "
+            "print(repr(js_divergence(a, b)), repr(kl_divergence(a, b)))"
+        )
+        outputs = set()
+        for seed in (1, 2, 3, 4):
+            env = dict(os.environ, PYTHONHASHSEED=str(seed))
+            outputs.add(
+                subprocess.check_output(
+                    [sys.executable, "-c", code], env=env, text=True
+                ).strip()
+            )
+        self.assertEqual(len(outputs), 1)
 
     def test_subset_summaries(self):
         records = [

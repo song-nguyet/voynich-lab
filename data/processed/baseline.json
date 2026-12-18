@@ -199,7 +199,7 @@
   "index_of_coincidence": 0.07667519427863989,
   "line_initial_mean_word_length": 5.462024141132776,
   "line_initial_tokens": 5385,
-  "line_initial_vs_medial_js": 0.0076904921922525335,
+  "line_initial_vs_medial_js": 0.007690492192252533,
   "line_medial_mean_word_length": 4.914568532445528,
   "line_medial_tokens": 33641,
   "n_tokens": 39026,
