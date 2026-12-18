@@ -1,12 +1,68 @@
 {
   "schema_version": "voynich-sources/1.0",
   "sources": [
-    {"id": "zl3b", "kind": "transcription", "url": "https://www.voynich.nu/data/ZL3b-n.txt", "path": "transcriptions/ZL3b-n.txt"},
-    {"id": "it2a", "kind": "transcription", "url": "https://www.voynich.nu/data/IT2a-n.txt", "path": "transcriptions/IT2a-n.txt"},
-    {"id": "rf1b", "kind": "transcription", "url": "https://www.voynich.nu/data/RF1b-er.txt", "path": "transcriptions/RF1b-er.txt"},
-    {"id": "cd2a", "kind": "transcription", "url": "https://www.voynich.nu/data/CD2a-n.txt", "path": "transcriptions/CD2a-n.txt"},
-    {"id": "gc2a", "kind": "transcription", "url": "https://www.voynich.nu/data/GC2a-n.txt", "path": "transcriptions/GC2a-n.txt"},
-    {"id": "voynich_pdf", "kind": "image_archive", "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Voynich_Manuscript.pdf", "path": "images/Voynich_Manuscript.pdf"},
-    {"id": "yale_manifest", "kind": "metadata", "url": "https://collections.library.yale.edu/manifests/2002046", "path": "metadata/yale_2002046.json"}
+    {
+      "id": "zl3b",
+      "kind": "transcription",
+      "url": "https://www.voynich.nu/data/ZL3b-n.txt",
+      "path": "transcriptions/ZL3b-n.txt",
+      "attribution": "René Zandbergen and contributors, voynich.nu",
+      "license": "Copyright voynich.nu; no explicit open license in file; not relicensed by this project",
+      "notes": "EVA- 2.0 (ZL3b, version 3b of 13/05/2025); primary transcription for reconciliation"
+    },
+    {
+      "id": "it2a",
+      "kind": "transcription",
+      "url": "https://www.voynich.nu/data/IT2a-n.txt",
+      "path": "transcriptions/IT2a-n.txt",
+      "attribution": "Takeshi Takahashi / Landini-Stolfi interlinear file, voynich.nu",
+      "license": "Copyright voynich.nu; no explicit open license in file; not relicensed by this project",
+      "notes": "EvaT 2.0 (IT2a), extracted from LSI_ivtff_0d.txt; replication transcription"
+    },
+    {
+      "id": "rf1b",
+      "kind": "transcription",
+      "url": "https://www.voynich.nu/data/RF1b-er.txt",
+      "path": "transcriptions/RF1b-er.txt",
+      "attribution": "René Zandbergen and contributors, voynich.nu",
+      "license": "Copyright voynich.nu; no explicit open license in file; not relicensed by this project",
+      "notes": "Eva- 2.0 (RF1b-er); replication transcription"
+    },
+    {
+      "id": "cd2a",
+      "kind": "transcription",
+      "url": "https://www.voynich.nu/data/CD2a-n.txt",
+      "path": "transcriptions/CD2a-n.txt",
+      "attribution": "Currier transliteration from voynich.orig, voynich.nu",
+      "license": "Copyright voynich.nu; no explicit open license in file; not relicensed by this project",
+      "notes": "Currier alphabet (Curr 2.0); cross-alphabet reference, not used in EVA reconciliation"
+    },
+    {
+      "id": "gc2a",
+      "kind": "transcription",
+      "url": "https://www.voynich.nu/data/GC2a-n.txt",
+      "path": "transcriptions/GC2a-n.txt",
+      "attribution": "v101 transliteration (voyn101.txt), voynich.nu",
+      "license": "Copyright voynich.nu; no explicit open license in file; not relicensed by this project",
+      "notes": "v101 alphabet (v101 2.0); cross-alphabet reference, not used in EVA reconciliation"
+    },
+    {
+      "id": "voynich_pdf",
+      "kind": "image_archive",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Voynich_Manuscript.pdf",
+      "path": "images/Voynich_Manuscript.pdf",
+      "attribution": "Beinecke Rare Book & Manuscript Library, Yale University, MS 408; Wikimedia Commons",
+      "license": "Public domain (Wikimedia Commons File:Voynich_Manuscript.pdf)",
+      "notes": "PDF archive, 209 pages; validated %PDF-1.5 header and %%EOF trailer"
+    },
+    {
+      "id": "yale_manifest",
+      "kind": "metadata",
+      "url": "https://collections.library.yale.edu/manifests/2002046",
+      "path": "metadata/yale_2002046.json",
+      "attribution": "Beinecke Rare Book & Manuscript Library, Yale University",
+      "license": "Yale University Library metadata; see repository terms",
+      "notes": "Yale IIIF manifest; HTTP 403 from this environment (recorded as error; retry later)"
+    }
   ]
 }

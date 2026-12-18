@@ -52,6 +52,42 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(len(manifest["sources"]), 1)
         self.assertEqual(manifest["sources"][0]["sha256"], "2")
 
+    def test_fetch_sources_preserves_bibliographic_metadata(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            src = td / "hello.txt"
+            src.write_bytes(b"hi\n")
+            sources = [
+                {
+                    "id": "hello",
+                    "kind": "test",
+                    "url": src.as_uri(),
+                    "path": "hello.txt",
+                    "license": "CC0-1.0",
+                    "notes": "sample source",
+                    "attribution": "Example Author",
+                }
+            ]
+            manifest = fetch_sources(sources, td / "raw", td / "manifest.json")
+            entry = manifest["sources"][0]
+            self.assertEqual(entry["license"], "CC0-1.0")
+            self.assertEqual(entry["notes"], "sample source")
+            self.assertEqual(entry["attribution"], "Example Author")
+
+    def test_fetch_sources_defaults_metadata_to_empty_strings(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            src = td / "hello.txt"
+            src.write_bytes(b"hi\n")
+            sources = [
+                {"id": "hello", "kind": "test", "url": src.as_uri(), "path": "hello.txt"}
+            ]
+            manifest = fetch_sources(sources, td / "raw", td / "manifest.json")
+            entry = manifest["sources"][0]
+            self.assertEqual(entry["license"], "")
+            self.assertEqual(entry["notes"], "")
+            self.assertEqual(entry["attribution"], "")
+
     def test_fetch_sources_records_error_when_allow_fail(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)

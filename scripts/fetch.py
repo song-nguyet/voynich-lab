@@ -99,6 +99,13 @@ def load_sources(path: Path) -> list[dict[str, object]]:
     return list(data.get("sources", []))
 
 
+def _metadata(source: dict[str, object]) -> dict[str, str]:
+    return {
+        field: str(source.get(field, ""))
+        for field in ("license", "notes", "attribution")
+    }
+
+
 def fetch_sources(
     sources: list[dict[str, object]],
     raw_dir: Path,
@@ -143,6 +150,7 @@ def fetch_sources(
                 "retrieved_at": datetime.now(timezone.utc).isoformat(),
                 "status": "ok",
                 "error": "",
+                **_metadata(source),
             }
         except Exception as exc:
             if not allow_fail:
@@ -167,6 +175,7 @@ def fetch_sources(
                 "retrieved_at": datetime.now(timezone.utc).isoformat(),
                 "status": "error",
                 "error": str(exc),
+                **_metadata(source),
             }
         manifest = upsert_entry(manifest, entry)
     save_manifest(manifest_path, manifest)
