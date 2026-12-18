@@ -39,6 +39,13 @@ class ReconcileTests(unittest.TestCase):
         report = reconcile_records(p, q, allow_cross_alphabet=True)
         self.assertEqual(report["n_loci"], 1)
 
+    def test_eva_variants_are_compatible(self):
+        p = [rec("f1r", "f1r.1", 0, "a", "Eva-")]
+        q = [rec("f1r", "f1r.1", 0, "a", "EvaT")]
+        report = reconcile_records(p, q)
+        self.assertEqual(report["n_loci"], 1)
+        self.assertEqual(report["unstable_loci"], 0)
+
     def test_grouping_and_json(self):
         p = [rec("f1r", "f1r.1", 0, "a"), rec("f1r", "f1r.1", 1, "b")]
         q = [rec("f1r", "f1r.1", 0, "a"), rec("f1r", "f1r.1", 1, "c")]

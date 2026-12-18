@@ -6,7 +6,7 @@ from pathlib import Path
 
 _PAGE_RE = re.compile(r"^<([^,>]+)>\s*(.*)$")
 _LOCUS_RE = re.compile(r"^<([^>]+)>\s*(.*)$")
-_SPEC_RE = re.compile(r"^([@+=*])([A-Za-z0-9]+)$")
+_SPEC_RE = re.compile(r"^([@+=*&~!/])([A-Za-z0-9]+)$")
 _VAR_RE = re.compile(r"(\$[A-Z])=([^\s>]+)")
 
 

@@ -48,6 +48,14 @@ def _group_by_locus(
     return grouped
 
 
+def _alphabet_family(alphabet: str) -> str:
+    """Normalize EVA header variants (Eva-, EvaT, Eva-T) to one family."""
+    normalized = alphabet.strip().casefold()
+    if normalized.startswith("eva"):
+        return "eva"
+    return normalized
+
+
 def reconcile_records(
     primary: Sequence[TokenRecord],
     replication: Sequence[TokenRecord],
@@ -55,10 +63,12 @@ def reconcile_records(
 ) -> dict[str, object]:
     primary_alphabets = {record.alphabet for record in primary}
     replication_alphabets = {record.alphabet for record in replication}
+    primary_families = {_alphabet_family(a) for a in primary_alphabets}
+    replication_families = {_alphabet_family(a) for a in replication_alphabets}
     if (
-        primary_alphabets
-        and replication_alphabets
-        and primary_alphabets != replication_alphabets
+        primary_families
+        and replication_families
+        and primary_families != replication_families
         and not allow_cross_alphabet
     ):
         raise ValueError(

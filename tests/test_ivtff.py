@@ -46,6 +46,34 @@ class IvtffTests(unittest.TestCase):
         self.assertEqual(first.raw_text, "<%>fachys.ykal.ar")
         self.assertEqual(t.loci[3].locus_type, "Lp")
 
+    def test_extended_locus_markers(self):
+        text = (
+            "#=IVTFF Eva- 2.0 M 5\n"
+            "<f1r> <! $H=1>\n"
+            "<f1r.1,@P0> a\n"
+            "<f1r.2,+P0> b\n"
+            "<f1r.3,=Pt> c\n"
+            "<f1r.4,*P0> d\n"
+            "<f67r2.2,&L0> e\n"
+            "<f67r2.3,~L0> f\n"
+            "<fRos.110,/L0> g\n"
+            "<f89v2.26,!Lf> h\n"
+        )
+        t = parse_ivtff(text)
+        self.assertEqual(
+            [(l.locus_id, l.marker, l.locus_type) for l in t.loci],
+            [
+                ("f1r.1", "@", "P0"),
+                ("f1r.2", "+", "P0"),
+                ("f1r.3", "=", "Pt"),
+                ("f1r.4", "*", "P0"),
+                ("f67r2.2", "&", "L0"),
+                ("f67r2.3", "~", "L0"),
+                ("fRos.110", "/", "L0"),
+                ("f89v2.26", "!", "Lf"),
+            ],
+        )
+
     def test_malformed_locus_raises_with_line_number(self):
         with self.assertRaises(IvtffParseError) as ctx:
             parse_ivtff("#=IVTFF Eva- 2.0 M 5\n<f1r.1> missing spec\n")
