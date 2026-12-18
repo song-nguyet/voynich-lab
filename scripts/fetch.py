@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = "voynich-manifest/1.0"
+USER_AGENT = "voynich-lab/0.1 (research data fetcher)"
 
 
 class HashMismatchError(RuntimeError):
@@ -34,7 +35,8 @@ def _fetch_to_temp(url: str, dest_dir: Path, timeout: int = 30) -> tuple[Path, s
     os.close(fd)
     tmp = Path(tmp_name)
     try:
-        with urllib.request.urlopen(url, timeout=timeout) as response:
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             content_type = ""
             if response.headers is not None:
                 content_type = response.headers.get_content_type()

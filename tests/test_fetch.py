@@ -1,8 +1,11 @@
 import hashlib
+import io
 import json
 import tempfile
 import unittest
+import urllib.request
 from pathlib import Path
+from unittest import mock
 
 from scripts.fetch import (
     HashMismatchError,
@@ -112,6 +115,37 @@ class FetchTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             manifest = load_manifest(td / "manifest.json")
             self.assertEqual(manifest["sources"][0]["status"], "ok")
+
+    def test_download_sends_descriptive_user_agent(self):
+        captured = {}
+
+        class FakeResponse(io.BytesIO):
+            headers = None
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                self.close()
+                return False
+
+        def fake_urlopen(request, timeout=30):
+            captured["request"] = request
+            captured["timeout"] = timeout
+            return FakeResponse(b"abc")
+
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td) / "x.bin"
+            with mock.patch(
+                "scripts.fetch.urllib.request.urlopen", side_effect=fake_urlopen
+            ):
+                download("https://example.invalid/x.bin", dest, timeout=5)
+            self.assertEqual(dest.read_bytes(), b"abc")
+        request = captured["request"]
+        self.assertIsInstance(request, urllib.request.Request)
+        user_agent = request.get_header("User-agent") or ""
+        self.assertTrue(user_agent.startswith("voynich-lab/"), user_agent)
+        self.assertEqual(captured["timeout"], 5)
 
     def test_allow_fail_preserves_prior_hash_for_future_mismatch(self):
         with tempfile.TemporaryDirectory() as td:
