@@ -1,0 +1,263 @@
+from __future__ import annotations
+
+import csv
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable, Iterator
+
+from scripts.ivtff import Transcription
+
+_ILLEGIBLE_CODE_RE = re.compile(r"@\d+;")
+_SECTIONS = (
+    "herbal",
+    "astronomical",
+    "biological",
+    "cosmological",
+    "pharmaceutical",
+    "recipes",
+)
+TOKEN_CSV_COLUMNS = (
+    "source",
+    "page",
+    "locus",
+    "line_no",
+    "token_index",
+    "raw",
+    "normalized",
+    "uncertain",
+    "illegible",
+    "section",
+    "hand",
+    "alphabet",
+)
+
+
+@dataclass(frozen=True)
+class Token:
+    raw: str
+    text: str
+    uncertain: bool
+    illegible: bool
+
+
+@dataclass(frozen=True)
+class TokenRecord:
+    source: str
+    page: str
+    locus: str
+    line_no: int
+    token_index: int
+    raw: str
+    normalized: str
+    uncertain: bool
+    illegible: bool
+    section: str
+    hand: str
+    alphabet: str
+
+
+def tokenize_locus(raw_text: str) -> list[Token]:
+    tokens: list[Token] = []
+    text_buf: list[str] = []
+    raw_buf: list[str] = []
+    uncertain = False
+    illegible = False
+    pending_uncertain = False
+
+    def add_text(text_piece: str, raw_piece: str | None = None) -> None:
+        nonlocal uncertain, pending_uncertain
+        if not text_buf and pending_uncertain:
+            uncertain = True
+            pending_uncertain = False
+        text_buf.append(text_piece)
+        raw_buf.append(text_piece if raw_piece is None else raw_piece)
+
+    def flush() -> None:
+        nonlocal uncertain, illegible
+        text = "".join(text_buf).strip()
+        raw_segment = "".join(raw_buf).strip()
+        if text:
+            tokens.append(
+                Token(
+                    raw=raw_segment or text,
+                    text=text,
+                    uncertain=uncertain,
+                    illegible=illegible,
+                )
+            )
+        text_buf.clear()
+        raw_buf.clear()
+        uncertain = False
+        illegible = False
+
+    index = 0
+    length = len(raw_text)
+    while index < length:
+        char = raw_text[index]
+
+        if char == "<":
+            end = raw_text.find(">", index + 1)
+            if end == -1:
+                add_text("<")
+                index += 1
+                continue
+            tag = raw_text[index : end + 1]
+            if tag == "<->":
+                flush()
+            index = end + 1
+            continue
+
+        if char == "@":
+            match = _ILLEGIBLE_CODE_RE.match(raw_text, index)
+            if match:
+                add_text("?", match.group(0))
+                illegible = True
+                index = match.end()
+                continue
+
+        if char in "{[":
+            uncertain = True
+            pending_uncertain = False
+            raw_buf.append(char)
+            index += 1
+            continue
+
+        if char in "}]":
+            raw_buf.append(char)
+            index += 1
+            continue
+
+        if char == "!":
+            uncertain = True
+            raw_buf.append(char)
+            index += 1
+            continue
+
+        if char == "?":
+            add_text("?")
+            illegible = True
+            index += 1
+            continue
+
+        if char == ".":
+            flush()
+            index += 1
+            continue
+
+        if char == ",":
+            if text_buf:
+                uncertain = True
+                flush()
+            else:
+                pending_uncertain = True
+            index += 1
+            continue
+
+        if char.isspace() and not text_buf and not raw_buf:
+            index += 1
+            continue
+
+        add_text(char)
+        index += 1
+
+    flush()
+    return tokens
+
+
+def normalize_token(raw: str) -> Token:
+    tokens = tokenize_locus(raw)
+    if not tokens:
+        return Token(raw=raw, text="", uncertain=False, illegible=False)
+    if len(tokens) == 1:
+        return tokens[0]
+    return Token(
+        raw=raw,
+        text="".join(token.text for token in tokens),
+        uncertain=any(token.uncertain for token in tokens),
+        illegible=any(token.illegible for token in tokens),
+    )
+
+
+def infer_section(comments: tuple[str, ...] | list[str]) -> str:
+    lowered = [comment.lower() for comment in comments]
+    for section in _SECTIONS:
+        if any(section in comment for comment in lowered):
+            return section
+    return ""
+
+
+def iter_token_records(
+    transcription: Transcription, source: str
+) -> Iterator[TokenRecord]:
+    pages = {page.page_id: page for page in transcription.pages}
+    alphabet = transcription.header.get("alphabet", "")
+    for locus in transcription.loci:
+        page = pages.get(locus.page_id)
+        comments = page.comments if page is not None else ()
+        section = infer_section(comments)
+        hand = page.vars.get("$H", "") if page is not None else ""
+        for token_index, token in enumerate(tokenize_locus(locus.raw_text)):
+            yield TokenRecord(
+                source=source,
+                page=locus.page_id,
+                locus=locus.locus_id,
+                line_no=locus.line_no,
+                token_index=token_index,
+                raw=token.raw,
+                normalized=token.text.casefold(),
+                uncertain=token.uncertain,
+                illegible=token.illegible,
+                section=section,
+                hand=hand,
+                alphabet=alphabet,
+            )
+
+
+def write_token_csv(records: Iterable[TokenRecord], path: Path) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(TOKEN_CSV_COLUMNS))
+        writer.writeheader()
+        for record in records:
+            writer.writerow(
+                {
+                    "source": record.source,
+                    "page": record.page,
+                    "locus": record.locus,
+                    "line_no": record.line_no,
+                    "token_index": record.token_index,
+                    "raw": record.raw,
+                    "normalized": record.normalized,
+                    "uncertain": 1 if record.uncertain else 0,
+                    "illegible": 1 if record.illegible else 0,
+                    "section": record.section,
+                    "hand": record.hand,
+                    "alphabet": record.alphabet,
+                }
+            )
+
+
+def read_token_csv(path: Path) -> list[TokenRecord]:
+    records: list[TokenRecord] = []
+    with Path(path).open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        for row in reader:
+            records.append(
+                TokenRecord(
+                    source=row["source"],
+                    page=row["page"],
+                    locus=row["locus"],
+                    line_no=int(row["line_no"]),
+                    token_index=int(row["token_index"]),
+                    raw=row["raw"],
+                    normalized=row["normalized"],
+                    uncertain=row["uncertain"] == "1",
+                    illegible=row["illegible"] == "1",
+                    section=row["section"],
+                    hand=row["hand"],
+                    alphabet=row["alphabet"],
+                )
+            )
+    return records
