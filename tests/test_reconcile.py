@@ -7,7 +7,9 @@ from scripts.reconcile import (
     compare_token_lists,
     levenshtein,
     reconcile_records,
+    render_reconciliation_markdown,
     write_reconciliation_json,
+    write_unstable_loci_csv,
 )
 
 
@@ -45,6 +47,51 @@ class ReconcileTests(unittest.TestCase):
         report = reconcile_records(p, q)
         self.assertEqual(report["n_loci"], 1)
         self.assertEqual(report["unstable_loci"], 0)
+
+    def test_missing_extra_and_boundary_metrics(self):
+        p = [
+            rec("f1r", "f1r.1", 0, "a"),
+            rec("f1r", "f1r.1", 1, "b"),
+            rec("f1r", "f1r.2", 0, "ab"),
+            rec("f1r", "f1r.3", 0, "x"),
+        ]
+        q = [
+            rec("f1r", "f1r.1", 0, "a"),
+            rec("f1r", "f1r.1", 1, "b"),
+            rec("f1r", "f1r.2", 0, "a"),
+            rec("f1r", "f1r.2", 1, "b"),
+            rec("f1r", "f1r.4", 0, "y"),
+        ]
+        report = reconcile_records(p, q)
+        self.assertEqual(report["n_loci"], 4)
+        self.assertEqual(report["stable_loci"], 1)
+        self.assertEqual(report["unstable_loci"], 3)
+        self.assertEqual(report["missing_loci"], 1)
+        self.assertEqual(report["extra_loci"], 1)
+        self.assertEqual(report["boundary_disagreement_loci"], 1)
+        self.assertEqual(report["token_count_mismatch_loci"], 1)
+        by_locus = {row["locus"]: row for row in report["per_locus"]}
+        self.assertTrue(by_locus["f1r.2"]["boundary_only_disagreement"])
+        self.assertTrue(by_locus["f1r.3"]["missing_in_replication"])
+        self.assertTrue(by_locus["f1r.4"]["extra_in_replication"])
+        self.assertFalse(by_locus["f1r.1"]["boundary_only_disagreement"])
+
+    def test_render_reconciliation_markdown_and_unstable_csv(self):
+        p = [rec("f1r", "f1r.1", 0, "a"), rec("f1r", "f1r.2", 0, "b")]
+        q = [rec("f1r", "f1r.1", 0, "a"), rec("f1r", "f1r.2", 0, "c")]
+        report = reconcile_records(p, q)
+        report["replication_source"] = "rep.txt"
+        markdown = render_reconciliation_markdown({"rep": report})
+        self.assertIn("# Transcription reconciliation", markdown)
+        self.assertIn("rep", markdown)
+        self.assertIn("Unstable loci", markdown)
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "unstable_loci.csv"
+            write_unstable_loci_csv({"rep": report}, path)
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("replication,page,locus", text)
+            self.assertIn("rep,f1r,f1r.2", text)
+            self.assertNotIn("f1r.1", text)
 
     def test_grouping_and_json(self):
         p = [rec("f1r", "f1r.1", 0, "a"), rec("f1r", "f1r.1", 1, "b")]

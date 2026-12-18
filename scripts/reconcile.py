@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import csv
 import json
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from scripts.normalize import TokenRecord
@@ -86,8 +87,14 @@ def reconcile_records(
     total_distance = 0
     total_max_len = 0
     unstable_loci = 0
+    missing_loci = 0
+    extra_loci = 0
+    boundary_disagreement_loci = 0
+    token_count_mismatch_loci = 0
 
     for page, locus in all_keys:
+        primary_present = (page, locus) in primary_groups
+        replication_present = (page, locus) in replication_groups
         primary_tokens = [
             record.normalized for record in primary_groups.get((page, locus), [])
         ]
@@ -98,11 +105,32 @@ def reconcile_records(
         distance = int(comparison["edit_distance"])
         max_len = int(comparison["max_len"])
         is_unstable = distance > 0
+        missing_in_replication = primary_present and not replication_present
+        extra_in_replication = replication_present and not primary_present
+        boundary_only_disagreement = bool(
+            primary_present
+            and replication_present
+            and primary_tokens != replication_tokens
+            and "".join(primary_tokens) == "".join(replication_tokens)
+        )
+        tokens_differ_count = (
+            primary_present
+            and replication_present
+            and len(primary_tokens) != len(replication_tokens)
+        )
 
         total_distance += distance
         total_max_len += max_len
         if is_unstable:
             unstable_loci += 1
+        if missing_in_replication:
+            missing_loci += 1
+        if extra_in_replication:
+            extra_loci += 1
+        if boundary_only_disagreement:
+            boundary_disagreement_loci += 1
+        if tokens_differ_count:
+            token_count_mismatch_loci += 1
 
         per_locus.append(
             {
@@ -110,6 +138,11 @@ def reconcile_records(
                 "locus": locus,
                 "distance": distance,
                 "max_len": max_len,
+                "primary_len": len(primary_tokens),
+                "replication_len": len(replication_tokens),
+                "missing_in_replication": missing_in_replication,
+                "extra_in_replication": extra_in_replication,
+                "boundary_only_disagreement": boundary_only_disagreement,
             }
         )
 
@@ -159,6 +192,14 @@ def reconcile_records(
         "normalized_edit_distance": normalized,
         "exact_match_rate": 1.0 - normalized,
         "unstable_loci": unstable_loci,
+        "stable_loci": len(all_keys) - unstable_loci,
+        "missing_loci": missing_loci,
+        "extra_loci": extra_loci,
+        "boundary_disagreement_loci": boundary_disagreement_loci,
+        "token_count_mismatch_loci": token_count_mismatch_loci,
+        "mean_locus_edit_distance": (
+            total_distance / len(all_keys) if all_keys else 0.0
+        ),
         "per_page": per_page,
         "per_locus": per_locus,
     }
@@ -171,3 +212,92 @@ def write_reconciliation_json(report: dict[str, object], path: Path) -> None:
         json.dumps(report, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+
+
+def render_reconciliation_markdown(
+    reports: Mapping[str, Mapping[str, object]],
+) -> str:
+    lines = [
+        "# Transcription reconciliation",
+        "",
+        "Token-level comparison of the primary transcription against each replication. "
+        "Unstable loci mark disagreement in token identity or word boundaries; they "
+        "are flags for sensitivity checks, not proof that either reading is wrong.",
+        "",
+        "| Replication | Loci | Stable | Unstable | Missing | Extra | "
+        "Boundary-only | Edit distance | Exact match |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for name, report in sorted(reports.items()):
+        lines.append(
+            f"| {name} | {report.get('n_loci', 0)} | "
+            f"{report.get('stable_loci', 0)} | "
+            f"{report.get('unstable_loci', 0)} | "
+            f"{report.get('missing_loci', 0)} | "
+            f"{report.get('extra_loci', 0)} | "
+            f"{report.get('boundary_disagreement_loci', 0)} | "
+            f"{report.get('normalized_edit_distance', 0.0):.4f} | "
+            f"{report.get('exact_match_rate', 0.0):.4f} |"
+        )
+    lines.extend(
+        [
+            "",
+            "`missing` = primary loci absent from the replication; "
+            "`extra` = replication loci absent from the primary; "
+            "`boundary-only` = same concatenated glyph string but different word "
+            "boundaries; edit distance is normalized token-level Levenshtein distance.",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
+def write_unstable_loci_csv(
+    reports: Mapping[str, Mapping[str, object]], path: Path
+) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = [
+        "replication",
+        "page",
+        "locus",
+        "distance",
+        "max_len",
+        "primary_len",
+        "replication_len",
+        "boundary_only_disagreement",
+        "missing_in_replication",
+        "extra_in_replication",
+    ]
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for name, report in sorted(reports.items()):
+            for row in report.get("per_locus", []):
+                if not isinstance(row, Mapping):
+                    continue
+                if (
+                    int(row.get("distance", 0)) == 0
+                    and not row.get("missing_in_replication")
+                    and not row.get("extra_in_replication")
+                ):
+                    continue
+                writer.writerow(
+                    {
+                        "replication": name,
+                        "page": row.get("page", ""),
+                        "locus": row.get("locus", ""),
+                        "distance": row.get("distance", 0),
+                        "max_len": row.get("max_len", 0),
+                        "primary_len": row.get("primary_len", 0),
+                        "replication_len": row.get("replication_len", 0),
+                        "boundary_only_disagreement": int(
+                            bool(row.get("boundary_only_disagreement"))
+                        ),
+                        "missing_in_replication": int(
+                            bool(row.get("missing_in_replication"))
+                        ),
+                        "extra_in_replication": int(
+                            bool(row.get("extra_in_replication"))
+                        ),
+                    }
+                )

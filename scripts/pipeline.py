@@ -17,7 +17,12 @@ from scripts.nulls import (
     shuffle_words,
     unigram_random,
 )
-from scripts.reconcile import reconcile_records, write_reconciliation_json
+from scripts.reconcile import (
+    reconcile_records,
+    render_reconciliation_markdown,
+    write_reconciliation_json,
+    write_unstable_loci_csv,
+)
 from scripts.report import write_baseline_report
 from scripts.stats import (
     baseline_report,
@@ -73,6 +78,11 @@ def run_phase1(
             out / f"reconciliation_{replication_path.stem}.json",
         )
         reconciliations[replication_path.stem] = reconciliation
+
+    (out / "reconciliation.md").write_text(
+        render_reconciliation_markdown(reconciliations), encoding="utf-8"
+    )
+    write_unstable_loci_csv(reconciliations, out / "unstable_loci.csv")
 
     baseline = baseline_report(primary_records)
     write_baseline_json(baseline, out / "baseline.json")
