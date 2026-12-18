@@ -51,12 +51,28 @@ def render_baseline_markdown(report: dict[str, object]) -> str:
         ("Tokens", report.get("n_tokens", 0)),
         ("Types", report.get("n_types", 0)),
         ("Glyph entropy (bits)", report.get("entropy_glyph", 0.0)),
+        (
+            "Conditional glyph entropy (bits)",
+            report.get("entropy_glyph_conditional", 0.0),
+        ),
         ("Word entropy (bits)", report.get("entropy_word", 0.0)),
         (
             "Index of coincidence",
             report.get("index_of_coincidence", 0.0),
         ),
         ("Zipf slope", report.get("zipf_slope", 0.0)),
+        (
+            "Line-initial vs medial JS",
+            report.get("line_initial_vs_medial_js", 0.0),
+        ),
+        (
+            "Line-initial mean word length",
+            report.get("line_initial_mean_word_length", 0.0),
+        ),
+        (
+            "Line-medial mean word length",
+            report.get("line_medial_mean_word_length", 0.0),
+        ),
     ]
     for name, value in metrics:
         lines.append(f"| {name} | {_format_metric(value)} |")
@@ -74,6 +90,7 @@ def render_baseline_markdown(report: dict[str, object]) -> str:
 
     sections = report.get("section_counts", {}) or {}
     hands = report.get("hand_counts", {}) or {}
+    currier = report.get("currier_counts", {}) or {}
     lines.extend(
         _render_counts_section(
             "Sections", sections if isinstance(sections, Mapping) else {}
@@ -82,6 +99,35 @@ def render_baseline_markdown(report: dict[str, object]) -> str:
     lines.extend(
         _render_counts_section("Hands", hands if isinstance(hands, Mapping) else {})
     )
+    lines.extend(
+        _render_counts_section(
+            "Currier languages", currier if isinstance(currier, Mapping) else {}
+        )
+    )
+
+    subsets = report.get("subset_summaries", {})
+    if isinstance(subsets, Mapping) and subsets:
+        lines.extend(["", "## Subset summaries", ""])
+        lines.extend(
+            [
+                "| Group | Name | Tokens | Types | Word entropy | Zipf slope |",
+                "| --- | --- | --- | --- | --- | --- |",
+            ]
+        )
+        for group in ("section", "hand", "currier"):
+            group_values = subsets.get(group, {})
+            if not isinstance(group_values, Mapping):
+                continue
+            for name, metrics in sorted(group_values.items()):
+                if not isinstance(metrics, Mapping):
+                    continue
+                label = str(name) if str(name) else "(unlabelled)"
+                lines.append(
+                    f"| {_escape_md(group)} | {_escape_md(label)} | "
+                    f"{metrics.get('n_tokens', 0)} | {metrics.get('n_types', 0)} | "
+                    f"{_format_metric(metrics.get('entropy_word', 0.0))} | "
+                    f"{_format_metric(metrics.get('zipf_slope', 0.0))} |"
+                )
     return "\n".join(lines) + "\n"
 
 
