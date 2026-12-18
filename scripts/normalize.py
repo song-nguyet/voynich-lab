@@ -9,6 +9,7 @@ from typing import Iterable, Iterator
 from scripts.ivtff import Transcription
 
 _ILLEGIBLE_CODE_RE = re.compile(r"@\d+;")
+_HAND_TAG_RE = re.compile(r"<@H=([^>]+)>")
 _SECTIONS = (
     "herbal",
     "astronomical",
@@ -57,6 +58,89 @@ class TokenRecord:
     alphabet: str
 
 
+def _find_bracket_end(text: str, start: int) -> int:
+    """Return the index just past the matching ']' for '[' at start, or -1."""
+    depth = 0
+    index = start
+    while index < len(text):
+        char = text[index]
+        if char == "[":
+            depth += 1
+        elif char == "]":
+            depth -= 1
+            if depth == 0:
+                return index + 1
+        index += 1
+    return -1
+
+
+def _first_alternative(inner: str) -> str:
+    bracket_depth = 0
+    brace_depth = 0
+    for index, char in enumerate(inner):
+        if char == "[":
+            bracket_depth += 1
+        elif char == "]":
+            bracket_depth = max(0, bracket_depth - 1)
+        elif char == "{":
+            brace_depth += 1
+        elif char == "}":
+            brace_depth = max(0, brace_depth - 1)
+        elif char == ":" and bracket_depth == 0 and brace_depth == 0:
+            return inner[:index]
+    return inner
+
+
+def _decode_option(text: str) -> tuple[str, bool, bool]:
+    """Decode a chosen alternative: strip markup, keep ligature letters."""
+    out: list[str] = []
+    uncertain = False
+    illegible = False
+    index = 0
+    length = len(text)
+    while index < length:
+        char = text[index]
+        if char == "<":
+            end = text.find(">", index + 1)
+            if end == -1:
+                out.append(char)
+                index += 1
+            else:
+                index = end + 1
+            continue
+        if char in "{}":
+            index += 1
+            continue
+        if char == "[":
+            end = _find_bracket_end(text, index)
+            if end == -1:
+                index += 1
+                continue
+            sub_text, _, sub_illegible = _decode_option(
+                _first_alternative(text[index + 1 : end - 1])
+            )
+            out.append(sub_text)
+            uncertain = True
+            illegible = illegible or sub_illegible
+            index = end
+            continue
+        if char == "@":
+            match = _ILLEGIBLE_CODE_RE.match(text, index)
+            if match:
+                out.append("?")
+                illegible = True
+                index = match.end()
+                continue
+        if char == "?":
+            out.append("?")
+            illegible = True
+            index += 1
+            continue
+        out.append(char)
+        index += 1
+    return "".join(out), uncertain, illegible
+
+
 def tokenize_locus(raw_text: str) -> list[Token]:
     tokens: list[Token] = []
     text_buf: list[str] = []
@@ -65,11 +149,14 @@ def tokenize_locus(raw_text: str) -> list[Token]:
     illegible = False
     pending_uncertain = False
 
-    def add_text(text_piece: str, raw_piece: str | None = None) -> None:
+    def start_token_if_needed() -> None:
         nonlocal uncertain, pending_uncertain
         if not text_buf and pending_uncertain:
             uncertain = True
             pending_uncertain = False
+
+    def add_text(text_piece: str, raw_piece: str | None = None) -> None:
+        start_token_if_needed()
         text_buf.append(text_piece)
         raw_buf.append(text_piece if raw_piece is None else raw_piece)
 
@@ -103,9 +190,35 @@ def tokenize_locus(raw_text: str) -> list[Token]:
                 index += 1
                 continue
             tag = raw_text[index : end + 1]
-            if tag == "<->":
+            # <-> and <~> are drawing intrusions and imply a word space.
+            if tag in ("<->", "<~>"):
                 flush()
             index = end + 1
+            continue
+
+        if char in "{}":
+            # IVTFF ligature markers: keep contents, do not imply uncertainty.
+            raw_buf.append(char)
+            index += 1
+            continue
+
+        if char == "[":
+            end = _find_bracket_end(raw_text, index)
+            if end == -1:
+                add_text("[")
+                index += 1
+                continue
+            start_token_if_needed()
+            inner = raw_text[index + 1 : end - 1]
+            decoded, _, sub_illegible = _decode_option(
+                _first_alternative(inner)
+            )
+            raw_buf.append(raw_text[index:end])
+            if decoded:
+                text_buf.append(decoded)
+            uncertain = True
+            illegible = illegible or sub_illegible
+            index = end
             continue
 
         if char == "@":
@@ -115,24 +228,6 @@ def tokenize_locus(raw_text: str) -> list[Token]:
                 illegible = True
                 index = match.end()
                 continue
-
-        if char in "{[":
-            uncertain = True
-            pending_uncertain = False
-            raw_buf.append(char)
-            index += 1
-            continue
-
-        if char in "}]":
-            raw_buf.append(char)
-            index += 1
-            continue
-
-        if char == "!":
-            uncertain = True
-            raw_buf.append(char)
-            index += 1
-            continue
 
         if char == "?":
             add_text("?")
@@ -179,12 +274,32 @@ def normalize_token(raw: str) -> Token:
     )
 
 
+def _normalize_section_comment(comment: str) -> str:
+    return comment.casefold().replace("phamaceut", "pharmaceut")
+
+
 def infer_section(comments: tuple[str, ...] | list[str]) -> str:
-    lowered = [comment.lower() for comment in comments]
+    lowered = [_normalize_section_comment(comment) for comment in comments]
     for section in _SECTIONS:
         if any(section in comment for comment in lowered):
             return section
     return ""
+
+
+def _split_by_hand(raw_text: str, default_hand: str) -> list[tuple[str, str]]:
+    if not _HAND_TAG_RE.search(raw_text):
+        return [(default_hand, raw_text)]
+    segments: list[tuple[str, str]] = []
+    current_hand = default_hand
+    position = 0
+    for match in _HAND_TAG_RE.finditer(raw_text):
+        if match.start() > position:
+            segments.append((current_hand, raw_text[position : match.start()]))
+        current_hand = match.group(1)
+        position = match.end()
+    if position < len(raw_text):
+        segments.append((current_hand, raw_text[position:]))
+    return segments
 
 
 def iter_token_records(
@@ -196,22 +311,25 @@ def iter_token_records(
         page = pages.get(locus.page_id)
         comments = page.comments if page is not None else ()
         section = infer_section(comments)
-        hand = page.vars.get("$H", "") if page is not None else ""
-        for token_index, token in enumerate(tokenize_locus(locus.raw_text)):
-            yield TokenRecord(
-                source=source,
-                page=locus.page_id,
-                locus=locus.locus_id,
-                line_no=locus.line_no,
-                token_index=token_index,
-                raw=token.raw,
-                normalized=token.text.casefold(),
-                uncertain=token.uncertain,
-                illegible=token.illegible,
-                section=section,
-                hand=hand,
-                alphabet=alphabet,
-            )
+        page_hand = page.vars.get("$H", "") if page is not None else ""
+        token_index = 0
+        for hand, segment in _split_by_hand(locus.raw_text, page_hand):
+            for token in tokenize_locus(segment):
+                yield TokenRecord(
+                    source=source,
+                    page=locus.page_id,
+                    locus=locus.locus_id,
+                    line_no=locus.line_no,
+                    token_index=token_index,
+                    raw=token.raw,
+                    normalized=token.text,
+                    uncertain=token.uncertain,
+                    illegible=token.illegible,
+                    section=section,
+                    hand=hand,
+                    alphabet=alphabet,
+                )
+                token_index += 1
 
 
 def write_token_csv(records: Iterable[TokenRecord], path: Path) -> None:

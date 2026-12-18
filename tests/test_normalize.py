@@ -30,11 +30,42 @@ class NormalizeTests(unittest.TestCase):
     def test_uncertain_and_illegible_flags(self):
         tokens = tokenize_locus("{c'y}.o,@252;dain.?")
         self.assertEqual(tokens[0].text, "c'y")
-        self.assertTrue(tokens[0].uncertain)
+        # Braces are IVTFF ligature markers, not uncertainty markers.
+        self.assertFalse(tokens[0].uncertain)
         self.assertEqual(tokens[1].text, "o")
         self.assertTrue(tokens[1].uncertain)
+        self.assertEqual(tokens[2].text, "?dain")
         self.assertTrue(tokens[2].illegible)
         self.assertTrue(tokens[3].illegible)
+
+    def test_bracket_alternatives_choose_first(self):
+        tokens = tokenize_locus(
+            "dai[{cto}:@194;]y.ok[a:o]in.[sh:{@209;h}]ody.[y:?]a.x[?:a]"
+        )
+        self.assertEqual(
+            [t.text for t in tokens],
+            ["daictoy", "okain", "shody", "ya", "x?"],
+        )
+        self.assertTrue(all(t.uncertain for t in tokens))
+        self.assertEqual([t.illegible for t in tokens], [False, False, False, False, True])
+
+    def test_drawing_intrusion_variants(self):
+        tokens = tokenize_locus("aiin<->shy<~>ol.chckhy")
+        self.assertEqual([t.text for t in tokens], ["aiin", "shy", "ol", "chckhy"])
+        self.assertFalse(any(t.uncertain or t.illegible for t in tokens))
+
+    def test_ligature_braces_keep_contents(self):
+        tokens = tokenize_locus("{ck}eo.{@209;h}")
+        self.assertEqual(tokens[0].text, "ckeo")
+        self.assertFalse(tokens[0].uncertain)
+        self.assertEqual(tokens[1].text, "?h")
+        self.assertTrue(tokens[1].illegible)
+        self.assertFalse(tokens[1].uncertain)
+
+    def test_bang_is_literal_glyph(self):
+        tokens = tokenize_locus("ab!c.d")
+        self.assertEqual([t.text for t in tokens], ["ab!c", "d"])
+        self.assertFalse(tokens[0].uncertain)
 
     def test_high_ascii_preserved(self):
         tokens = tokenize_locus("daiin.\u00e9")
@@ -43,7 +74,32 @@ class NormalizeTests(unittest.TestCase):
     def test_infer_section(self):
         self.assertEqual(infer_section(["page 1", "herbal"]), "herbal")
         self.assertEqual(infer_section(["astronomical"]), "astronomical")
+        self.assertEqual(infer_section(["phamaceutical"]), "pharmaceutical")
         self.assertEqual(infer_section(["unknown"]), "")
+
+    def test_inline_hand_markers_override_page_hand(self):
+        sample = """#=IVTFF Eva- 2.0 M 5
+<f115r> <! $H=@>
+<f115r.1,@P0> <%><@H=2>fachys.ykal
+<f115r.2,+P0> <@H=3>daiin.shol
+"""
+        t = parse_ivtff(sample, source="sample")
+        records = list(iter_token_records(t, "sample"))
+        self.assertEqual(
+            [(r.locus, r.token_index, r.normalized, r.hand) for r in records],
+            [
+                ("f115r.1", 0, "fachys", "2"),
+                ("f115r.1", 1, "ykal", "2"),
+                ("f115r.2", 0, "daiin", "3"),
+                ("f115r.2", 1, "shol", "3"),
+            ],
+        )
+
+    def test_normalized_preserves_case(self):
+        sample = "#=IVTFF v101 2.0 M 1\n<f1r> <! $H=1>\n<f1r.1,@P0> Daiin.CHOL\n"
+        t = parse_ivtff(sample, source="sample")
+        records = list(iter_token_records(t, "sample"))
+        self.assertEqual([r.normalized for r in records], ["Daiin", "CHOL"])
 
     def test_iter_and_csv_roundtrip(self):
         t = parse_ivtff(SAMPLE, source="sample")
