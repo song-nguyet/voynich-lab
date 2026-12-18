@@ -1,0 +1,54 @@
+import math
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.normalize import TokenRecord
+from scripts.stats import (
+    baseline_report,
+    glyph_position_counts,
+    index_of_coincidence,
+    shannon_entropy,
+    word_length_histogram,
+    write_baseline_json,
+    zipf_slope,
+)
+
+
+def rec(text, section="herbal", hand="1"):
+    return TokenRecord(
+        source="s", page="f1r", locus="f1r.1", line_no=1, token_index=0,
+        raw=text, normalized=text, uncertain=False, illegible=False,
+        section=section, hand=hand, alphabet="Eva-",
+    )
+
+
+class StatsTests(unittest.TestCase):
+    def test_entropy(self):
+        self.assertAlmostEqual(shannon_entropy({"a": 1, "b": 1, "c": 1, "d": 1}), 2.0)
+        self.assertEqual(shannon_entropy({"a": 4}), 0.0)
+
+    def test_index_of_coincidence(self):
+        self.assertAlmostEqual(index_of_coincidence("ABAB"), 1.0 / 3.0)
+
+    def test_zipf_slope(self):
+        self.assertLess(zipf_slope({"a": 4, "b": 2, "c": 1}), 0.0)
+
+    def test_word_length_histogram(self):
+        self.assertEqual(word_length_histogram(["a", "bb", "cc"]), {1: 1, 2: 2})
+
+    def test_glyph_positions(self):
+        pos = glyph_position_counts(["abc"])
+        self.assertEqual(pos["a"]["first"], 1)
+        self.assertEqual(pos["b"]["middle"], 1)
+        self.assertEqual(pos["c"]["last"], 1)
+
+    def test_baseline_report_and_json(self):
+        report = baseline_report([rec("abc"), rec("abd", section="astronomical", hand="2")])
+        self.assertIn("glyph_counts", report)
+        self.assertIn("word_counts", report)
+        self.assertIn("section_counts", report)
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "baseline.json"
+            write_baseline_json(report, path)
+            self.assertTrue(path.exists())
