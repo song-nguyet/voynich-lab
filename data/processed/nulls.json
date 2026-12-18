@@ -1,0 +1,4645 @@
+{
+  "baseline": {
+    "entropy_glyph": 3.8817526635493795,
+    "entropy_glyph_conditional": 2.130509704697887,
+    "entropy_word": 10.438899729448396,
+    "index_of_coincidence": 0.07667519427863989,
+    "mean_word_length": 4.9901091579972325,
+    "n_glyphs": 28,
+    "n_tokens": 39026,
+    "n_types": 8332,
+    "zipf_slope": -0.900016980422597
+  },
+  "models": {
+    "bigram_markov": {
+      "per_seed": [
+        {
+          "js_word_length": 4.3534357430507494e-05,
+          "metrics": {
+            "entropy_glyph": 3.878523545646681,
+            "entropy_glyph_conditional": 2.1388776410742545,
+            "entropy_word": 10.297836621485432,
+            "index_of_coincidence": 0.07695416664291858,
+            "mean_word_length": 4.991364731204838,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6130,
+            "zipf_slope": -1.0131787196716378
+          },
+          "seed": 1
+        },
+        {
+          "js_word_length": 7.238329599870982e-05,
+          "metrics": {
+            "entropy_glyph": 3.881305227971423,
+            "entropy_glyph_conditional": 2.1282731195172717,
+            "entropy_word": 10.270568531317018,
+            "index_of_coincidence": 0.07668703943904193,
+            "mean_word_length": 5.000819966176395,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6034,
+            "zipf_slope": -1.0175731850245096
+          },
+          "seed": 2
+        },
+        {
+          "js_word_length": 5.700223331451122e-05,
+          "metrics": {
+            "entropy_glyph": 3.8834105790684714,
+            "entropy_glyph_conditional": 2.131861074576037,
+            "entropy_word": 10.277987601940678,
+            "index_of_coincidence": 0.07662426072913754,
+            "mean_word_length": 5.005586019576692,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6070,
+            "zipf_slope": -1.0156305049577137
+          },
+          "seed": 3
+        },
+        {
+          "js_word_length": 8.374635837283485e-05,
+          "metrics": {
+            "entropy_glyph": 3.8807814548956543,
+            "entropy_glyph_conditional": 2.132227734405654,
+            "entropy_word": 10.274904626682899,
+            "index_of_coincidence": 0.07681624857126607,
+            "mean_word_length": 4.988520473530467,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6016,
+            "zipf_slope": -1.0185362080301794
+          },
+          "seed": 4
+        },
+        {
+          "js_word_length": 2.7857692757025357e-05,
+          "metrics": {
+            "entropy_glyph": 3.884252576229785,
+            "entropy_glyph_conditional": 2.1228148899757433,
+            "entropy_word": 10.26964371547707,
+            "index_of_coincidence": 0.07651749987424755,
+            "mean_word_length": 4.995669553630913,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6032,
+            "zipf_slope": -1.0112435270891604
+          },
+          "seed": 5
+        },
+        {
+          "js_word_length": 7.288701645041984e-05,
+          "metrics": {
+            "entropy_glyph": 3.882305431953658,
+            "entropy_glyph_conditional": 2.1318371837566583,
+            "entropy_word": 10.260063236963003,
+            "index_of_coincidence": 0.07653587253232673,
+            "mean_word_length": 4.9746579203607855,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6043,
+            "zipf_slope": -1.0119102913643443
+          },
+          "seed": 6
+        },
+        {
+          "js_word_length": 7.43393909799803e-05,
+          "metrics": {
+            "entropy_glyph": 3.881844867716052,
+            "entropy_glyph_conditional": 2.1386949476167985,
+            "entropy_word": 10.278837467118079,
+            "index_of_coincidence": 0.0765888342106502,
+            "mean_word_length": 5.003305488648593,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6099,
+            "zipf_slope": -1.007228709413341
+          },
+          "seed": 7
+        },
+        {
+          "js_word_length": 5.895694832498738e-05,
+          "metrics": {
+            "entropy_glyph": 3.8819635778226402,
+            "entropy_glyph_conditional": 2.1283953101306707,
+            "entropy_word": 10.258266623337844,
+            "index_of_coincidence": 0.0765676397607576,
+            "mean_word_length": 4.979347101932046,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6021,
+            "zipf_slope": -1.0155015858971799
+          },
+          "seed": 8
+        },
+        {
+          "js_word_length": 7.141004057750075e-05,
+          "metrics": {
+            "entropy_glyph": 3.884216296908882,
+            "entropy_glyph_conditional": 2.1267272027152426,
+            "entropy_word": 10.260248071619339,
+            "index_of_coincidence": 0.07665061998101447,
+            "mean_word_length": 4.991851586122072,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6066,
+            "zipf_slope": -1.0096872210830194
+          },
+          "seed": 9
+        },
+        {
+          "js_word_length": 6.983010151151766e-05,
+          "metrics": {
+            "entropy_glyph": 3.8785160395961387,
+            "entropy_glyph_conditional": 2.1241084339959673,
+            "entropy_word": 10.226215719383438,
+            "index_of_coincidence": 0.0769238286154652,
+            "mean_word_length": 4.977655921693231,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6017,
+            "zipf_slope": -1.0154311221400416
+          },
+          "seed": 10
+        },
+        {
+          "js_word_length": 6.941000183701685e-05,
+          "metrics": {
+            "entropy_glyph": 3.883956447307213,
+            "entropy_glyph_conditional": 2.1284992279318495,
+            "entropy_word": 10.263037170301963,
+            "index_of_coincidence": 0.07650313503047379,
+            "mean_word_length": 4.984266898990417,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 5994,
+            "zipf_slope": -1.0192490860129737
+          },
+          "seed": 11
+        },
+        {
+          "js_word_length": 0.00015408080469589194,
+          "metrics": {
+            "entropy_glyph": 3.8808079439232572,
+            "entropy_glyph_conditional": 2.126492817735297,
+            "entropy_word": 10.256121777060594,
+            "index_of_coincidence": 0.07671807314438295,
+            "mean_word_length": 4.996976374724543,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6044,
+            "zipf_slope": -1.0085292523792884
+          },
+          "seed": 12
+        },
+        {
+          "js_word_length": 7.122373109496731e-05,
+          "metrics": {
+            "entropy_glyph": 3.8804227592243117,
+            "entropy_glyph_conditional": 2.1293343210547406,
+            "entropy_word": 10.280407785846421,
+            "index_of_coincidence": 0.07675384678785764,
+            "mean_word_length": 4.9978475887869624,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6023,
+            "zipf_slope": -1.0110001550854262
+          },
+          "seed": 13
+        },
+        {
+          "js_word_length": 0.00010309002966584063,
+          "metrics": {
+            "entropy_glyph": 3.881337039498905,
+            "entropy_glyph_conditional": 2.132889851798952,
+            "entropy_word": 10.281007741617001,
+            "index_of_coincidence": 0.07674113284307259,
+            "mean_word_length": 4.972069902116537,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6086,
+            "zipf_slope": -1.0133044804977118
+          },
+          "seed": 14
+        },
+        {
+          "js_word_length": 6.337266306110579e-05,
+          "metrics": {
+            "entropy_glyph": 3.883600412791067,
+            "entropy_glyph_conditional": 2.131917722637521,
+            "entropy_word": 10.278487597692557,
+            "index_of_coincidence": 0.07666373208183244,
+            "mean_word_length": 4.9806795469686875,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6050,
+            "zipf_slope": -1.0134470017469122
+          },
+          "seed": 15
+        },
+        {
+          "js_word_length": 7.601544818678335e-05,
+          "metrics": {
+            "entropy_glyph": 3.883650417226633,
+            "entropy_glyph_conditional": 2.131879060489189,
+            "entropy_word": 10.269805189035951,
+            "index_of_coincidence": 0.07660987853173945,
+            "mean_word_length": 4.983318813098959,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6149,
+            "zipf_slope": -1.0121702483235682
+          },
+          "seed": 16
+        },
+        {
+          "js_word_length": 7.75306075783516e-05,
+          "metrics": {
+            "entropy_glyph": 3.883700818906224,
+            "entropy_glyph_conditional": 2.125392801848963,
+            "entropy_word": 10.235957875057412,
+            "index_of_coincidence": 0.07658493246325943,
+            "mean_word_length": 4.96773945574745,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 5973,
+            "zipf_slope": -1.016732855827776
+          },
+          "seed": 17
+        },
+        {
+          "js_word_length": 3.766376516094173e-05,
+          "metrics": {
+            "entropy_glyph": 3.882134144173573,
+            "entropy_glyph_conditional": 2.135086459031651,
+            "entropy_word": 10.254069138337655,
+            "index_of_coincidence": 0.07662987860162904,
+            "mean_word_length": 4.994772715625481,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6039,
+            "zipf_slope": -1.0125833503183534
+          },
+          "seed": 18
+        },
+        {
+          "js_word_length": 9.905492820009302e-05,
+          "metrics": {
+            "entropy_glyph": 3.881276290554438,
+            "entropy_glyph_conditional": 2.1321671742072654,
+            "entropy_word": 10.248088427417494,
+            "index_of_coincidence": 0.0766547730445493,
+            "mean_word_length": 4.981627632860144,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6000,
+            "zipf_slope": -1.0128740383725172
+          },
+          "seed": 19
+        },
+        {
+          "js_word_length": 7.480080081233662e-05,
+          "metrics": {
+            "entropy_glyph": 3.883173884144988,
+            "entropy_glyph_conditional": 2.124711463127962,
+            "entropy_word": 10.248335079039993,
+            "index_of_coincidence": 0.07649146261459104,
+            "mean_word_length": 4.990467893199406,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 5980,
+            "zipf_slope": -1.0160870129544008
+          },
+          "seed": 20
+        }
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "summary": {
+        "js_word_length": {
+          "max": 0.00015408080469589194,
+          "mean": 7.290951080056617e-05,
+          "min": 2.7857692757025357e-05,
+          "n": 20,
+          "sd": 2.6195497980077732e-05
+        },
+        "metrics": {
+          "entropy_glyph": {
+            "baseline": 3.8817526635493795,
+            "cohens_d": -0.17765324495874413,
+            "delta": -0.0003063242286200918,
+            "max": 3.884252576229785,
+            "mean": 3.8820589877779996,
+            "min": 3.8785160395961387,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0017242816402888027,
+            "z_score": -0.17765324495874413
+          },
+          "entropy_glyph_conditional": {
+            "baseline": 2.130509704697887,
+            "cohens_d": 0.08963571070369089,
+            "delta": 0.0004002828165026173,
+            "max": 2.1388776410742545,
+            "mean": 2.1301094218813845,
+            "min": 2.1228148899757433,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.00446566232766128,
+            "z_score": 0.08963571070369089
+          },
+          "entropy_word": {
+            "baseline": 10.438899729448396,
+            "cohens_d": 10.26151425457394,
+            "delta": 0.17440522961180527,
+            "max": 10.297836621485432,
+            "mean": 10.26449449983659,
+            "min": 10.226215719383438,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.016996051974889216,
+            "z_score": 10.26151425457394
+          },
+          "index_of_coincidence": {
+            "baseline": 0.07667519427863989,
+            "cohens_d": 0.11184877462065348,
+            "delta": 1.4351503629217444e-05,
+            "max": 0.07695416664291858,
+            "mean": 0.07666084277501067,
+            "min": 0.07649146261459104,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.00012831167509784556,
+            "z_score": 0.11184877462065348
+          },
+          "mean_word_length": {
+            "baseline": 4.9901091579972325,
+            "cohens_d": 0.20384792163193446,
+            "delta": 0.002181878747501642,
+            "max": 5.005586019576692,
+            "mean": 4.987927279249731,
+            "min": 4.96773945574745,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.010703463297708857,
+            "z_score": 0.20384792163193446
+          },
+          "n_glyphs": {
+            "baseline": 28.0,
+            "cohens_d": 0.6380774695464956,
+            "delta": 0.3000000000000007,
+            "max": 28.0,
+            "mean": 27.7,
+            "min": 27.0,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.47016234598162726,
+            "z_score": 0.6380774695464956
+          },
+          "n_types": {
+            "baseline": 8332.0,
+            "cohens_d": 49.43676611489079,
+            "delta": 2288.7,
+            "max": 6149.0,
+            "mean": 6043.3,
+            "min": 5973.0,
+            "n": 20,
+            "outside_range": true,
+            "sd": 46.29550393084113,
+            "z_score": 49.43676611489079
+          },
+          "zipf_slope": {
+            "baseline": -0.900016980422597,
+            "cohens_d": 35.021790613904656,
+            "delta": 0.11357794738690585,
+            "max": -1.007228709413341,
+            "mean": -1.0135949278095029,
+            "min": -1.0192490860129737,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.003243065114489382,
+            "z_score": 35.021790613904656
+          }
+        }
+      }
+    },
+    "grille_generate": {
+      "per_seed": [
+        {
+          "js_word_length": 0.760820291656698,
+          "metrics": {
+            "entropy_glyph": 3.8549089855672647,
+            "entropy_glyph_conditional": 2.1388324327139623,
+            "entropy_word": 5.793175182093708,
+            "index_of_coincidence": 0.07911341074075222,
+            "mean_word_length": 1.4839081637882436,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 268,
+            "zipf_slope": -2.2377745406611123
+          },
+          "seed": 1
+        },
+        {
+          "js_word_length": 0.7608263303000082,
+          "metrics": {
+            "entropy_glyph": 3.848632956656189,
+            "entropy_glyph_conditional": 2.138324541684718,
+            "entropy_word": 5.786327494293369,
+            "index_of_coincidence": 0.07942309175739942,
+            "mean_word_length": 1.4837544201301696,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 268,
+            "zipf_slope": -2.227041939682298
+          },
+          "seed": 2
+        },
+        {
+          "js_word_length": 0.7607771985061496,
+          "metrics": {
+            "entropy_glyph": 3.853865795899094,
+            "entropy_glyph_conditional": 2.1410314967373543,
+            "entropy_word": 5.79617497671392,
+            "index_of_coincidence": 0.0790274343411186,
+            "mean_word_length": 1.4850099933377747,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 267,
+            "zipf_slope": -2.229259440806696
+          },
+          "seed": 3
+        },
+        {
+          "js_word_length": 0.7609094887412233,
+          "metrics": {
+            "entropy_glyph": 3.8487272079311285,
+            "entropy_glyph_conditional": 2.131824393105598,
+            "entropy_word": 5.784870121303675,
+            "index_of_coincidence": 0.07949159018426087,
+            "mean_word_length": 1.4816532568031568,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 261,
+            "zipf_slope": -2.242472207797912
+          },
+          "seed": 4
+        },
+        {
+          "js_word_length": 0.7607314556265703,
+          "metrics": {
+            "entropy_glyph": 3.8570257315678607,
+            "entropy_glyph_conditional": 2.1279631167450535,
+            "entropy_word": 5.792695964740336,
+            "index_of_coincidence": 0.07875219311153403,
+            "mean_word_length": 1.486188694716343,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 262,
+            "zipf_slope": -2.2495916801447438
+          },
+          "seed": 5
+        },
+        {
+          "js_word_length": 0.7608132545137145,
+          "metrics": {
+            "entropy_glyph": 3.854816705102307,
+            "entropy_glyph_conditional": 2.146748100837048,
+            "entropy_word": 5.793779605025073,
+            "index_of_coincidence": 0.07907883598389065,
+            "mean_word_length": 1.4840875313893303,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 267,
+            "zipf_slope": -2.2169435032952705
+          },
+          "seed": 6
+        },
+        {
+          "js_word_length": 0.7608637075076881,
+          "metrics": {
+            "entropy_glyph": 3.850882366274226,
+            "entropy_glyph_conditional": 2.167217863846081,
+            "entropy_word": 5.800619519899381,
+            "index_of_coincidence": 0.07940734208458455,
+            "mean_word_length": 1.4828063342387126,
+            "n_glyphs": 26,
+            "n_tokens": 39026,
+            "n_types": 264,
+            "zipf_slope": -2.221035797933187
+          },
+          "seed": 7
+        },
+        {
+          "js_word_length": 0.7611532762607247,
+          "metrics": {
+            "entropy_glyph": 3.851491957247637,
+            "entropy_glyph_conditional": 2.1349294286730887,
+            "entropy_word": 5.772521757195422,
+            "index_of_coincidence": 0.07924769992168205,
+            "mean_word_length": 1.4756572541382669,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 265,
+            "zipf_slope": -2.2387181342135625
+          },
+          "seed": 8
+        },
+        {
+          "js_word_length": 0.7610374768995634,
+          "metrics": {
+            "entropy_glyph": 3.8500596353086594,
+            "entropy_glyph_conditional": 2.148927341630955,
+            "entropy_word": 5.778530308114597,
+            "index_of_coincidence": 0.07924776562862797,
+            "mean_word_length": 1.4784758878696254,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 268,
+            "zipf_slope": -2.276277235590249
+          },
+          "seed": 9
+        },
+        {
+          "js_word_length": 0.760928924976076,
+          "metrics": {
+            "entropy_glyph": 3.8524233829032286,
+            "entropy_glyph_conditional": 2.139917532075976,
+            "entropy_word": 5.785455430610128,
+            "index_of_coincidence": 0.07913845728335439,
+            "mean_word_length": 1.4811664018859223,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 257,
+            "zipf_slope": -2.2176262696639797
+          },
+          "seed": 10
+        },
+        {
+          "js_word_length": 0.7608505477265168,
+          "metrics": {
+            "entropy_glyph": 3.8540404002089903,
+            "entropy_glyph_conditional": 2.1385616473292623,
+            "entropy_word": 5.787371320952216,
+            "index_of_coincidence": 0.07911761969220098,
+            "mean_word_length": 1.4831394454978732,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 265,
+            "zipf_slope": -2.25341123769238
+          },
+          "seed": 11
+        },
+        {
+          "js_word_length": 0.7607374011921131,
+          "metrics": {
+            "entropy_glyph": 3.851186083524248,
+            "entropy_glyph_conditional": 2.1490487887719967,
+            "entropy_word": 5.797350024793048,
+            "index_of_coincidence": 0.07938873655559928,
+            "mean_word_length": 1.4860349510582689,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 264,
+            "zipf_slope": -2.2266975586825546
+          },
+          "seed": 12
+        },
+        {
+          "js_word_length": 0.7610395633378424,
+          "metrics": {
+            "entropy_glyph": 3.8567504047223173,
+            "entropy_glyph_conditional": 2.144347978990696,
+            "entropy_word": 5.78582713720088,
+            "index_of_coincidence": 0.07884751810938494,
+            "mean_word_length": 1.4784246399836007,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 268,
+            "zipf_slope": -2.2289431864859246
+          },
+          "seed": 13
+        },
+        {
+          "js_word_length": 0.7609115316847108,
+          "metrics": {
+            "entropy_glyph": 3.847264126452521,
+            "entropy_glyph_conditional": 2.131997724222054,
+            "entropy_word": 5.781968968112789,
+            "index_of_coincidence": 0.07947790552040129,
+            "mean_word_length": 1.4816020089171322,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 259,
+            "zipf_slope": -2.26445698964943
+          },
+          "seed": 14
+        },
+        {
+          "js_word_length": 0.7608092371280184,
+          "metrics": {
+            "entropy_glyph": 3.847570142005687,
+            "entropy_glyph_conditional": 2.1278011856866037,
+            "entropy_word": 5.784045508158514,
+            "index_of_coincidence": 0.07947201917360663,
+            "mean_word_length": 1.4841900271613795,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 259,
+            "zipf_slope": -2.2441220557543144
+          },
+          "seed": 15
+        },
+        {
+          "js_word_length": 0.7609094887412233,
+          "metrics": {
+            "entropy_glyph": 3.8557122206093535,
+            "entropy_glyph_conditional": 2.162537932215664,
+            "entropy_word": 5.802882039616813,
+            "index_of_coincidence": 0.07897346716733616,
+            "mean_word_length": 1.4816532568031568,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 269,
+            "zipf_slope": -2.197203738825679
+          },
+          "seed": 16
+        },
+        {
+          "js_word_length": 0.7610982692111496,
+          "metrics": {
+            "entropy_glyph": 3.852951557526843,
+            "entropy_glyph_conditional": 2.1501564263422384,
+            "entropy_word": 5.783576285915991,
+            "index_of_coincidence": 0.07889160275485822,
+            "mean_word_length": 1.476989699174909,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 266,
+            "zipf_slope": -2.246006798949702
+          },
+          "seed": 17
+        },
+        {
+          "js_word_length": 0.7608758812123073,
+          "metrics": {
+            "entropy_glyph": 3.849433848536616,
+            "entropy_glyph_conditional": 2.167146691442493,
+            "entropy_word": 5.79909640044085,
+            "index_of_coincidence": 0.0794997875993386,
+            "mean_word_length": 1.4824988469225644,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 259,
+            "zipf_slope": -2.2020871959310355
+          },
+          "seed": 18
+        },
+        {
+          "js_word_length": 0.7608394355868535,
+          "metrics": {
+            "entropy_glyph": 3.8553746041732224,
+            "entropy_glyph_conditional": 2.1319285668672525,
+            "entropy_word": 5.790588852438433,
+            "index_of_coincidence": 0.07898899692533605,
+            "mean_word_length": 1.483421308871009,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 275,
+            "zipf_slope": -2.2492536280096855
+          },
+          "seed": 19
+        },
+        {
+          "js_word_length": 0.7611980532410554,
+          "metrics": {
+            "entropy_glyph": 3.8476748191107175,
+            "entropy_glyph_conditional": 2.1471544886382348,
+            "entropy_word": 5.775118548918408,
+            "index_of_coincidence": 0.07967253259129002,
+            "mean_word_length": 1.474581048531748,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 267,
+            "zipf_slope": -2.2364928808789477
+          },
+          "seed": 20
+        }
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "summary": {
+        "js_word_length": {
+          "max": 0.7611980532410554,
+          "mean": 0.7609065407025104,
+          "min": 0.7607314556265703,
+          "n": 20,
+          "sd": 0.0001330707641392811
+        },
+        "metrics": {
+          "entropy_glyph": {
+            "baseline": 3.8817526635493795,
+            "cohens_d": 9.312788170895194,
+            "delta": 0.029713016982973794,
+            "max": 3.8570257315678607,
+            "mean": 3.8520396465664057,
+            "min": 3.847264126452521,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.0031905608114049504,
+            "z_score": 9.312788170895194
+          },
+          "entropy_glyph_conditional": {
+            "baseline": 2.130509704697887,
+            "cohens_d": -1.0809556466302352,
+            "delta": -0.012810179229929552,
+            "max": 2.167217863846081,
+            "mean": 2.1433198839278167,
+            "min": 2.1278011856866037,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.011850790797812963,
+            "z_score": -1.0809556466302352
+          },
+          "entropy_word": {
+            "baseline": 10.438899729448396,
+            "cohens_d": 555.64413698906,
+            "delta": 4.650300957121519,
+            "max": 5.802882039616813,
+            "mean": 5.7885987723268775,
+            "min": 5.772521757195422,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.008369207281337835,
+            "z_score": 555.64413698906
+          },
+          "index_of_coincidence": {
+            "baseline": 0.07667519427863989,
+            "cohens_d": -9.865133280800817,
+            "delta": -0.002537706077687954,
+            "max": 0.07967253259129002,
+            "mean": 0.07921290035632784,
+            "min": 0.07875219311153403,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.0002572399181495855,
+            "z_score": -9.865133280800817
+          },
+          "mean_word_length": {
+            "baseline": 4.9901091579972325,
+            "cohens_d": 1059.0335433903133,
+            "delta": 3.5083469994362733,
+            "max": 1.486188694716343,
+            "mean": 1.4817621585609593,
+            "min": 1.474581048531748,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.0033127817540178238,
+            "z_score": 1059.0335433903133
+          },
+          "n_glyphs": {
+            "baseline": 28.0,
+            "cohens_d": 0.9093835369447751,
+            "delta": 0.5500000000000007,
+            "max": 28.0,
+            "mean": 27.45,
+            "min": 26.0,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.6048053188292994,
+            "z_score": 0.9093835369447751
+          },
+          "n_types": {
+            "baseline": 8332.0,
+            "cohens_d": 1843.5838441190751,
+            "delta": 8067.1,
+            "max": 275.0,
+            "mean": 264.9,
+            "min": 257.0,
+            "n": 20,
+            "outside_range": true,
+            "sd": 4.375770608824534,
+            "z_score": 1843.5838441190751
+          },
+          "zipf_slope": {
+            "baseline": -0.900016980422597,
+            "cohens_d": 68.85248804516402,
+            "delta": 1.335253820609836,
+            "max": -2.197203738825679,
+            "mean": -2.235270801032433,
+            "min": -2.276277235590249,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.019392963980240943,
+            "z_score": 68.85248804516402
+          }
+        }
+      }
+    },
+    "self_citation": {
+      "per_seed": [
+        {
+          "js_word_length": 0.00019578065671376117,
+          "metrics": {
+            "entropy_glyph": 4.14820403837924,
+            "entropy_glyph_conditional": 2.9593810871235027,
+            "entropy_word": 11.78086377059733,
+            "index_of_coincidence": 0.06768433191506552,
+            "mean_word_length": 4.986342438374417,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9076,
+            "zipf_slope": -0.8504031237354688
+          },
+          "seed": 1
+        },
+        {
+          "js_word_length": 0.00025977927019441916,
+          "metrics": {
+            "entropy_glyph": 4.153736436045065,
+            "entropy_glyph_conditional": 2.9466494713650793,
+            "entropy_word": 11.794812512919142,
+            "index_of_coincidence": 0.06756863126017063,
+            "mean_word_length": 4.985061241223799,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9100,
+            "zipf_slope": -0.8425044589315569
+          },
+          "seed": 2
+        },
+        {
+          "js_word_length": 0.0002226321686708874,
+          "metrics": {
+            "entropy_glyph": 4.152616389949685,
+            "entropy_glyph_conditional": 2.9597103956798256,
+            "entropy_word": 11.763498432300485,
+            "index_of_coincidence": 0.06762748628570109,
+            "mean_word_length": 4.996899502895506,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9089,
+            "zipf_slope": -0.8494047146706732
+          },
+          "seed": 3
+        },
+        {
+          "js_word_length": 0.00047124610144765836,
+          "metrics": {
+            "entropy_glyph": 4.152466325962302,
+            "entropy_glyph_conditional": 2.958189054024959,
+            "entropy_word": 11.781758987480988,
+            "index_of_coincidence": 0.0677216185943867,
+            "mean_word_length": 4.98790549889817,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9161,
+            "zipf_slope": -0.8432810604728626
+          },
+          "seed": 4
+        },
+        {
+          "js_word_length": 0.00015537397209294815,
+          "metrics": {
+            "entropy_glyph": 4.147199694119943,
+            "entropy_glyph_conditional": 2.942653753491191,
+            "entropy_word": 11.781838827188583,
+            "index_of_coincidence": 0.06767774369094273,
+            "mean_word_length": 5.007405319530569,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9080,
+            "zipf_slope": -0.8412464221685083
+          },
+          "seed": 5
+        },
+        {
+          "js_word_length": 0.0001234322651684343,
+          "metrics": {
+            "entropy_glyph": 4.1505077364523135,
+            "entropy_glyph_conditional": 2.95319881179036,
+            "entropy_word": 11.805184815041262,
+            "index_of_coincidence": 0.06802712884904956,
+            "mean_word_length": 4.997821964843951,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9263,
+            "zipf_slope": -0.8362185459138617
+          },
+          "seed": 6
+        },
+        {
+          "js_word_length": 0.0004105780050198388,
+          "metrics": {
+            "entropy_glyph": 4.150599721450624,
+            "entropy_glyph_conditional": 2.944929982177386,
+            "entropy_word": 11.76610640245887,
+            "index_of_coincidence": 0.06756164927136754,
+            "mean_word_length": 4.9863168144314045,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9080,
+            "zipf_slope": -0.8409650431564575
+          },
+          "seed": 7
+        },
+        {
+          "js_word_length": 0.00033942659658793464,
+          "metrics": {
+            "entropy_glyph": 4.153617704122284,
+            "entropy_glyph_conditional": 2.9515448196371445,
+            "entropy_word": 11.802158970694565,
+            "index_of_coincidence": 0.06742875765892975,
+            "mean_word_length": 4.990160405883257,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9206,
+            "zipf_slope": -0.8408739391384046
+          },
+          "seed": 8
+        },
+        {
+          "js_word_length": 0.00015335363766188332,
+          "metrics": {
+            "entropy_glyph": 4.151259132298145,
+            "entropy_glyph_conditional": 2.95011422800005,
+            "entropy_word": 11.811139461858788,
+            "index_of_coincidence": 0.0675125095556342,
+            "mean_word_length": 4.983139445497873,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9206,
+            "zipf_slope": -0.8454368248214298
+          },
+          "seed": 9
+        },
+        {
+          "js_word_length": 0.0004447909299971015,
+          "metrics": {
+            "entropy_glyph": 4.146141647071495,
+            "entropy_glyph_conditional": 2.9323205170331823,
+            "entropy_word": 11.72951057779826,
+            "index_of_coincidence": 0.06784089738551709,
+            "mean_word_length": 4.955901194075745,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9023,
+            "zipf_slope": -0.8495004517708517
+          },
+          "seed": 10
+        },
+        {
+          "js_word_length": 0.00021998056300520164,
+          "metrics": {
+            "entropy_glyph": 4.144134127770657,
+            "entropy_glyph_conditional": 2.948038028749479,
+            "entropy_word": 11.783949802934798,
+            "index_of_coincidence": 0.067803740933346,
+            "mean_word_length": 4.976912827345872,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9130,
+            "zipf_slope": -0.8457220126149801
+          },
+          "seed": 11
+        },
+        {
+          "js_word_length": 0.0003516273230003609,
+          "metrics": {
+            "entropy_glyph": 4.148376407424021,
+            "entropy_glyph_conditional": 2.9521662610589017,
+            "entropy_word": 11.76285101109547,
+            "index_of_coincidence": 0.06764537325849124,
+            "mean_word_length": 4.978988366729872,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9030,
+            "zipf_slope": -0.8476174342264804
+          },
+          "seed": 12
+        },
+        {
+          "js_word_length": 0.0005706199138508234,
+          "metrics": {
+            "entropy_glyph": 4.153490302176984,
+            "entropy_glyph_conditional": 2.9557578695712623,
+            "entropy_word": 11.763353048642887,
+            "index_of_coincidence": 0.06763912255064547,
+            "mean_word_length": 4.918233997847588,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8966,
+            "zipf_slope": -0.8495300954296584
+          },
+          "seed": 13
+        },
+        {
+          "js_word_length": 0.00026205475517468375,
+          "metrics": {
+            "entropy_glyph": 4.1479280486808285,
+            "entropy_glyph_conditional": 2.9619589695611226,
+            "entropy_word": 11.760215753455283,
+            "index_of_coincidence": 0.06778875553463184,
+            "mean_word_length": 4.959924153128683,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9099,
+            "zipf_slope": -0.8454410370366198
+          },
+          "seed": 14
+        },
+        {
+          "js_word_length": 0.0003774233513311605,
+          "metrics": {
+            "entropy_glyph": 4.1519813482963634,
+            "entropy_glyph_conditional": 2.9591401901559435,
+            "entropy_word": 11.820591594544112,
+            "index_of_coincidence": 0.06746697763714675,
+            "mean_word_length": 5.020345410751807,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9194,
+            "zipf_slope": -0.8414058398037263
+          },
+          "seed": 15
+        },
+        {
+          "js_word_length": 0.0002509206636987162,
+          "metrics": {
+            "entropy_glyph": 4.147079642533503,
+            "entropy_glyph_conditional": 2.966706875824264,
+            "entropy_word": 11.820505029022605,
+            "index_of_coincidence": 0.06773080453324025,
+            "mean_word_length": 5.008840260339261,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9296,
+            "zipf_slope": -0.8369244531910853
+          },
+          "seed": 16
+        },
+        {
+          "js_word_length": 0.0002730866895054683,
+          "metrics": {
+            "entropy_glyph": 4.154709705093927,
+            "entropy_glyph_conditional": 2.9633564109197748,
+            "entropy_word": 11.800963198160453,
+            "index_of_coincidence": 0.06760108634515302,
+            "mean_word_length": 4.965561420591401,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9124,
+            "zipf_slope": -0.8482037004472885
+          },
+          "seed": 17
+        },
+        {
+          "js_word_length": 0.00017490210810139809,
+          "metrics": {
+            "entropy_glyph": 4.148147440374329,
+            "entropy_glyph_conditional": 2.9572480106245282,
+            "entropy_word": 11.826616593750913,
+            "index_of_coincidence": 0.0679103413506475,
+            "mean_word_length": 5.015271870035361,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9228,
+            "zipf_slope": -0.8399684052799343
+          },
+          "seed": 18
+        },
+        {
+          "js_word_length": 0.0002792481539227392,
+          "metrics": {
+            "entropy_glyph": 4.152553264141386,
+            "entropy_glyph_conditional": 2.9725782281085826,
+            "entropy_word": 11.827583122644278,
+            "index_of_coincidence": 0.06766538681156399,
+            "mean_word_length": 4.977809665351304,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9218,
+            "zipf_slope": -0.8426778978704202
+          },
+          "seed": 19
+        },
+        {
+          "js_word_length": 0.000415788871017355,
+          "metrics": {
+            "entropy_glyph": 4.1494359797146885,
+            "entropy_glyph_conditional": 2.9485956633840016,
+            "entropy_word": 11.783872234786243,
+            "index_of_coincidence": 0.0677391171720322,
+            "mean_word_length": 4.993107159329678,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 9061,
+            "zipf_slope": -0.8497676529614586
+          },
+          "seed": 20
+        }
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "summary": {
+        "js_word_length": {
+          "max": 0.0005706199138508234,
+          "mean": 0.00029760229980813866,
+          "min": 0.0001234322651684343,
+          "n": 20,
+          "sd": 0.0001210432543104915
+        },
+        "metrics": {
+          "entropy_glyph": {
+            "baseline": 3.8817526635493795,
+            "cohens_d": -90.91012995109052,
+            "delta": -0.2684565910535097,
+            "max": 4.154709705093927,
+            "mean": 4.150209254602889,
+            "min": 4.144134127770657,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.002952988750515909,
+            "z_score": -90.91012995109052
+          },
+          "entropy_glyph_conditional": {
+            "baseline": 2.130509704697887,
+            "cohens_d": -89.7413783766405,
+            "delta": -0.82370222671614,
+            "max": 2.9725782281085826,
+            "mean": 2.954211931414027,
+            "min": 2.9323205170331823,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.0091786224104905,
+            "z_score": -89.7413783766405
+          },
+          "entropy_word": {
+            "baseline": 10.438899729448396,
+            "cohens_d": -51.40542268639139,
+            "delta": -1.3494689779203686,
+            "max": 11.827583122644278,
+            "mean": 11.788368707368765,
+            "min": 11.72951057779826,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.02625149074550096,
+            "z_score": -51.40542268639139
+          },
+          "index_of_coincidence": {
+            "baseline": 0.07667519427863989,
+            "cohens_d": 61.267981072258706,
+            "delta": 0.008993121248956737,
+            "max": 0.06802712884904956,
+            "mean": 0.06768207302968315,
+            "min": 0.06742875765892975,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.00014678337839058806,
+            "z_score": 61.267981072258706
+          },
+          "mean_word_length": {
+            "baseline": 4.9901091579972325,
+            "cohens_d": 0.2389282096757204,
+            "delta": 0.005511710141956172,
+            "max": 5.020345410751807,
+            "mean": 4.984597447855276,
+            "min": 4.918233997847588,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.02306847797267978,
+            "z_score": 0.2389282096757204
+          },
+          "n_glyphs": {
+            "baseline": 28.0,
+            "cohens_d": null,
+            "delta": 0.0,
+            "max": 28.0,
+            "mean": 28.0,
+            "min": 28.0,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0,
+            "z_score": null
+          },
+          "n_types": {
+            "baseline": 8332.0,
+            "cohens_d": -9.191380983284887,
+            "delta": -799.5,
+            "max": 9296.0,
+            "mean": 9131.5,
+            "min": 8966.0,
+            "n": 20,
+            "outside_range": true,
+            "sd": 86.98366452809886,
+            "z_score": -9.191380983284887
+          },
+          "zipf_slope": {
+            "baseline": -0.900016980422597,
+            "cohens_d": -12.711389200660488,
+            "delta": -0.055662324740510805,
+            "max": -0.8362185459138617,
+            "mean": -0.8443546556820862,
+            "min": -0.8504031237354688,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.004378933243395503,
+            "z_score": -12.711389200660488
+          }
+        }
+      }
+    },
+    "shuffle_glyphs_within_words": {
+      "per_seed": [
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 3.5888277910953703,
+            "entropy_word": 13.534795081238489,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23739,
+            "zipf_slope": -0.44788204582098445
+          },
+          "seed": 1
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.591869948703999,
+            "entropy_word": 13.531604304318696,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23717,
+            "zipf_slope": -0.448490790129705
+          },
+          "seed": 2
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 3.5927715403209066,
+            "entropy_word": 13.533815029738555,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23737,
+            "zipf_slope": -0.4478311829799894
+          },
+          "seed": 3
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 3.588216415040395,
+            "entropy_word": 13.533898708092167,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23750,
+            "zipf_slope": -0.44721726651131366
+          },
+          "seed": 4
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.59095965398527,
+            "entropy_word": 13.531888316834987,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23717,
+            "zipf_slope": -0.44837177821930224
+          },
+          "seed": 5
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.590995468205887,
+            "entropy_word": 13.532783071689455,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23716,
+            "zipf_slope": -0.4486695206116082
+          },
+          "seed": 6
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.591517671875801,
+            "entropy_word": 13.53444793341505,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23763,
+            "zipf_slope": -0.4467370774935849
+          },
+          "seed": 7
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 3.5937822719044132,
+            "entropy_word": 13.534048897124224,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23730,
+            "zipf_slope": -0.4481337275999314
+          },
+          "seed": 8
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.5868387063916387,
+            "entropy_word": 13.535250357832536,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23752,
+            "zipf_slope": -0.4473935577753385
+          },
+          "seed": 9
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.5932653960226886,
+            "entropy_word": 13.536809757698013,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23747,
+            "zipf_slope": -0.4477671016614463
+          },
+          "seed": 10
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 3.589919277304715,
+            "entropy_word": 13.532369305672978,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23728,
+            "zipf_slope": -0.44789127655490274
+          },
+          "seed": 11
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 3.5909532344530692,
+            "entropy_word": 13.530628385635188,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23697,
+            "zipf_slope": -0.44909107470747434
+          },
+          "seed": 12
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.589961361301144,
+            "entropy_word": 13.536297975338298,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23782,
+            "zipf_slope": -0.4460118159223291
+          },
+          "seed": 13
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.5917307207210616,
+            "entropy_word": 13.538734633818873,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23777,
+            "zipf_slope": -0.44665880341372194
+          },
+          "seed": 14
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.5888612813241982,
+            "entropy_word": 13.537037419124145,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23766,
+            "zipf_slope": -0.4469680520426053
+          },
+          "seed": 15
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.588075594619236,
+            "entropy_word": 13.535701926386979,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23725,
+            "zipf_slope": -0.4487362923471111
+          },
+          "seed": 16
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.593080322267918,
+            "entropy_word": 13.531119963649333,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23700,
+            "zipf_slope": -0.4490201916303158
+          },
+          "seed": 17
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 3.588343148698384,
+            "entropy_word": 13.537632754335332,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23780,
+            "zipf_slope": -0.4464629407243916
+          },
+          "seed": 18
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 3.587143489572846,
+            "entropy_word": 13.534738232583917,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23736,
+            "zipf_slope": -0.4480060572401302
+          },
+          "seed": 19
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 3.591449755531061,
+            "entropy_word": 13.53314277683802,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 23719,
+            "zipf_slope": -0.44844758725449135
+          },
+          "seed": 20
+        }
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "summary": {
+        "js_word_length": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 20,
+          "sd": 0.0
+        },
+        "metrics": {
+          "entropy_glyph": {
+            "baseline": 3.8817526635493795,
+            "cohens_d": null,
+            "delta": -4.440892098500626e-16,
+            "max": 3.88175266354938,
+            "mean": 3.88175266354938,
+            "min": 3.8817526635493795,
+            "n": 20,
+            "outside_range": false,
+            "sd": 2.232102014110436e-16,
+            "z_score": null
+          },
+          "entropy_glyph_conditional": {
+            "baseline": 2.130509704697887,
+            "cohens_d": -699.9707466376034,
+            "delta": -1.4599184477691134,
+            "max": 3.5937822719044132,
+            "mean": 3.5904281524670005,
+            "min": 3.5868387063916387,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.0020856849443809094,
+            "z_score": -699.9707466376034
+          },
+          "entropy_word": {
+            "baseline": 10.438899729448396,
+            "cohens_d": -1374.5121030178625,
+            "delta": -3.095437512119865,
+            "max": 13.538734633818873,
+            "mean": 13.534337241568261,
+            "min": 13.530628385635188,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.0022520263774495394,
+            "z_score": -1374.5121030178625
+          },
+          "index_of_coincidence": {
+            "baseline": 0.07667519427863989,
+            "cohens_d": null,
+            "delta": 0.0,
+            "max": 0.07667519427863989,
+            "mean": 0.07667519427863989,
+            "min": 0.07667519427863989,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0,
+            "z_score": null
+          },
+          "mean_word_length": {
+            "baseline": 4.9901091579972325,
+            "cohens_d": null,
+            "delta": 0.0,
+            "max": 4.9901091579972325,
+            "mean": 4.9901091579972325,
+            "min": 4.9901091579972325,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0,
+            "z_score": null
+          },
+          "n_glyphs": {
+            "baseline": 28.0,
+            "cohens_d": null,
+            "delta": 0.0,
+            "max": 28.0,
+            "mean": 28.0,
+            "min": 28.0,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0,
+            "z_score": null
+          },
+          "n_types": {
+            "baseline": 8332.0,
+            "cohens_d": -607.3701172859791,
+            "delta": -15406.900000000001,
+            "max": 23782.0,
+            "mean": 23738.9,
+            "min": 23697.0,
+            "n": 20,
+            "outside_range": true,
+            "sd": 25.366575604419623,
+            "z_score": -607.3701172859791
+          },
+          "zipf_slope": {
+            "baseline": -0.900016980422597,
+            "cohens_d": -512.4789267686949,
+            "delta": -0.45222757339056313,
+            "max": -0.4460118159223291,
+            "mean": -0.4477894070320339,
+            "min": -0.44909107470747434,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.0008824315494140777,
+            "z_score": -512.4789267686949
+          }
+        }
+      }
+    },
+    "shuffle_words": {
+      "per_seed": [
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 2.130509704697888,
+            "entropy_word": 10.43889972944839,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 1
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.130509704697887,
+            "entropy_word": 10.438899729448375,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 2
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 2.130509704697887,
+            "entropy_word": 10.438899729448382,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 3
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.130509704697888,
+            "entropy_word": 10.438899729448387,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 4
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 2.1305097046978885,
+            "entropy_word": 10.438899729448373,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 5
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 2.130509704697888,
+            "entropy_word": 10.43889972944839,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 6
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.1305097046978867,
+            "entropy_word": 10.438899729448377,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 7
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.1305097046978867,
+            "entropy_word": 10.438899729448396,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 8
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.881752663549379,
+            "entropy_glyph_conditional": 2.130509704697889,
+            "entropy_word": 10.438899729448387,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 9
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.1305097046978854,
+            "entropy_word": 10.438899729448396,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 10
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 2.130509704697887,
+            "entropy_word": 10.438899729448378,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 11
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.130509704697888,
+            "entropy_word": 10.438899729448401,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 12
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.130509704697888,
+            "entropy_word": 10.438899729448396,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 13
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.130509704697888,
+            "entropy_word": 10.438899729448396,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 14
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.130509704697889,
+            "entropy_word": 10.43889972944838,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 15
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.1305097046978885,
+            "entropy_word": 10.438899729448387,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 16
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493804,
+            "entropy_glyph_conditional": 2.130509704697888,
+            "entropy_word": 10.438899729448394,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 17
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.130509704697888,
+            "entropy_word": 10.438899729448396,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 18
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.88175266354938,
+            "entropy_glyph_conditional": 2.1305097046978885,
+            "entropy_word": 10.43889972944839,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 19
+        },
+        {
+          "js_word_length": 0.0,
+          "metrics": {
+            "entropy_glyph": 3.8817526635493795,
+            "entropy_glyph_conditional": 2.130509704697887,
+            "entropy_word": 10.438899729448394,
+            "index_of_coincidence": 0.07667519427863989,
+            "mean_word_length": 4.9901091579972325,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 8332,
+            "zipf_slope": -0.900016980422597
+          },
+          "seed": 20
+        }
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "summary": {
+        "js_word_length": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 20,
+          "sd": 0.0
+        },
+        "metrics": {
+          "entropy_glyph": {
+            "baseline": 3.8817526635493795,
+            "cohens_d": null,
+            "delta": -4.440892098500626e-16,
+            "max": 3.8817526635493804,
+            "mean": 3.88175266354938,
+            "min": 3.881752663549379,
+            "n": 20,
+            "outside_range": false,
+            "sd": 2.9790409838967276e-16,
+            "z_score": null
+          },
+          "entropy_glyph_conditional": {
+            "baseline": 2.130509704697887,
+            "cohens_d": null,
+            "delta": -4.440892098500626e-16,
+            "max": 2.130509704697889,
+            "mean": 2.1305097046978876,
+            "min": 2.1305097046978854,
+            "n": 20,
+            "outside_range": false,
+            "sd": 8.677849802937816e-16,
+            "z_score": null
+          },
+          "entropy_word": {
+            "baseline": 10.438899729448396,
+            "cohens_d": null,
+            "delta": 7.105427357601002e-15,
+            "max": 10.438899729448401,
+            "mean": 10.438899729448389,
+            "min": 10.438899729448373,
+            "n": 20,
+            "outside_range": false,
+            "sd": 8.373606079560017e-15,
+            "z_score": null
+          },
+          "index_of_coincidence": {
+            "baseline": 0.07667519427863989,
+            "cohens_d": null,
+            "delta": 0.0,
+            "max": 0.07667519427863989,
+            "mean": 0.07667519427863989,
+            "min": 0.07667519427863989,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0,
+            "z_score": null
+          },
+          "mean_word_length": {
+            "baseline": 4.9901091579972325,
+            "cohens_d": null,
+            "delta": 0.0,
+            "max": 4.9901091579972325,
+            "mean": 4.9901091579972325,
+            "min": 4.9901091579972325,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0,
+            "z_score": null
+          },
+          "n_glyphs": {
+            "baseline": 28.0,
+            "cohens_d": null,
+            "delta": 0.0,
+            "max": 28.0,
+            "mean": 28.0,
+            "min": 28.0,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0,
+            "z_score": null
+          },
+          "n_types": {
+            "baseline": 8332.0,
+            "cohens_d": null,
+            "delta": 0.0,
+            "max": 8332.0,
+            "mean": 8332.0,
+            "min": 8332.0,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0,
+            "z_score": null
+          },
+          "zipf_slope": {
+            "baseline": -0.900016980422597,
+            "cohens_d": null,
+            "delta": 0.0,
+            "max": -0.900016980422597,
+            "mean": -0.900016980422597,
+            "min": -0.900016980422597,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0,
+            "z_score": null
+          }
+        }
+      }
+    },
+    "unigram_random": {
+      "per_seed": [
+        {
+          "js_word_length": 4.6137077429819056e-05,
+          "metrics": {
+            "entropy_glyph": 3.882191248423745,
+            "entropy_glyph_conditional": 2.129034399810881,
+            "entropy_word": 10.254191474296112,
+            "index_of_coincidence": 0.0766236942261319,
+            "mean_word_length": 4.987162404550812,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6043,
+            "zipf_slope": -1.0147699017079648
+          },
+          "seed": 1
+        },
+        {
+          "js_word_length": 0.0001027305071674061,
+          "metrics": {
+            "entropy_glyph": 3.8808806621682046,
+            "entropy_glyph_conditional": 2.1316190438048412,
+            "entropy_word": 10.277002269755714,
+            "index_of_coincidence": 0.07673832510000266,
+            "mean_word_length": 4.9882898580433555,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6041,
+            "zipf_slope": -1.0180013866288866
+          },
+          "seed": 2
+        },
+        {
+          "js_word_length": 3.7257059723000856e-05,
+          "metrics": {
+            "entropy_glyph": 3.8821556474791494,
+            "entropy_glyph_conditional": 2.1253543861293576,
+            "entropy_word": 10.264596970595221,
+            "index_of_coincidence": 0.07663549761446863,
+            "mean_word_length": 4.98790549889817,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6059,
+            "zipf_slope": -1.0126640037456573
+          },
+          "seed": 3
+        },
+        {
+          "js_word_length": 7.498948837457835e-05,
+          "metrics": {
+            "entropy_glyph": 3.884539018785136,
+            "entropy_glyph_conditional": 2.136075125890584,
+            "entropy_word": 10.277384387038552,
+            "index_of_coincidence": 0.07643423085597448,
+            "mean_word_length": 4.972377389432686,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6047,
+            "zipf_slope": -1.0111623380905435
+          },
+          "seed": 4
+        },
+        {
+          "js_word_length": 7.238375561608006e-05,
+          "metrics": {
+            "entropy_glyph": 3.879436088580784,
+            "entropy_glyph_conditional": 2.128844830799531,
+            "entropy_word": 10.262550922008103,
+            "index_of_coincidence": 0.07688715320028076,
+            "mean_word_length": 4.989622303079998,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6032,
+            "zipf_slope": -1.0075063369030055
+          },
+          "seed": 5
+        },
+        {
+          "js_word_length": 2.6071885619713132e-05,
+          "metrics": {
+            "entropy_glyph": 3.880676255333318,
+            "entropy_glyph_conditional": 2.1266194783128762,
+            "entropy_word": 10.272550420748084,
+            "index_of_coincidence": 0.07670070215752664,
+            "mean_word_length": 4.994977707169579,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6015,
+            "zipf_slope": -1.0163635864581193
+          },
+          "seed": 6
+        },
+        {
+          "js_word_length": 7.624025047767428e-05,
+          "metrics": {
+            "entropy_glyph": 3.8815230353314827,
+            "entropy_glyph_conditional": 2.1308325331266538,
+            "entropy_word": 10.274407395046975,
+            "index_of_coincidence": 0.0766145002392988,
+            "mean_word_length": 4.988956080561676,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6085,
+            "zipf_slope": -1.010492212709468
+          },
+          "seed": 7
+        },
+        {
+          "js_word_length": 0.00012719022886138683,
+          "metrics": {
+            "entropy_glyph": 3.8810606050433956,
+            "entropy_glyph_conditional": 2.129720710670025,
+            "entropy_word": 10.23598426372883,
+            "index_of_coincidence": 0.07671901860086351,
+            "mean_word_length": 4.960077896786758,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6017,
+            "zipf_slope": -1.01929739876712
+          },
+          "seed": 8
+        },
+        {
+          "js_word_length": 8.532399792447557e-05,
+          "metrics": {
+            "entropy_glyph": 3.87912798358349,
+            "entropy_glyph_conditional": 2.125160768309114,
+            "entropy_word": 10.246944706494935,
+            "index_of_coincidence": 0.07661985350376398,
+            "mean_word_length": 4.987393020037923,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6005,
+            "zipf_slope": -1.0177164002076613
+          },
+          "seed": 9
+        },
+        {
+          "js_word_length": 8.347158144927242e-05,
+          "metrics": {
+            "entropy_glyph": 3.8802608754162655,
+            "entropy_glyph_conditional": 2.124768766357116,
+            "entropy_word": 10.241826943723519,
+            "index_of_coincidence": 0.07678830054280072,
+            "mean_word_length": 4.989929790396146,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6011,
+            "zipf_slope": -1.0189874075710343
+          },
+          "seed": 10
+        },
+        {
+          "js_word_length": 4.786344337596085e-05,
+          "metrics": {
+            "entropy_glyph": 3.879419480303509,
+            "entropy_glyph_conditional": 2.1256599020676568,
+            "entropy_word": 10.247997956666342,
+            "index_of_coincidence": 0.07672786586653121,
+            "mean_word_length": 4.985214984881874,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 5990,
+            "zipf_slope": -1.019189875858124
+          },
+          "seed": 11
+        },
+        {
+          "js_word_length": 6.385129732488758e-05,
+          "metrics": {
+            "entropy_glyph": 3.881746194761896,
+            "entropy_glyph_conditional": 2.1287583091002236,
+            "entropy_word": 10.270391759575196,
+            "index_of_coincidence": 0.07669755162836127,
+            "mean_word_length": 4.9969251268385175,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6055,
+            "zipf_slope": -1.0161526057947867
+          },
+          "seed": 12
+        },
+        {
+          "js_word_length": 6.94010258800453e-05,
+          "metrics": {
+            "entropy_glyph": 3.883218211425863,
+            "entropy_glyph_conditional": 2.1327787666429776,
+            "entropy_word": 10.271914159184863,
+            "index_of_coincidence": 0.07659445062570017,
+            "mean_word_length": 4.9874955158099725,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6047,
+            "zipf_slope": -1.011433320252677
+          },
+          "seed": 13
+        },
+        {
+          "js_word_length": 4.444489443766744e-05,
+          "metrics": {
+            "entropy_glyph": 3.880771181279556,
+            "entropy_glyph_conditional": 2.135420362760769,
+            "entropy_word": 10.256509212705586,
+            "index_of_coincidence": 0.07680050864885793,
+            "mean_word_length": 4.980961410341823,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6039,
+            "zipf_slope": -1.0182654804776752
+          },
+          "seed": 14
+        },
+        {
+          "js_word_length": 3.8812770553684946e-05,
+          "metrics": {
+            "entropy_glyph": 3.8828260197033724,
+            "entropy_glyph_conditional": 2.130835825373894,
+            "entropy_word": 10.26911253178076,
+            "index_of_coincidence": 0.07674936848825385,
+            "mean_word_length": 4.991851586122072,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6054,
+            "zipf_slope": -1.0148817677665947
+          },
+          "seed": 15
+        },
+        {
+          "js_word_length": 6.47315977425837e-05,
+          "metrics": {
+            "entropy_glyph": 3.8834617342338347,
+            "entropy_glyph_conditional": 2.1250568118984576,
+            "entropy_word": 10.256785038568545,
+            "index_of_coincidence": 0.07648576475520376,
+            "mean_word_length": 5.001383692922667,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6033,
+            "zipf_slope": -1.0121784224033843
+          },
+          "seed": 16
+        },
+        {
+          "js_word_length": 5.559106619407938e-05,
+          "metrics": {
+            "entropy_glyph": 3.88066094311086,
+            "entropy_glyph_conditional": 2.131786951843782,
+            "entropy_word": 10.257810204689594,
+            "index_of_coincidence": 0.07682398051191122,
+            "mean_word_length": 4.978680879413724,
+            "n_glyphs": 28,
+            "n_tokens": 39026,
+            "n_types": 6024,
+            "zipf_slope": -1.0137140877835595
+          },
+          "seed": 17
+        },
+        {
+          "js_word_length": 5.55287355514111e-05,
+          "metrics": {
+            "entropy_glyph": 3.880799611959184,
+            "entropy_glyph_conditional": 2.131149183559855,
+            "entropy_word": 10.250527925283329,
+            "index_of_coincidence": 0.07664720849016135,
+            "mean_word_length": 4.98800799467022,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6038,
+            "zipf_slope": -1.0125468504267658
+          },
+          "seed": 18
+        },
+        {
+          "js_word_length": 8.0836509917295e-05,
+          "metrics": {
+            "entropy_glyph": 3.880389270475999,
+            "entropy_glyph_conditional": 2.133150100609874,
+            "entropy_word": 10.251773693223646,
+            "index_of_coincidence": 0.07668512563713578,
+            "mean_word_length": 4.984779377850663,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 6043,
+            "zipf_slope": -1.013864383680808
+          },
+          "seed": 19
+        },
+        {
+          "js_word_length": 7.965767316584417e-05,
+          "metrics": {
+            "entropy_glyph": 3.8823198213156656,
+            "entropy_glyph_conditional": 2.126712942115156,
+            "entropy_word": 10.248906588683392,
+            "index_of_coincidence": 0.076560483375629,
+            "mean_word_length": 4.97809152872444,
+            "n_glyphs": 27,
+            "n_tokens": 39026,
+            "n_types": 5983,
+            "zipf_slope": -1.0186765436784058
+          },
+          "seed": 20
+        }
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "summary": {
+        "js_word_length": {
+          "max": 0.00012719022886138683,
+          "mean": 6.66257423393433e-05,
+          "min": 2.6071885619713132e-05,
+          "n": 20,
+          "sd": 2.4040242182342096e-05
+        },
+        "metrics": {
+          "entropy_glyph": {
+            "baseline": 3.8817526635493795,
+            "cohens_d": 0.26459555953114894,
+            "delta": 0.0003794691136436157,
+            "max": 3.884539018785136,
+            "mean": 3.881373194435736,
+            "min": 3.87912798358349,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.001434147701934293,
+            "z_score": 0.26459555953114894
+          },
+          "entropy_glyph_conditional": {
+            "baseline": 2.130509704697887,
+            "cohens_d": 0.30066331569208943,
+            "delta": 0.001042744738705803,
+            "max": 2.136075125890584,
+            "mean": 2.1294669599591813,
+            "min": 2.124768766357116,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.0034681475400666515,
+            "z_score": 0.30066331569208943
+          },
+          "entropy_word": {
+            "baseline": 10.438899729448396,
+            "cohens_d": 14.589648840761457,
+            "delta": 0.17944128825853056,
+            "max": 10.277384387038552,
+            "mean": 10.259458441189865,
+            "min": 10.23598426372883,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.01229921913933915,
+            "z_score": 14.589648840761457
+          },
+          "index_of_coincidence": {
+            "baseline": 0.07667519427863989,
+            "cohens_d": -0.013314391431761505,
+            "delta": -1.4849248029802364e-06,
+            "max": 0.07688715320028076,
+            "mean": 0.07667667920344287,
+            "min": 0.07643423085597448,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.00011152780137122494,
+            "z_score": -0.013314391431761505
+          },
+          "mean_word_length": {
+            "baseline": 4.9901091579972325,
+            "cohens_d": 0.4577851766072136,
+            "delta": 0.0041049556705790025,
+            "max": 5.001383692922667,
+            "mean": 4.9860042023266535,
+            "min": 4.960077896786758,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.008966991244675261,
+            "z_score": 0.4577851766072136
+          },
+          "n_glyphs": {
+            "baseline": 28.0,
+            "cohens_d": 0.7958224257542186,
+            "delta": 0.3999999999999986,
+            "max": 28.0,
+            "mean": 27.6,
+            "min": 27.0,
+            "n": 20,
+            "outside_range": false,
+            "sd": 0.5026246899500346,
+            "z_score": 0.7958224257542186
+          },
+          "n_types": {
+            "baseline": 8332.0,
+            "cohens_d": 94.264647891042,
+            "delta": 2298.95,
+            "max": 6085.0,
+            "mean": 6033.05,
+            "min": 5983.0,
+            "n": 20,
+            "outside_range": true,
+            "sd": 24.38825213305093,
+            "z_score": 94.264647891042
+          },
+          "zipf_slope": {
+            "baseline": -0.900016980422597,
+            "cohens_d": 33.6207190198409,
+            "delta": 0.11487623512301504,
+            "max": -1.0075063369030055,
+            "mean": -1.014893215545612,
+            "min": -1.01929739876712,
+            "n": 20,
+            "outside_range": true,
+            "sd": 0.003416828624492596,
+            "z_score": 33.6207190198409
+          }
+        }
+      }
+    }
+  },
+  "schema_version": "voynich-nulls/1.0",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "transcriptions": {
+    "IT2a-n": {
+      "baseline": {
+        "entropy_glyph": 3.870506523115991,
+        "entropy_glyph_conditional": 2.1289535948540506,
+        "entropy_word": 10.46704533145525,
+        "index_of_coincidence": 0.07689584850548664,
+        "mean_word_length": 5.058203011682798,
+        "n_glyphs": 23,
+        "n_tokens": 37919,
+        "n_types": 8151,
+        "zipf_slope": -0.904787072225184
+      },
+      "models": {
+        "bigram_markov": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.00014979276062519338,
+              "mean": 8.933038593625442e-05,
+              "min": 4.5633569007084216e-05,
+              "n": 20,
+              "sd": 3.06141790940769e-05
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.870506523115991,
+                "cohens_d": 0.21012529090256094,
+                "delta": 0.00032506569427370735,
+                "max": 3.8741420067304735,
+                "mean": 3.8701814574217175,
+                "min": 3.867655020523755,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0015470088958708281,
+                "z_score": 0.21012529090256094
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1289535948540506,
+                "cohens_d": 0.1606308637159511,
+                "delta": 0.0007897515053461035,
+                "max": 2.136459464828777,
+                "mean": 2.1281638433487045,
+                "min": 2.1197775969126624,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.004916561407169219,
+                "z_score": 0.1606308637159511
+              },
+              "entropy_word": {
+                "baseline": 10.46704533145525,
+                "cohens_d": 9.375061645218423,
+                "delta": 0.17882185506082138,
+                "max": 10.319058822414007,
+                "mean": 10.288223476394428,
+                "min": 10.253473025935161,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.019074205784238886,
+                "z_score": 9.375061645218423
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07689584850548664,
+                "cohens_d": 0.032346176911923354,
+                "delta": 4.0102459112068e-06,
+                "max": 0.07711359843336422,
+                "mean": 0.07689183825957543,
+                "min": 0.07670226232142115,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.000123978976623001,
+                "z_score": 0.032346176911923354
+              },
+              "mean_word_length": {
+                "baseline": 5.058203011682798,
+                "cohens_d": 0.07808858025434788,
+                "delta": 0.0005880956776280755,
+                "max": 5.067987024974287,
+                "mean": 5.0576149160051695,
+                "min": 5.041087581423561,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0075311354837358695,
+                "z_score": 0.07808858025434788
+              },
+              "n_glyphs": {
+                "baseline": 23.0,
+                "cohens_d": 0.48733971724044645,
+                "delta": 0.1999999999999993,
+                "max": 23.0,
+                "mean": 22.8,
+                "min": 22.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.41039134083406165,
+                "z_score": 0.48733971724044645
+              },
+              "n_types": {
+                "baseline": 8151.0,
+                "cohens_d": 46.299016159293885,
+                "delta": 2239.3,
+                "max": 6014.0,
+                "mean": 5911.7,
+                "min": 5785.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 48.36603854163091,
+                "z_score": 46.299016159293885
+              },
+              "zipf_slope": {
+                "baseline": -0.904787072225184,
+                "cohens_d": 24.428755885815008,
+                "delta": 0.10966701501027465,
+                "max": -1.0067814609115133,
+                "mean": -1.0144540872354586,
+                "min": -1.024683413738308,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.004489259114253737,
+                "z_score": 24.428755885815008
+              }
+            }
+          }
+        },
+        "grille_generate": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.7990271709064974,
+              "mean": 0.7987000397277482,
+              "min": 0.7984784280394188,
+              "n": 20,
+              "sd": 0.00015914318901667614
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.870506523115991,
+                "cohens_d": 8.666244466906067,
+                "delta": 0.03194010012102666,
+                "max": 3.8462549398243446,
+                "mean": 3.8385664229949645,
+                "min": 3.8321365048942537,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0036855757119472984,
+                "z_score": 8.666244466906067
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1289535948540506,
+                "cohens_d": -0.6587763438596667,
+                "delta": -0.00873286842780674,
+                "max": 2.154809695059154,
+                "mean": 2.1376864632818573,
+                "min": 2.1074542841687918,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.013256196141838124,
+                "z_score": -0.6587763438596667
+              },
+              "entropy_word": {
+                "baseline": 10.46704533145525,
+                "cohens_d": 487.03863212553836,
+                "delta": 4.6710309947357125,
+                "max": 5.810283335307172,
+                "mean": 5.796014336719537,
+                "min": 5.780607621305176,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.009590678616910443,
+                "z_score": 487.03863212553836
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07689584850548664,
+                "cohens_d": -8.599416225226904,
+                "delta": -0.0027114180396079213,
+                "max": 0.08018300053437107,
+                "mean": 0.07960726654509456,
+                "min": 0.07906521278508327,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.00031530257038307015,
+                "z_score": -8.599416225226904
+              },
+              "mean_word_length": {
+                "baseline": 5.058203011682798,
+                "cohens_d": 1223.0326727551424,
+                "delta": 3.5682929402146684,
+                "max": 1.4940003692080488,
+                "mean": 1.4899100714681295,
+                "min": 1.4839526358817479,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.002917577771799282,
+                "z_score": 1223.0326727551424
+              },
+              "n_glyphs": {
+                "baseline": 23.0,
+                "cohens_d": 1.0775486583496423,
+                "delta": 0.5500000000000007,
+                "max": 23.0,
+                "mean": 22.45,
+                "min": 22.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.5104177855340404,
+                "z_score": 1.0775486583496423
+              },
+              "n_types": {
+                "baseline": 8151.0,
+                "cohens_d": 1635.6656680216495,
+                "delta": 7911.85,
+                "max": 248.0,
+                "mean": 239.15,
+                "min": 231.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 4.837082635334301,
+                "z_score": 1635.6656680216495
+              },
+              "zipf_slope": {
+                "baseline": -0.904787072225184,
+                "cohens_d": 68.98526799296954,
+                "delta": 1.327915916750492,
+                "max": -2.2042780804210547,
+                "mean": -2.2327029889756758,
+                "min": -2.270857319588287,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.019249268073957805,
+                "z_score": 68.98526799296954
+              }
+            }
+          }
+        },
+        "self_citation": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.000674963798393169,
+              "mean": 0.0003926975827834154,
+              "min": 0.00019782277404494221,
+              "n": 20,
+              "sd": 0.00013525517092506344
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.870506523115991,
+                "cohens_d": -50.48955639194062,
+                "delta": -0.18854801051854064,
+                "max": 4.066777466484237,
+                "mean": 4.059054533634532,
+                "min": 4.053747145085287,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.00373439625919624,
+                "z_score": -50.48955639194062
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1289535948540506,
+                "cohens_d": -83.5527603384258,
+                "delta": -0.7836026358527359,
+                "max": 2.9308450825914396,
+                "mean": 2.9125562307067865,
+                "min": 2.89414207291573,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.009378536779381042,
+                "z_score": -83.5527603384258
+              },
+              "entropy_word": {
+                "baseline": 10.46704533145525,
+                "cohens_d": -51.718863339056604,
+                "delta": -1.311389080896845,
+                "max": 11.830685892565718,
+                "mean": 11.778434412352095,
+                "min": 11.724413858666475,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.02535610793105968,
+                "z_score": -51.718863339056604
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07689584850548664,
+                "cohens_d": 31.011315866891543,
+                "delta": 0.007356224746212864,
+                "max": 0.0698202624352028,
+                "mean": 0.06953962375927378,
+                "min": 0.06892853957779953,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.00023721098381596098,
+                "z_score": 31.011315866891543
+              },
+              "mean_word_length": {
+                "baseline": 5.058203011682798,
+                "cohens_d": 0.20127812775276335,
+                "delta": 0.0040072259289543055,
+                "max": 5.092433872201271,
+                "mean": 5.054195785753843,
+                "min": 5.022284342941533,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.01990889906267667,
+                "z_score": 0.20127812775276335
+              },
+              "n_glyphs": {
+                "baseline": 23.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 23.0,
+                "mean": 23.0,
+                "min": 23.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_types": {
+                "baseline": 8151.0,
+                "cohens_d": -10.955023937457966,
+                "delta": -681.5,
+                "max": 8975.0,
+                "mean": 8832.5,
+                "min": 8693.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 62.20890103852545,
+                "z_score": -10.955023937457966
+              },
+              "zipf_slope": {
+                "baseline": -0.904787072225184,
+                "cohens_d": -17.39013584049422,
+                "delta": -0.059805655245456335,
+                "max": -0.8394825815159842,
+                "mean": -0.8449814169797276,
+                "min": -0.8507514619135809,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0034390562439537953,
+                "z_score": -17.39013584049422
+              }
+            }
+          }
+        },
+        "shuffle_glyphs_within_words": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.0,
+              "mean": 0.0,
+              "min": 0.0,
+              "n": 20,
+              "sd": 0.0
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.870506523115991,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 3.8705065231159916,
+                "mean": 3.870506523115991,
+                "min": 3.870506523115991,
+                "n": 20,
+                "outside_range": false,
+                "sd": 1.8225036628030617e-16,
+                "z_score": null
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1289535948540506,
+                "cohens_d": -782.7982460608619,
+                "delta": -1.4532494638242404,
+                "max": 3.5863918000160893,
+                "mean": 3.582203058678291,
+                "min": 3.578705552441593,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0018564802248052705,
+                "z_score": -782.7982460608619
+              },
+              "entropy_word": {
+                "baseline": 10.46704533145525,
+                "cohens_d": -1374.7231910479222,
+                "delta": -3.1656973989560733,
+                "max": 13.636800240229087,
+                "mean": 13.632742730411323,
+                "min": 13.628492438943175,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.00230278896840529,
+                "z_score": -1374.7231910479222
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07689584850548664,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 0.07689584850548664,
+                "mean": 0.07689584850548664,
+                "min": 0.07689584850548664,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "mean_word_length": {
+                "baseline": 5.058203011682798,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 5.058203011682798,
+                "mean": 5.058203011682798,
+                "min": 5.058203011682798,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_glyphs": {
+                "baseline": 23.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 23.0,
+                "mean": 23.0,
+                "min": 23.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_types": {
+                "baseline": 8151.0,
+                "cohens_d": -523.1368584673577,
+                "delta": -15403.599999999999,
+                "max": 23611.0,
+                "mean": 23554.6,
+                "min": 23503.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 29.444684981914996,
+                "z_score": -523.1368584673577
+              },
+              "zipf_slope": {
+                "baseline": -0.904787072225184,
+                "cohens_d": -436.95911494803613,
+                "delta": -0.4600682579775681,
+                "max": -0.4426180910386007,
+                "mean": -0.44471881424761583,
+                "min": -0.4464381527940392,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0010528862821233976,
+                "z_score": -436.95911494803613
+              }
+            }
+          }
+        },
+        "shuffle_words": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.0,
+              "mean": 0.0,
+              "min": 0.0,
+              "n": 20,
+              "sd": 0.0
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.870506523115991,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 3.8705065231159916,
+                "mean": 3.870506523115991,
+                "min": 3.8705065231159907,
+                "n": 20,
+                "outside_range": false,
+                "sd": 3.0564315594525006e-16,
+                "z_score": null
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1289535948540506,
+                "cohens_d": null,
+                "delta": -8.881784197001252e-16,
+                "max": 2.128953594854053,
+                "mean": 2.1289535948540514,
+                "min": 2.1289535948540497,
+                "n": 20,
+                "outside_range": false,
+                "sd": 9.292981740227136e-16,
+                "z_score": null
+              },
+              "entropy_word": {
+                "baseline": 10.46704533145525,
+                "cohens_d": null,
+                "delta": 3.907985046680551e-14,
+                "max": 10.467045331455235,
+                "mean": 10.46704533145521,
+                "min": 10.46704533145518,
+                "n": 20,
+                "outside_range": false,
+                "sd": 1.3880970861217983e-14,
+                "z_score": null
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07689584850548664,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 0.07689584850548664,
+                "mean": 0.07689584850548664,
+                "min": 0.07689584850548664,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "mean_word_length": {
+                "baseline": 5.058203011682798,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 5.058203011682798,
+                "mean": 5.058203011682798,
+                "min": 5.058203011682798,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_glyphs": {
+                "baseline": 23.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 23.0,
+                "mean": 23.0,
+                "min": 23.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_types": {
+                "baseline": 8151.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 8151.0,
+                "mean": 8151.0,
+                "min": 8151.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "zipf_slope": {
+                "baseline": -0.904787072225184,
+                "cohens_d": null,
+                "delta": 1.1102230246251565e-16,
+                "max": -0.904787072225184,
+                "mean": -0.9047870722251841,
+                "min": -0.904787072225184,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              }
+            }
+          }
+        },
+        "unigram_random": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.0001846296755785102,
+              "mean": 8.757044879136235e-05,
+              "min": 2.812731706414463e-05,
+              "n": 20,
+              "sd": 3.4026256041712106e-05
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.870506523115991,
+                "cohens_d": 0.12443976966617207,
+                "delta": 0.00022421501537683852,
+                "max": 3.8751461368399407,
+                "mean": 3.8702823081006144,
+                "min": 3.8678093028320744,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0018017954869116858,
+                "z_score": 0.12443976966617207
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1289535948540506,
+                "cohens_d": 0.3676530592806413,
+                "delta": 0.0016965075202359792,
+                "max": 2.135214443696462,
+                "mean": 2.1272570873338146,
+                "min": 2.1205476810731834,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.004614425141886229,
+                "z_score": 0.3676530592806413
+              },
+              "entropy_word": {
+                "baseline": 10.46704533145525,
+                "cohens_d": 15.575682972850183,
+                "delta": 0.17743907664283398,
+                "max": 10.304808007288223,
+                "mean": 10.289606254812416,
+                "min": 10.261727069816677,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.011392057539443135,
+                "z_score": 15.575682972850183
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07689584850548664,
+                "cohens_d": -0.003941086795364977,
+                "delta": -5.03100002949286e-07,
+                "max": 0.07713301934452062,
+                "mean": 0.07689635160548959,
+                "min": 0.07657898825168374,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.00012765514414474975,
+                "z_score": -0.003941086795364977
+              },
+              "mean_word_length": {
+                "baseline": 5.058203011682798,
+                "cohens_d": 0.20525481537169965,
+                "delta": 0.0018091194388034637,
+                "max": 5.079221498457238,
+                "mean": 5.056393892243994,
+                "min": 5.038608613096337,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.008814017033058624,
+                "z_score": 0.20525481537169965
+              },
+              "n_glyphs": {
+                "baseline": 23.0,
+                "cohens_d": 0.7152191702817157,
+                "delta": 0.3500000000000014,
+                "max": 23.0,
+                "mean": 22.65,
+                "min": 22.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.4893604849295929,
+                "z_score": 0.7152191702817157
+              },
+              "n_types": {
+                "baseline": 8151.0,
+                "cohens_d": 69.68254601473508,
+                "delta": 2222.25,
+                "max": 5975.0,
+                "mean": 5928.75,
+                "min": 5877.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 31.891056327506785,
+                "z_score": 69.68254601473508
+              },
+              "zipf_slope": {
+                "baseline": -0.904787072225184,
+                "cohens_d": 38.75284509854536,
+                "delta": 0.11019657241081438,
+                "max": -1.0095595125237053,
+                "mean": -1.0149836446359983,
+                "min": -1.019322412357181,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.002843573733247027,
+                "z_score": 38.75284509854536
+              }
+            }
+          }
+        }
+      }
+    },
+    "RF1b-er": {
+      "baseline": {
+        "entropy_glyph": 3.8747355989992833,
+        "entropy_glyph_conditional": 2.1298421025656467,
+        "entropy_word": 10.500130815977421,
+        "index_of_coincidence": 0.07655841787325714,
+        "mean_word_length": 5.055444516547697,
+        "n_glyphs": 26,
+        "n_tokens": 38525,
+        "n_types": 8484,
+        "zipf_slope": -0.8894462823431154
+      },
+      "models": {
+        "bigram_markov": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.0002130472957760221,
+              "mean": 8.593426404249201e-05,
+              "min": 2.82506648690836e-05,
+              "n": 20,
+              "sd": 4.0135490023451315e-05
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8747355989992833,
+                "cohens_d": 0.10184808986986718,
+                "delta": 0.00018863787194689507,
+                "max": 3.8792336888629833,
+                "mean": 3.8745469611273364,
+                "min": 3.8722031426605015,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0018521493352297573,
+                "z_score": 0.10184808986986718
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1298421025656467,
+                "cohens_d": 0.46650661366766366,
+                "delta": 0.0021055144991324326,
+                "max": 2.136164886978453,
+                "mean": 2.1277365880665142,
+                "min": 2.1164158163164424,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.00451336473577283,
+                "z_score": 0.46650661366766366
+              },
+              "entropy_word": {
+                "baseline": 10.500130815977421,
+                "cohens_d": 9.009121996695331,
+                "delta": 0.18381021402292852,
+                "max": 10.344467869854222,
+                "mean": 10.316320601954493,
+                "min": 10.247045442860045,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.02040267787364325,
+                "z_score": 9.009121996695331
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07655841787325714,
+                "cohens_d": -0.010884244348891913,
+                "delta": -1.3818296396850283e-06,
+                "max": 0.07677294873767326,
+                "mean": 0.07655979970289682,
+                "min": 0.07630072552867902,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0001269568741192132,
+                "z_score": -0.010884244348891913
+              },
+              "mean_word_length": {
+                "baseline": 5.055444516547697,
+                "cohens_d": 0.050836327032634396,
+                "delta": 0.0007345879299158753,
+                "max": 5.084490590525633,
+                "mean": 5.054709928617781,
+                "min": 5.019156391953277,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.014450059097391247,
+                "z_score": 0.050836327032634396
+              },
+              "n_glyphs": {
+                "baseline": 26.0,
+                "cohens_d": 0.6380774695464956,
+                "delta": 0.3000000000000007,
+                "max": 26.0,
+                "mean": 25.7,
+                "min": 25.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.47016234598162726,
+                "z_score": 0.6380774695464956
+              },
+              "n_types": {
+                "baseline": 8484.0,
+                "cohens_d": 53.160055894936825,
+                "delta": 2349.25,
+                "max": 6203.0,
+                "mean": 6134.75,
+                "min": 5990.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 44.192015234952976,
+                "z_score": 53.160055894936825
+              },
+              "zipf_slope": {
+                "baseline": -0.8894462823431154,
+                "cohens_d": 24.931622344361852,
+                "delta": 0.11499692836587327,
+                "max": -0.9968803513554682,
+                "mean": -1.0044432107089887,
+                "min": -1.0174537056177884,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.004612492792386581,
+                "z_score": 24.931622344361852
+              }
+            }
+          }
+        },
+        "grille_generate": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.7754538736373214,
+              "mean": 0.7751824456933456,
+              "min": 0.774936777493026,
+              "n": 20,
+              "sd": 0.00013444025592068053
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8747355989992833,
+                "cohens_d": 13.223277767761163,
+                "delta": 0.02944847814487961,
+                "max": 3.8487562585377133,
+                "mean": 3.8452871208544037,
+                "min": 3.839188719838948,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0022270180406159267,
+                "z_score": 13.223277767761163
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1298421025656467,
+                "cohens_d": -0.7870731327228135,
+                "delta": -0.006732328796101861,
+                "max": 2.1545987491212824,
+                "mean": 2.1365744313617485,
+                "min": 2.120489738464845,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.00855362547164065,
+                "z_score": -0.7870731327228135
+              },
+              "entropy_word": {
+                "baseline": 10.500130815977421,
+                "cohens_d": 615.3147147931735,
+                "delta": 4.7117955871456685,
+                "max": 5.804606841690199,
+                "mean": 5.788335228831753,
+                "min": 5.779730775684178,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.007657537637027664,
+                "z_score": 615.3147147931735
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07655841787325714,
+                "cohens_d": -15.165476944997865,
+                "delta": -0.0024979002771227804,
+                "max": 0.0793869806743491,
+                "mean": 0.07905631815037992,
+                "min": 0.07878453780120982,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.00016470964191776905,
+                "z_score": -15.165476944997865
+              },
+              "mean_word_length": {
+                "baseline": 5.055444516547697,
+                "cohens_d": 1379.6353000118986,
+                "delta": 3.5700103828682677,
+                "max": 1.49020116807268,
+                "mean": 1.485434133679429,
+                "min": 1.480259571706684,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0025876478971199697,
+                "z_score": 1379.6353000118986
+              },
+              "n_glyphs": {
+                "baseline": 26.0,
+                "cohens_d": 2.6647415367399385,
+                "delta": 1.0500000000000007,
+                "max": 26.0,
+                "mean": 24.95,
+                "min": 24.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.39403446282620613,
+                "z_score": 2.6647415367399385
+              },
+              "n_types": {
+                "baseline": 8484.0,
+                "cohens_d": 1649.096796852443,
+                "delta": 8245.05,
+                "max": 250.0,
+                "mean": 238.95,
+                "min": 226.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 4.999736835179691,
+                "z_score": 1649.096796852443
+              },
+              "zipf_slope": {
+                "baseline": -0.8894462823431154,
+                "cohens_d": 75.53043978985109,
+                "delta": 1.3333565015347228,
+                "max": -2.19049055168053,
+                "mean": -2.2228027838778384,
+                "min": -2.258895583079095,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.017653233653140782,
+                "z_score": 75.53043978985109
+              }
+            }
+          }
+        },
+        "self_citation": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.0007081907469214617,
+              "mean": 0.0004008866370148087,
+              "min": 0.00019712108456619167,
+              "n": 20,
+              "sd": 0.0001470182776039192
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8747355989992833,
+                "cohens_d": -60.35783192887742,
+                "delta": -0.24105770163784257,
+                "max": 4.121558484210504,
+                "mean": 4.115793300637126,
+                "min": 4.108059205324739,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.003993809816129457,
+                "z_score": -60.35783192887742
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1298421025656467,
+                "cohens_d": -73.12847676774429,
+                "delta": -0.8085154542743664,
+                "max": 2.9577928534755125,
+                "mean": 2.938357556840013,
+                "min": 2.9150650064862877,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.01105609592884326,
+                "z_score": -73.12847676774429
+              },
+              "entropy_word": {
+                "baseline": 10.500130815977421,
+                "cohens_d": -51.29274214856734,
+                "delta": -1.3148427558535793,
+                "max": 11.869255455865066,
+                "mean": 11.814973571831,
+                "min": 11.76559555859472,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.025634089751824747,
+                "z_score": -51.29274214856734
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07655841787325714,
+                "cohens_d": 40.781086560872254,
+                "delta": 0.008425122975254967,
+                "max": 0.06859838496012587,
+                "mean": 0.06813329489800217,
+                "min": 0.06778631630312489,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.00020659388176622347,
+                "z_score": 40.781086560872254
+              },
+              "mean_word_length": {
+                "baseline": 5.055444516547697,
+                "cohens_d": 0.13914056793009522,
+                "delta": 0.003732641142115689,
+                "max": 5.105775470473718,
+                "mean": 5.051711875405581,
+                "min": 4.998909798831927,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.026826404388337576,
+                "z_score": 0.13914056793009522
+              },
+              "n_glyphs": {
+                "baseline": 26.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 26.0,
+                "mean": 26.0,
+                "min": 26.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_types": {
+                "baseline": 8484.0,
+                "cohens_d": -8.168322555592729,
+                "delta": -608.7000000000007,
+                "max": 9231.0,
+                "mean": 9092.7,
+                "min": 8966.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 74.51958414438873,
+                "z_score": -8.168322555592729
+              },
+              "zipf_slope": {
+                "baseline": -0.8894462823431154,
+                "cohens_d": -11.97017471280877,
+                "delta": -0.04881369145758818,
+                "max": -0.8336337257606379,
+                "mean": -0.8406325908855272,
+                "min": -0.849079400431129,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.004077943106824894,
+                "z_score": -11.97017471280877
+              }
+            }
+          }
+        },
+        "shuffle_glyphs_within_words": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.0,
+              "mean": 0.0,
+              "min": 0.0,
+              "n": 20,
+              "sd": 0.0
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8747355989992833,
+                "cohens_d": null,
+                "delta": 8.881784197001252e-16,
+                "max": 3.8747355989992833,
+                "mean": 3.8747355989992824,
+                "min": 3.874735598999283,
+                "n": 20,
+                "outside_range": false,
+                "sd": 9.930136612989092e-17,
+                "z_score": null
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1298421025656467,
+                "cohens_d": -766.9987359817407,
+                "delta": -1.4585440032039516,
+                "max": 3.5912585373126937,
+                "mean": 3.5883861057695983,
+                "min": 3.584497983913375,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.00190162504158113,
+                "z_score": -766.9987359817407
+              },
+              "entropy_word": {
+                "baseline": 10.500130815977421,
+                "cohens_d": -1409.9335749938996,
+                "delta": -3.0880550566181153,
+                "max": 13.592209087988019,
+                "mean": 13.588185872595536,
+                "min": 13.58511598919515,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0021902131500283455,
+                "z_score": -1409.9335749938996
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07655841787325714,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 0.07655841787325714,
+                "mean": 0.07655841787325714,
+                "min": 0.07655841787325714,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "mean_word_length": {
+                "baseline": 5.055444516547697,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 5.055444516547697,
+                "mean": 5.055444516547697,
+                "min": 5.055444516547697,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_glyphs": {
+                "baseline": 26.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 26.0,
+                "mean": 26.0,
+                "min": 26.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_types": {
+                "baseline": 8484.0,
+                "cohens_d": -417.56084799667263,
+                "delta": -15367.55,
+                "max": 23929.0,
+                "mean": 23851.55,
+                "min": 23809.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 36.80313916816851,
+                "z_score": -417.56084799667263
+              },
+              "zipf_slope": {
+                "baseline": -0.8894462823431154,
+                "cohens_d": -304.2045952696661,
+                "delta": -0.45026828111153483,
+                "max": -0.4361194092647932,
+                "mean": -0.4391780012315806,
+                "min": -0.4408961852504497,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0014801495050145075,
+                "z_score": -304.2045952696661
+              }
+            }
+          }
+        },
+        "shuffle_words": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.0,
+              "mean": 0.0,
+              "min": 0.0,
+              "n": 20,
+              "sd": 0.0
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8747355989992833,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 3.8747355989992838,
+                "mean": 3.8747355989992833,
+                "min": 3.8747355989992824,
+                "n": 20,
+                "outside_range": false,
+                "sd": 3.666302583668719e-16,
+                "z_score": null
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1298421025656467,
+                "cohens_d": null,
+                "delta": 1.7763568394002505e-15,
+                "max": 2.1298421025656467,
+                "mean": 2.129842102565645,
+                "min": 2.1298421025656427,
+                "n": 20,
+                "outside_range": false,
+                "sd": 1.0113971720343539e-15,
+                "z_score": null
+              },
+              "entropy_word": {
+                "baseline": 10.500130815977421,
+                "cohens_d": null,
+                "delta": 3.979039320256561e-13,
+                "max": 10.500130815977059,
+                "mean": 10.500130815977023,
+                "min": 10.500130815976977,
+                "n": 20,
+                "outside_range": false,
+                "sd": 2.682921006510749e-14,
+                "z_score": null
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07655841787325714,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 0.07655841787325714,
+                "mean": 0.07655841787325714,
+                "min": 0.07655841787325714,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "mean_word_length": {
+                "baseline": 5.055444516547697,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 5.055444516547697,
+                "mean": 5.055444516547697,
+                "min": 5.055444516547697,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_glyphs": {
+                "baseline": 26.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 26.0,
+                "mean": 26.0,
+                "min": 26.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_types": {
+                "baseline": 8484.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 8484.0,
+                "mean": 8484.0,
+                "min": 8484.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "zipf_slope": {
+                "baseline": -0.8894462823431154,
+                "cohens_d": null,
+                "delta": -1.1102230246251565e-16,
+                "max": -0.8894462823431154,
+                "mean": -0.8894462823431153,
+                "min": -0.8894462823431154,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              }
+            }
+          }
+        },
+        "unigram_random": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.00012948289729447306,
+              "mean": 7.127792543062432e-05,
+              "min": 4.0924510625721505e-05,
+              "n": 20,
+              "sd": 2.454833697497755e-05
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8747355989992833,
+                "cohens_d": -0.02969377661763077,
+                "delta": -4.632750763056137e-05,
+                "max": 3.87857691213296,
+                "mean": 3.874781926506914,
+                "min": 3.871874771883966,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0015601756633090002,
+                "z_score": -0.02969377661763077
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.1298421025656467,
+                "cohens_d": 0.4901813264350631,
+                "delta": 0.0016263745181115397,
+                "max": 2.1340858770121645,
+                "mean": 2.128215728047535,
+                "min": 2.122102494103374,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0033179038661869426,
+                "z_score": 0.4901813264350631
+              },
+              "entropy_word": {
+                "baseline": 10.500130815977421,
+                "cohens_d": 12.6095464386979,
+                "delta": 0.18570515722143988,
+                "max": 10.333637736506487,
+                "mean": 10.314425658755981,
+                "min": 10.281255724697335,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.014727346310532035,
+                "z_score": 12.6095464386979
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07655841787325714,
+                "cohens_d": -0.047630124603545584,
+                "delta": -5.865328422741123e-06,
+                "max": 0.07694851561938523,
+                "mean": 0.07656428320167988,
+                "min": 0.07638021909110469,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.00012314325170387038,
+                "z_score": -0.047630124603545584
+              },
+              "mean_word_length": {
+                "baseline": 5.055444516547697,
+                "cohens_d": 0.3286785563278902,
+                "delta": 0.0034432186891635297,
+                "max": 5.072083062946139,
+                "mean": 5.052001297858533,
+                "min": 5.026606099935107,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.010475945640118273,
+                "z_score": 0.3286785563278902
+              },
+              "n_glyphs": {
+                "baseline": 26.0,
+                "cohens_d": 0.7152191702817157,
+                "delta": 0.3500000000000014,
+                "max": 26.0,
+                "mean": 25.65,
+                "min": 25.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.4893604849295929,
+                "z_score": 0.7152191702817157
+              },
+              "n_types": {
+                "baseline": 8484.0,
+                "cohens_d": 59.30506442036953,
+                "delta": 2352.7,
+                "max": 6217.0,
+                "mean": 6131.3,
+                "min": 6048.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 39.67114820622161,
+                "z_score": 59.30506442036953
+              },
+              "zipf_slope": {
+                "baseline": -0.8894462823431154,
+                "cohens_d": 26.672989965535287,
+                "delta": 0.11428546967588604,
+                "max": -0.9937364537667343,
+                "mean": -1.0037317520190014,
+                "min": -1.0108749782079332,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.004284689111477814,
+                "z_score": 26.672989965535287
+              }
+            }
+          }
+        }
+      }
+    },
+    "ZL3b-n": {
+      "baseline": {
+        "entropy_glyph": 3.8817526635493795,
+        "entropy_glyph_conditional": 2.130509704697887,
+        "entropy_word": 10.438899729448396,
+        "index_of_coincidence": 0.07667519427863989,
+        "mean_word_length": 4.9901091579972325,
+        "n_glyphs": 28,
+        "n_tokens": 39026,
+        "n_types": 8332,
+        "zipf_slope": -0.900016980422597
+      },
+      "models": {
+        "bigram_markov": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.00015408080469589194,
+              "mean": 7.290951080056617e-05,
+              "min": 2.7857692757025357e-05,
+              "n": 20,
+              "sd": 2.6195497980077732e-05
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8817526635493795,
+                "cohens_d": -0.17765324495874413,
+                "delta": -0.0003063242286200918,
+                "max": 3.884252576229785,
+                "mean": 3.8820589877779996,
+                "min": 3.8785160395961387,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0017242816402888027,
+                "z_score": -0.17765324495874413
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.130509704697887,
+                "cohens_d": 0.08963571070369089,
+                "delta": 0.0004002828165026173,
+                "max": 2.1388776410742545,
+                "mean": 2.1301094218813845,
+                "min": 2.1228148899757433,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.00446566232766128,
+                "z_score": 0.08963571070369089
+              },
+              "entropy_word": {
+                "baseline": 10.438899729448396,
+                "cohens_d": 10.26151425457394,
+                "delta": 0.17440522961180527,
+                "max": 10.297836621485432,
+                "mean": 10.26449449983659,
+                "min": 10.226215719383438,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.016996051974889216,
+                "z_score": 10.26151425457394
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07667519427863989,
+                "cohens_d": 0.11184877462065348,
+                "delta": 1.4351503629217444e-05,
+                "max": 0.07695416664291858,
+                "mean": 0.07666084277501067,
+                "min": 0.07649146261459104,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.00012831167509784556,
+                "z_score": 0.11184877462065348
+              },
+              "mean_word_length": {
+                "baseline": 4.9901091579972325,
+                "cohens_d": 0.20384792163193446,
+                "delta": 0.002181878747501642,
+                "max": 5.005586019576692,
+                "mean": 4.987927279249731,
+                "min": 4.96773945574745,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.010703463297708857,
+                "z_score": 0.20384792163193446
+              },
+              "n_glyphs": {
+                "baseline": 28.0,
+                "cohens_d": 0.6380774695464956,
+                "delta": 0.3000000000000007,
+                "max": 28.0,
+                "mean": 27.7,
+                "min": 27.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.47016234598162726,
+                "z_score": 0.6380774695464956
+              },
+              "n_types": {
+                "baseline": 8332.0,
+                "cohens_d": 49.43676611489079,
+                "delta": 2288.7,
+                "max": 6149.0,
+                "mean": 6043.3,
+                "min": 5973.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 46.29550393084113,
+                "z_score": 49.43676611489079
+              },
+              "zipf_slope": {
+                "baseline": -0.900016980422597,
+                "cohens_d": 35.021790613904656,
+                "delta": 0.11357794738690585,
+                "max": -1.007228709413341,
+                "mean": -1.0135949278095029,
+                "min": -1.0192490860129737,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.003243065114489382,
+                "z_score": 35.021790613904656
+              }
+            }
+          }
+        },
+        "grille_generate": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.7611980532410554,
+              "mean": 0.7609065407025104,
+              "min": 0.7607314556265703,
+              "n": 20,
+              "sd": 0.0001330707641392811
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8817526635493795,
+                "cohens_d": 9.312788170895194,
+                "delta": 0.029713016982973794,
+                "max": 3.8570257315678607,
+                "mean": 3.8520396465664057,
+                "min": 3.847264126452521,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0031905608114049504,
+                "z_score": 9.312788170895194
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.130509704697887,
+                "cohens_d": -1.0809556466302352,
+                "delta": -0.012810179229929552,
+                "max": 2.167217863846081,
+                "mean": 2.1433198839278167,
+                "min": 2.1278011856866037,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.011850790797812963,
+                "z_score": -1.0809556466302352
+              },
+              "entropy_word": {
+                "baseline": 10.438899729448396,
+                "cohens_d": 555.64413698906,
+                "delta": 4.650300957121519,
+                "max": 5.802882039616813,
+                "mean": 5.7885987723268775,
+                "min": 5.772521757195422,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.008369207281337835,
+                "z_score": 555.64413698906
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07667519427863989,
+                "cohens_d": -9.865133280800817,
+                "delta": -0.002537706077687954,
+                "max": 0.07967253259129002,
+                "mean": 0.07921290035632784,
+                "min": 0.07875219311153403,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0002572399181495855,
+                "z_score": -9.865133280800817
+              },
+              "mean_word_length": {
+                "baseline": 4.9901091579972325,
+                "cohens_d": 1059.0335433903133,
+                "delta": 3.5083469994362733,
+                "max": 1.486188694716343,
+                "mean": 1.4817621585609593,
+                "min": 1.474581048531748,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0033127817540178238,
+                "z_score": 1059.0335433903133
+              },
+              "n_glyphs": {
+                "baseline": 28.0,
+                "cohens_d": 0.9093835369447751,
+                "delta": 0.5500000000000007,
+                "max": 28.0,
+                "mean": 27.45,
+                "min": 26.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.6048053188292994,
+                "z_score": 0.9093835369447751
+              },
+              "n_types": {
+                "baseline": 8332.0,
+                "cohens_d": 1843.5838441190751,
+                "delta": 8067.1,
+                "max": 275.0,
+                "mean": 264.9,
+                "min": 257.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 4.375770608824534,
+                "z_score": 1843.5838441190751
+              },
+              "zipf_slope": {
+                "baseline": -0.900016980422597,
+                "cohens_d": 68.85248804516402,
+                "delta": 1.335253820609836,
+                "max": -2.197203738825679,
+                "mean": -2.235270801032433,
+                "min": -2.276277235590249,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.019392963980240943,
+                "z_score": 68.85248804516402
+              }
+            }
+          }
+        },
+        "self_citation": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.0005706199138508234,
+              "mean": 0.00029760229980813866,
+              "min": 0.0001234322651684343,
+              "n": 20,
+              "sd": 0.0001210432543104915
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8817526635493795,
+                "cohens_d": -90.91012995109052,
+                "delta": -0.2684565910535097,
+                "max": 4.154709705093927,
+                "mean": 4.150209254602889,
+                "min": 4.144134127770657,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.002952988750515909,
+                "z_score": -90.91012995109052
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.130509704697887,
+                "cohens_d": -89.7413783766405,
+                "delta": -0.82370222671614,
+                "max": 2.9725782281085826,
+                "mean": 2.954211931414027,
+                "min": 2.9323205170331823,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0091786224104905,
+                "z_score": -89.7413783766405
+              },
+              "entropy_word": {
+                "baseline": 10.438899729448396,
+                "cohens_d": -51.40542268639139,
+                "delta": -1.3494689779203686,
+                "max": 11.827583122644278,
+                "mean": 11.788368707368765,
+                "min": 11.72951057779826,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.02625149074550096,
+                "z_score": -51.40542268639139
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07667519427863989,
+                "cohens_d": 61.267981072258706,
+                "delta": 0.008993121248956737,
+                "max": 0.06802712884904956,
+                "mean": 0.06768207302968315,
+                "min": 0.06742875765892975,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.00014678337839058806,
+                "z_score": 61.267981072258706
+              },
+              "mean_word_length": {
+                "baseline": 4.9901091579972325,
+                "cohens_d": 0.2389282096757204,
+                "delta": 0.005511710141956172,
+                "max": 5.020345410751807,
+                "mean": 4.984597447855276,
+                "min": 4.918233997847588,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.02306847797267978,
+                "z_score": 0.2389282096757204
+              },
+              "n_glyphs": {
+                "baseline": 28.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 28.0,
+                "mean": 28.0,
+                "min": 28.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_types": {
+                "baseline": 8332.0,
+                "cohens_d": -9.191380983284887,
+                "delta": -799.5,
+                "max": 9296.0,
+                "mean": 9131.5,
+                "min": 8966.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 86.98366452809886,
+                "z_score": -9.191380983284887
+              },
+              "zipf_slope": {
+                "baseline": -0.900016980422597,
+                "cohens_d": -12.711389200660488,
+                "delta": -0.055662324740510805,
+                "max": -0.8362185459138617,
+                "mean": -0.8443546556820862,
+                "min": -0.8504031237354688,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.004378933243395503,
+                "z_score": -12.711389200660488
+              }
+            }
+          }
+        },
+        "shuffle_glyphs_within_words": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.0,
+              "mean": 0.0,
+              "min": 0.0,
+              "n": 20,
+              "sd": 0.0
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8817526635493795,
+                "cohens_d": null,
+                "delta": -4.440892098500626e-16,
+                "max": 3.88175266354938,
+                "mean": 3.88175266354938,
+                "min": 3.8817526635493795,
+                "n": 20,
+                "outside_range": false,
+                "sd": 2.232102014110436e-16,
+                "z_score": null
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.130509704697887,
+                "cohens_d": -699.9707466376034,
+                "delta": -1.4599184477691134,
+                "max": 3.5937822719044132,
+                "mean": 3.5904281524670005,
+                "min": 3.5868387063916387,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0020856849443809094,
+                "z_score": -699.9707466376034
+              },
+              "entropy_word": {
+                "baseline": 10.438899729448396,
+                "cohens_d": -1374.5121030178625,
+                "delta": -3.095437512119865,
+                "max": 13.538734633818873,
+                "mean": 13.534337241568261,
+                "min": 13.530628385635188,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0022520263774495394,
+                "z_score": -1374.5121030178625
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07667519427863989,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 0.07667519427863989,
+                "mean": 0.07667519427863989,
+                "min": 0.07667519427863989,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "mean_word_length": {
+                "baseline": 4.9901091579972325,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 4.9901091579972325,
+                "mean": 4.9901091579972325,
+                "min": 4.9901091579972325,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_glyphs": {
+                "baseline": 28.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 28.0,
+                "mean": 28.0,
+                "min": 28.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_types": {
+                "baseline": 8332.0,
+                "cohens_d": -607.3701172859791,
+                "delta": -15406.900000000001,
+                "max": 23782.0,
+                "mean": 23738.9,
+                "min": 23697.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 25.366575604419623,
+                "z_score": -607.3701172859791
+              },
+              "zipf_slope": {
+                "baseline": -0.900016980422597,
+                "cohens_d": -512.4789267686949,
+                "delta": -0.45222757339056313,
+                "max": -0.4460118159223291,
+                "mean": -0.4477894070320339,
+                "min": -0.44909107470747434,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.0008824315494140777,
+                "z_score": -512.4789267686949
+              }
+            }
+          }
+        },
+        "shuffle_words": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.0,
+              "mean": 0.0,
+              "min": 0.0,
+              "n": 20,
+              "sd": 0.0
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8817526635493795,
+                "cohens_d": null,
+                "delta": -4.440892098500626e-16,
+                "max": 3.8817526635493804,
+                "mean": 3.88175266354938,
+                "min": 3.881752663549379,
+                "n": 20,
+                "outside_range": false,
+                "sd": 2.9790409838967276e-16,
+                "z_score": null
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.130509704697887,
+                "cohens_d": null,
+                "delta": -4.440892098500626e-16,
+                "max": 2.130509704697889,
+                "mean": 2.1305097046978876,
+                "min": 2.1305097046978854,
+                "n": 20,
+                "outside_range": false,
+                "sd": 8.677849802937816e-16,
+                "z_score": null
+              },
+              "entropy_word": {
+                "baseline": 10.438899729448396,
+                "cohens_d": null,
+                "delta": 7.105427357601002e-15,
+                "max": 10.438899729448401,
+                "mean": 10.438899729448389,
+                "min": 10.438899729448373,
+                "n": 20,
+                "outside_range": false,
+                "sd": 8.373606079560017e-15,
+                "z_score": null
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07667519427863989,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 0.07667519427863989,
+                "mean": 0.07667519427863989,
+                "min": 0.07667519427863989,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "mean_word_length": {
+                "baseline": 4.9901091579972325,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 4.9901091579972325,
+                "mean": 4.9901091579972325,
+                "min": 4.9901091579972325,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_glyphs": {
+                "baseline": 28.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 28.0,
+                "mean": 28.0,
+                "min": 28.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "n_types": {
+                "baseline": 8332.0,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": 8332.0,
+                "mean": 8332.0,
+                "min": 8332.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              },
+              "zipf_slope": {
+                "baseline": -0.900016980422597,
+                "cohens_d": null,
+                "delta": 0.0,
+                "max": -0.900016980422597,
+                "mean": -0.900016980422597,
+                "min": -0.900016980422597,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0,
+                "z_score": null
+              }
+            }
+          }
+        },
+        "unigram_random": {
+          "summary": {
+            "js_word_length": {
+              "max": 0.00012719022886138683,
+              "mean": 6.66257423393433e-05,
+              "min": 2.6071885619713132e-05,
+              "n": 20,
+              "sd": 2.4040242182342096e-05
+            },
+            "metrics": {
+              "entropy_glyph": {
+                "baseline": 3.8817526635493795,
+                "cohens_d": 0.26459555953114894,
+                "delta": 0.0003794691136436157,
+                "max": 3.884539018785136,
+                "mean": 3.881373194435736,
+                "min": 3.87912798358349,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.001434147701934293,
+                "z_score": 0.26459555953114894
+              },
+              "entropy_glyph_conditional": {
+                "baseline": 2.130509704697887,
+                "cohens_d": 0.30066331569208943,
+                "delta": 0.001042744738705803,
+                "max": 2.136075125890584,
+                "mean": 2.1294669599591813,
+                "min": 2.124768766357116,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.0034681475400666515,
+                "z_score": 0.30066331569208943
+              },
+              "entropy_word": {
+                "baseline": 10.438899729448396,
+                "cohens_d": 14.589648840761457,
+                "delta": 0.17944128825853056,
+                "max": 10.277384387038552,
+                "mean": 10.259458441189865,
+                "min": 10.23598426372883,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.01229921913933915,
+                "z_score": 14.589648840761457
+              },
+              "index_of_coincidence": {
+                "baseline": 0.07667519427863989,
+                "cohens_d": -0.013314391431761505,
+                "delta": -1.4849248029802364e-06,
+                "max": 0.07688715320028076,
+                "mean": 0.07667667920344287,
+                "min": 0.07643423085597448,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.00011152780137122494,
+                "z_score": -0.013314391431761505
+              },
+              "mean_word_length": {
+                "baseline": 4.9901091579972325,
+                "cohens_d": 0.4577851766072136,
+                "delta": 0.0041049556705790025,
+                "max": 5.001383692922667,
+                "mean": 4.9860042023266535,
+                "min": 4.960077896786758,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.008966991244675261,
+                "z_score": 0.4577851766072136
+              },
+              "n_glyphs": {
+                "baseline": 28.0,
+                "cohens_d": 0.7958224257542186,
+                "delta": 0.3999999999999986,
+                "max": 28.0,
+                "mean": 27.6,
+                "min": 27.0,
+                "n": 20,
+                "outside_range": false,
+                "sd": 0.5026246899500346,
+                "z_score": 0.7958224257542186
+              },
+              "n_types": {
+                "baseline": 8332.0,
+                "cohens_d": 94.264647891042,
+                "delta": 2298.95,
+                "max": 6085.0,
+                "mean": 6033.05,
+                "min": 5983.0,
+                "n": 20,
+                "outside_range": true,
+                "sd": 24.38825213305093,
+                "z_score": 94.264647891042
+              },
+              "zipf_slope": {
+                "baseline": -0.900016980422597,
+                "cohens_d": 33.6207190198409,
+                "delta": 0.11487623512301504,
+                "max": -1.0075063369030055,
+                "mean": -1.014893215545612,
+                "min": -1.01929739876712,
+                "n": 20,
+                "outside_range": true,
+                "sd": 0.003416828624492596,
+                "z_score": 33.6207190198409
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
