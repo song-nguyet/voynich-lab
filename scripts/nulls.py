@@ -1,8 +1,31 @@
 from __future__ import annotations
 
+import bisect
 import random
 from collections import Counter
 from collections.abc import Sequence
+
+
+class _WeightedSampler:
+    """Fast equivalent of repeatedly calling random.choices(..., k=1)."""
+
+    def __init__(self, rng: random.Random, counts: Counter[str]) -> None:
+        self._rng = rng
+        self._population = list(counts)
+        cumulative: list[int] = []
+        running = 0
+        for token in self._population:
+            running += counts[token]
+            cumulative.append(running)
+        self._cumulative = cumulative
+        self._total = running
+
+    def sample(self) -> str:
+        target = self._rng.random() * self._total
+        index = bisect.bisect(self._cumulative, target)
+        if index >= len(self._population):
+            index = len(self._population) - 1
+        return self._population[index]
 
 
 def shuffle_words(tokens: Sequence[str], seed: int) -> list[str]:
@@ -50,25 +73,23 @@ def bigram_markov(
         return []
     rng = random.Random(seed)
     frequencies = Counter(tokens)
-    population = list(frequencies)
-    weights = [frequencies[token] for token in population]
+    unigram_sampler = _WeightedSampler(rng, frequencies)
 
     bigrams: dict[str, Counter[str]] = {}
     for left, right in zip(tokens, tokens[1:]):
         bigrams.setdefault(left, Counter())[right] += 1
+    bigram_samplers = {
+        left: _WeightedSampler(rng, counts) for left, counts in bigrams.items()
+    }
 
-    current = rng.choices(population, weights=weights, k=1)[0]
+    current = unigram_sampler.sample()
     output = [current]
     while len(output) < count:
-        next_counts = bigrams.get(current)
-        if next_counts:
-            next_population = list(next_counts)
-            next_weights = [next_counts[token] for token in next_population]
-            current = rng.choices(
-                next_population, weights=next_weights, k=1
-            )[0]
+        next_sampler = bigram_samplers.get(current)
+        if next_sampler is not None:
+            current = next_sampler.sample()
         else:
-            current = rng.choices(population, weights=weights, k=1)[0]
+            current = unigram_sampler.sample()
         output.append(current)
     return output
 
@@ -87,8 +108,7 @@ def self_citation(
         return []
     rng = random.Random(seed)
     frequencies = Counter(tokens)
-    population = list(frequencies)
-    weights = [frequencies[token] for token in population]
+    unigram_sampler = _WeightedSampler(rng, frequencies)
     alphabet = sorted({char for token in tokens for char in token})
 
     output: list[str] = []
@@ -96,7 +116,7 @@ def self_citation(
         if index > 0 and rng.random() < copy_prob:
             candidate = output[-1]
         else:
-            candidate = rng.choices(population, weights=weights, k=1)[0]
+            candidate = unigram_sampler.sample()
         if candidate and alphabet and rng.random() < mutate_prob:
             chars = list(candidate)
             position = rng.randrange(len(chars))
