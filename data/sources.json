@@ -47,6 +47,51 @@
       "notes": "v101 alphabet (v101 2.0); cross-alphabet reference, not used in EVA reconciliation"
     },
     {
+      "id": "ud_lat_proiel",
+      "kind": "control_corpus",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Latin-PROIEL/56e6e8c8f6b1c6388dba17c807a9da19f6141b23/la_proiel-ud-test.conllu",
+      "path": "controls/la_proiel-ud-test.conllu",
+      "attribution": "Universal Dependencies UD_Latin-PROIEL treebank contributors (PROIEL project); https://github.com/UniversalDependencies/UD_Latin-PROIEL",
+      "license": "CC BY-NC-SA 4.0 (see UD_Latin-PROIEL LICENSE.txt); non-commercial; raw file not redistributed in this repo",
+      "notes": "Known-language control lat (Latin); UD test split; pinned commit 56e6e8c8f6b1c6388dba17c807a9da19f6141b23; SHA-256 bd3d538cf242e8940f09247fd55dc8f9417706f88c6685edd3c0873ebcea05bc"
+    },
+    {
+      "id": "ud_ita_isdt",
+      "kind": "control_corpus",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Italian-ISDT/155bd688b87b02a0df4dfc36908546a3cf274688/it_isdt-ud-dev.conllu",
+      "path": "controls/it_isdt-ud-dev.conllu",
+      "attribution": "Universal Dependencies UD_Italian-ISDT treebank contributors (ISDT / Italian National Corpus); https://github.com/UniversalDependencies/UD_Italian-ISDT",
+      "license": "CC BY-NC-SA 3.0 (see UD_Italian-ISDT LICENSE.txt); non-commercial; raw file not redistributed in this repo",
+      "notes": "Known-language control ita (Italian); UD dev split; pinned commit 155bd688b87b02a0df4dfc36908546a3cf274688; SHA-256 1bc7dda04c58a4d87e2e6607a0e612462b87e7da6dde56be610d3749521af744"
+    },
+    {
+      "id": "ud_deu_gsd",
+      "kind": "control_corpus",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_German-GSD/f223fbc336bcbf445ccc3a9c05d5833023cb6148/de_gsd-ud-dev.conllu",
+      "path": "controls/de_gsd-ud-dev.conllu",
+      "attribution": "Universal Dependencies UD_German-GSD treebank contributors; https://github.com/UniversalDependencies/UD_German-GSD",
+      "license": "CC BY-SA 4.0 (see UD_German-GSD LICENSE.txt); raw file not redistributed in this repo",
+      "notes": "Known-language control deu (German); UD dev split; pinned commit f223fbc336bcbf445ccc3a9c05d5833023cb6148; SHA-256 01e8e674973592747ffe9a8c77fcf9d2f5936a8484e731ad4f76254318a8952c"
+    },
+    {
+      "id": "ud_heb_htb",
+      "kind": "control_corpus",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Hebrew-HTB/9c6125f816a5f94e9db7f7e700197b1362e300d0/he_htb-ud-test.conllu",
+      "path": "controls/he_htb-ud-test.conllu",
+      "attribution": "Universal Dependencies UD_Hebrew-HTB treebank contributors; https://github.com/UniversalDependencies/UD_Hebrew-HTB",
+      "license": "CC BY-NC-SA 4.0 (see UD_Hebrew-HTB LICENSE.txt); non-commercial; raw file not redistributed in this repo",
+      "notes": "Known-language control heb (Hebrew); UD test split; pinned commit 9c6125f816a5f94e9db7f7e700197b1362e300d0; SHA-256 026fcebd2e953776fe9e954ae5506a2c9d1a7449266ce0cbe76b3297ed793ce7"
+    },
+    {
+      "id": "ud_arb_padt",
+      "kind": "control_corpus",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Arabic-PADT/30c8a6fc7f16adee5b2986632d3786b56aef2e6c/ar_padt-ud-test.conllu",
+      "path": "controls/ar_padt-ud-test.conllu",
+      "attribution": "Universal Dependencies UD_Arabic-PADT treebank contributors (Prague Arabic Dependency Treebank); https://github.com/UniversalDependencies/UD_Arabic-PADT",
+      "license": "CC BY-NC-SA 3.0 (see UD_Arabic-PADT LICENSE.txt); non-commercial; raw file not redistributed in this repo",
+      "notes": "Known-language control arb (Arabic); UD test split; pinned commit 30c8a6fc7f16adee5b2986632d3786b56aef2e6c; SHA-256 d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+    },
+    {
       "id": "voynich_pdf",
       "kind": "image_archive",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Voynich_Manuscript.pdf",
