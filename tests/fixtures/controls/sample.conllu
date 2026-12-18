@@ -1,0 +1,12 @@
+# sent_id = 1
+# text = Abc def.
+1-2	Abc	def	_	_	_	_	_	_	_
+1	Abc	abc	NOUN	_	_	_	_	_	_
+2	def	def	NOUN	_	_	_	_	_	_
+3	.	.	PUNCT	_	_	_	_	_	_
+
+# sent_id = 2
+# text = Déjà vu!
+1	Déjà	deja	ADV	_	_	_	_	_	_
+2	vu	voir	VERB	_	_	_	_	_	_
+3	!	!	PUNCT	_	_	_	_	_	_
