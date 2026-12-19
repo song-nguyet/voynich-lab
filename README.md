@@ -28,13 +28,19 @@ unless recorded as a pre-registered test in `HYPOTHESES.md` and `LEDGER.md`
 ## Commands
 
 ```bash
-make fetch   # download and hash configured sources (Yale 403 recorded)
-make test    # run the offline unit tests (stdlib + NumPy)
-make phase1  # build tokens, reconciliation, baseline, nulls, and comparison
+make fetch      # download and hash configured sources (Yale 403 recorded)
+make test       # run the offline unit tests (stdlib + NumPy)
+make phase1     # build tokens, reconciliation, baseline, nulls, and comparison
+make phase2     # run pre-registered hypothesis tests, ledger, and figure
+make report     # render reports/final.md from Phase 1/Phase 2 artifacts
+make reproduce  # fetch + phase1 + phase2 + report (./reproduce.sh wrapper)
 ```
 
 `make fetch` uses `--allow-fail` so the recorded Yale HTTP 403 stays an error
-entry while hash checks remain enforced for every downloaded source.
+entry while hash checks remain enforced for every downloaded source. `make
+phase2` refuses to run unless `HYPOTHESES.md` is committed and clean in git,
+and records its commit and SHA-256 in the Phase 2 artifact; it never alters the
+pre-registration.
 
 ## Phase 1 outputs
 
@@ -80,7 +86,11 @@ and writes under `data/processed/`:
   descriptive baseline, null models and controls).
 - Phase 2 (P3–P5): plan at
   `docs/superpowers/plans/2026-12-18-voynich-lab-phase2.md`; pre-registered
-  hypothesis tests, falsification gate, and final report/repro package.
+  hypotheses in `HYPOTHESES.md`, P4 falsification gate in `FALSIFICATION.md`,
+  implementation through `make phase2`/`make report`/`make reproduce`
+  complete. Phase 2 results are recorded in `LEDGER.md` and
+  `reports/final.md` when run on real data; the Voynich ledger is separate
+  from Neuralese `CLAIMS.md`, and no outcome is a claim of decipherment.
 - No external expert review or independent reproduction yet.
 
 ## Rights
