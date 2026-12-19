@@ -153,6 +153,12 @@ class FinalReportTests(unittest.TestCase):
             )
             for heading in headings:
                 self.assertIn(heading, markdown)
+            for subheading in (
+                "### 2.1 Source manifest",
+                "### 2.2 Registration provenance",
+                "### 2.3 Input hashes",
+            ):
+                self.assertIn(subheading, markdown)
             for token in (
                 "H04",
                 "H08",

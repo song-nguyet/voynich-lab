@@ -250,7 +250,7 @@ def _manifest_lines(manifest: object) -> list[str]:
 
 
 def _input_hash_lines(hypotheses: Mapping[str, object]) -> list[str]:
-    lines = ["### 2.2 Input hashes", ""]
+    lines = ["### 2.3 Input hashes", ""]
     input_hashes = hypotheses.get("input_hashes")
     if isinstance(input_hashes, Mapping) and input_hashes:
         lines.extend(["| Input | SHA-256 |", "|---|---|"])
