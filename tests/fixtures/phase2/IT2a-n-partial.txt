@@ -1,0 +1,7 @@
+#=IVTFF Eva- 2.0 M 5
+<f1v> <! $Q=A $P=B $H=2 $C=1>
+# astronomical
+<f1v.1,@Lp> ytoail.daiin
+<f9r> <! $Q=A $P=A $H=1 $C=1>
+# herbal
+<f9r.1,@P0> daiin.chol.otol
