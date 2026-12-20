@@ -1,0 +1,696 @@
+{
+  "bh": {
+    "alpha": 0.05,
+    "ids": [
+      "H01",
+      "H02",
+      "H03",
+      "H05",
+      "H06",
+      "H07"
+    ],
+    "method": "benjamini-hochberg",
+    "p_values": {
+      "H01": 9.999000099990002e-05,
+      "H02": 0.11048895110488952,
+      "H03": 0.2385761423857614,
+      "H05": 9.999000099990002e-05,
+      "H06": 9.999000099990002e-05,
+      "H07": 9.999000099990002e-05
+    },
+    "q_values": {
+      "H01": 0.00014998500149985002,
+      "H02": 0.1325867413258674,
+      "H03": 0.2385761423857614,
+      "H05": 0.00014998500149985002,
+      "H06": 0.00014998500149985002,
+      "H07": 0.00014998500149985002
+    }
+  },
+  "hypotheses": {
+    "H01": {
+      "artifact": "data/processed/phase2/hypotheses.json",
+      "id": "H01",
+      "primary": {
+        "alternative": "two-sided",
+        "bootstrap_ci": {
+          "bias": 10715.02,
+          "estimate": 6991.0,
+          "hi": 25854.504999999994,
+          "lo": -2598.3950000000004,
+          "mean": 17706.02,
+          "method": "bias-shifted page-block percentile bootstrap",
+          "n_boot": 1000,
+          "raw_hi": 36569.524999999994,
+          "raw_lo": 8116.625,
+          "sd": 7369.479710454652,
+          "seed": 1,
+          "unit": "page"
+        },
+        "effect_size": 37.88394604868155,
+        "metric": "page_word_pair_count",
+        "n_perm": 10000,
+        "null_mean": 3564.1694,
+        "null_sd": 90.45600993086784,
+        "observed": 6991.0,
+        "p_value": 9.999000099990002e-05,
+        "q_value": 0.00014998500149985002
+      },
+      "reason": "inconclusive: primary and replication pre-registered criteria were not jointly met",
+      "replications": {
+        "IT2a-n": {
+          "criterion_met": true,
+          "criterion_note": "held-out observed > permutation null mean and one-sided greater p < 0.05",
+          "direction": "above",
+          "null_mean": 3451.278,
+          "null_sd": null,
+          "observed": 6851.0,
+          "p_value": 9.999000099990002e-05,
+          "unmapped_tokens": 0
+        },
+        "RF1b-er": {
+          "criterion_met": true,
+          "criterion_note": "held-out observed > permutation null mean and one-sided greater p < 0.05",
+          "direction": "above",
+          "null_mean": 3482.1135,
+          "null_sd": null,
+          "observed": 6910.0,
+          "p_value": 9.999000099990002e-05,
+          "unmapped_tokens": 0
+        }
+      },
+      "sensitivity_exclude_uncertain": {
+        "direction_consistent": true,
+        "note": "descriptive only; uncertain=1 tokens excluded; status unchanged",
+        "observed": 5955.0,
+        "p_value": 9.999000099990002e-05
+      },
+      "split_checks": {
+        "dev": {
+          "direction": "above",
+          "observed": 29258.0,
+          "p_value": 9.999000099990002e-05
+        },
+        "heldout_dev_direction_consistent": true
+      },
+      "status": "inconclusive",
+      "tested": true
+    },
+    "H02": {
+      "artifact": "data/processed/phase2/hypotheses.json",
+      "id": "H02",
+      "primary": {
+        "alternative": "two-sided",
+        "bootstrap_ci": {
+          "bias": 0.00022043766007738552,
+          "estimate": 0.07743720364968867,
+          "hi": 0.07903045717007398,
+          "lo": 0.07605639980417746,
+          "mean": 0.07765764130976606,
+          "method": "bias-shifted page-block percentile bootstrap",
+          "n_boot": 1000,
+          "raw_hi": 0.07925089483015137,
+          "raw_lo": 0.07627683746425484,
+          "sd": 0.0007755633670058173,
+          "seed": 1,
+          "unit": "page"
+        },
+        "cohens_d": 1.5718689926000469,
+        "control_interval": {
+          "hi": 0.07365404353341243,
+          "lo": 0.05758326625528433
+        },
+        "control_values": {
+          "arb": 0.06556102075839122,
+          "deu": 0.07033812432263112,
+          "heb": 0.05832284468312594,
+          "ita": 0.07193816149612828,
+          "lat": 0.07323494613469267
+        },
+        "effect_size": 1.7240532690107075,
+        "metric": "index_of_coincidence",
+        "n_perm": 10000,
+        "null_mean": 0.06772650904201971,
+        "null_sd": 0.0056324794495712606,
+        "observed": 0.07743720364968867,
+        "p_value": 0.11048895110488952,
+        "q_value": 0.1325867413258674,
+        "secondary": {
+          "alternative": "two-sided",
+          "bootstrap_ci": {
+            "bias": -0.002763233271608545,
+            "estimate": 3.8708008132350034,
+            "hi": 3.8884313607630645,
+            "lo": 3.8523349358154153,
+            "mean": 3.868037579963395,
+            "method": "bias-shifted page-block percentile bootstrap",
+            "n_boot": 1000,
+            "raw_hi": 3.885668127491456,
+            "raw_lo": 3.8495717025438068,
+            "sd": 0.009154474654599119,
+            "seed": 1,
+            "unit": "page"
+          },
+          "cohens_d": -1.9734106844618662,
+          "control_interval": {
+            "hi": 4.530577618204687,
+            "lo": 4.024764915661667
+          },
+          "control_values": {
+            "arb": 4.507779566597988,
+            "deu": 4.228227953684697,
+            "heb": 4.439270284903178,
+            "ita": 4.141534157187644,
+            "lat": 4.026708489877705
+          },
+          "effect_size": -2.1924210841116345,
+          "metric": "entropy_glyph",
+          "n_perm": 10000,
+          "null_mean": 4.274008584734611,
+          "null_sd": 0.18390982207826512,
+          "observed": 3.8708008132350034,
+          "p_value": 9.999000099990002e-05,
+          "side": "below"
+        },
+        "side": "above"
+      },
+      "reason": "inconclusive: compatibility or rejection criteria are not jointly met across both metrics and replication",
+      "replications": {
+        "IT2a-n": {
+          "criterion_met": false,
+          "criterion_note": "observed IC and glyph entropy both inside (support) or outside the same side (rejection) of the pooled control interval",
+          "direction": "mixed",
+          "entropy_side": "below",
+          "ic_side": "above",
+          "null_mean": 0.06772710428402987,
+          "null_sd": 0.005635498492242939,
+          "observed": 0.07750864367046979,
+          "p_value": 0.09149085091490851,
+          "rejection_criterion_met": false,
+          "unmapped_tokens": 0
+        },
+        "RF1b-er": {
+          "criterion_met": false,
+          "criterion_note": "observed IC and glyph entropy both inside (support) or outside the same side (rejection) of the pooled control interval",
+          "direction": "mixed",
+          "entropy_side": "below",
+          "ic_side": "above",
+          "null_mean": 0.06772670908975094,
+          "null_sd": 0.005631109121102979,
+          "observed": 0.07732217510097757,
+          "p_value": 0.13658634136586342,
+          "rejection_criterion_met": false,
+          "unmapped_tokens": 0
+        }
+      },
+      "sensitivity_exclude_uncertain": {
+        "direction_consistent": true,
+        "note": "descriptive only; uncertain=1 tokens excluded; status unchanged",
+        "observed": 0.07753491103059908,
+        "p_value": 0.0822917708229177
+      },
+      "split_checks": {
+        "dev": {
+          "direction": "mixed",
+          "observed": 0.07650753717639737,
+          "p_value": 0.20007999200079993
+        },
+        "heldout_dev_direction_consistent": true
+      },
+      "status": "inconclusive",
+      "tested": true
+    },
+    "H03": {
+      "artifact": "data/processed/phase2/hypotheses.json",
+      "id": "H03",
+      "primary": {
+        "alternative": "greater",
+        "best_period": 19,
+        "bootstrap_ci": {
+          "bias": -0.000735435988187972,
+          "estimate": 0.030852691254146115,
+          "hi": 0.04038053123865605,
+          "lo": 0.023548547986611226,
+          "mean": 0.030117255265958143,
+          "method": "bias-shifted page-block percentile bootstrap",
+          "n_boot": 1000,
+          "raw_hi": 0.03964509525046808,
+          "raw_lo": 0.022813111998423254,
+          "sd": 0.0043482077095109576,
+          "seed": 1,
+          "unit": "page"
+        },
+        "effect_size": 0.6641573995623489,
+        "metric": "periodicity_score",
+        "n_perm": 10000,
+        "null_mean": 0.029699001779128258,
+        "null_sd": 0.0017370723803997207,
+        "observed": 0.030852691254146115,
+        "p_value": 0.2385761423857614,
+        "q_value": 0.2385761423857614
+      },
+      "reason": "unstable: development and held-out split directions conflict",
+      "replications": {
+        "IT2a-n": {
+          "best_period": 20,
+          "criterion_met": false,
+          "criterion_note": "same best_period as primary and nominal one-sided greater p < 0.05",
+          "direction": "above",
+          "null_mean": 0.031170785745152578,
+          "null_sd": 0.001775331243375683,
+          "observed": 0.031734224599647184,
+          "p_value": 0.34996500349965004,
+          "unmapped_tokens": 0
+        },
+        "RF1b-er": {
+          "best_period": 19,
+          "criterion_met": false,
+          "criterion_note": "same best_period as primary and nominal one-sided greater p < 0.05",
+          "direction": "below",
+          "null_mean": 0.029774167475430453,
+          "null_sd": 0.0017388591754886112,
+          "observed": 0.029223830710250327,
+          "p_value": 0.6017398260173983,
+          "unmapped_tokens": 0
+        }
+      },
+      "sensitivity_exclude_uncertain": {
+        "direction_consistent": false,
+        "note": "descriptive only; uncertain=1 tokens excluded; status unchanged",
+        "observed": 0.03125757325572138,
+        "p_value": 0.5558444155584441
+      },
+      "split_checks": {
+        "dev": {
+          "direction": "below",
+          "observed": 0.009334479221614723,
+          "p_value": 0.7694230576942306
+        },
+        "heldout_dev_direction_consistent": false
+      },
+      "status": "unstable",
+      "tested": true
+    },
+    "H04": {
+      "artifact": "data/processed/phase2/hypotheses.json",
+      "id": "H04",
+      "reason": "deferred: requires abbreviation/crib data not in frozen corpus",
+      "status": "inconclusive",
+      "tested": false
+    },
+    "H05": {
+      "artifact": "data/processed/phase2/hypotheses.json",
+      "id": "H05",
+      "primary": {
+        "alternative": "less",
+        "bootstrap_ci": {
+          "bias": -0.009876308510095466,
+          "estimate": 2.098202997843129,
+          "hi": 2.163209281141678,
+          "lo": 2.0288388627341036,
+          "mean": 2.0883266893330337,
+          "method": "bias-shifted page-block percentile bootstrap",
+          "n_boot": 1000,
+          "raw_hi": 2.1533329726315826,
+          "raw_lo": 2.018962554224008,
+          "sd": 0.03355639353398503,
+          "seed": 1,
+          "unit": "page"
+        },
+        "cohens_d": -3.6291249733903546,
+        "control_mean": 3.3972570888181104,
+        "control_min": 3.1025603129646813,
+        "control_sd": 0.35795242668686483,
+        "control_values": {
+          "arb": 3.776013542221537,
+          "deu": 3.1254614083507732,
+          "heb": 3.7999307112380256,
+          "ita": 3.1025603129646813,
+          "lat": 3.182319469315535
+        },
+        "effect_size": -331.39416772471856,
+        "generator_means": {
+          "grille_generate": 2.1433198839278167,
+          "self_citation": 2.954211931414027
+        },
+        "metric": "entropy_glyph_conditional",
+        "n_perm": 10000,
+        "nearest_generator_mean": 2.1433198839278167,
+        "null_mean": 3.5631176935717432,
+        "null_sd": 0.0044204600997851135,
+        "observed": 2.098202997843129,
+        "p_value": 9.999000099990002e-05,
+        "q_value": 0.00014998500149985002
+      },
+      "reason": "supported: conditional glyph entropy is below all balanced controls, Cohen's d <= -1.0, nearer a generator mean than the control mean, BH q < 0.05, and a replication meets its criterion",
+      "replications": {
+        "IT2a-n": {
+          "criterion_met": true,
+          "criterion_note": "nominal one-sided less p < 0.05 and observed entropy below control mean",
+          "direction": "below",
+          "null_mean": 3.558343284874269,
+          "null_sd": 0.004370640000934081,
+          "observed": 2.105041697106883,
+          "p_value": 9.999000099990002e-05,
+          "unmapped_tokens": 0
+        },
+        "RF1b-er": {
+          "criterion_met": true,
+          "criterion_note": "nominal one-sided less p < 0.05 and observed entropy below control mean",
+          "direction": "below",
+          "null_mean": 3.5594363768219197,
+          "null_sd": 0.004366257027702909,
+          "observed": 2.1031729498451,
+          "p_value": 9.999000099990002e-05,
+          "unmapped_tokens": 0
+        }
+      },
+      "sensitivity_exclude_uncertain": {
+        "direction_consistent": true,
+        "note": "descriptive only; uncertain=1 tokens excluded; status unchanged",
+        "observed": 2.0742475492268193,
+        "p_value": 9.999000099990002e-05
+      },
+      "split_checks": {
+        "dev": {
+          "direction": "below",
+          "observed": 2.135729579702922,
+          "p_value": 9.999000099990002e-05
+        },
+        "heldout_dev_direction_consistent": true
+      },
+      "status": "supported",
+      "tested": true
+    },
+    "H06": {
+      "artifact": "data/processed/phase2/hypotheses.json",
+      "id": "H06",
+      "primary": {
+        "alternative": "greater",
+        "bootstrap_ci": {
+          "bias": -0.00016142190475221946,
+          "estimate": 0.024675324675324677,
+          "hi": 0.02826371692342814,
+          "lo": 0.02105237582128497,
+          "mean": 0.024513902770572457,
+          "method": "bias-shifted page-block percentile bootstrap",
+          "n_boot": 1000,
+          "raw_hi": 0.02810229501867592,
+          "raw_lo": 0.02089095391653275,
+          "sd": 0.0017684423083674842,
+          "seed": 1,
+          "unit": "page"
+        },
+        "effect_size": 11.150243539901242,
+        "metric": "adjacent_copy_rate",
+        "n_perm": 10000,
+        "null_mean": 0.011310805194805195,
+        "null_sd": 0.0011985854329274904,
+        "observed": 0.024675324675324677,
+        "p_value": 9.999000099990002e-05,
+        "q_value": 0.00014998500149985002,
+        "side": "below",
+        "threshold": 0.3
+      },
+      "reason": "rejected: bootstrap upper bound < 0.30 on primary and a replication",
+      "replications": {
+        "IT2a-n": {
+          "bootstrap_ci": {
+            "bias": -0.00020534794509145804,
+            "estimate": 0.023893921491400814,
+            "hi": 0.02818055818413218,
+            "lo": 0.020106545270185,
+            "mean": 0.023688573546309356,
+            "method": "bias-shifted page-block percentile bootstrap",
+            "n_boot": 1000,
+            "raw_hi": 0.02797521023904072,
+            "raw_lo": 0.01990119732509354,
+            "sd": 0.001973641491946293,
+            "seed": 1,
+            "unit": "page"
+          },
+          "criterion_met": false,
+          "criterion_note": "support when rate >= 0.30 and bootstrap CI lower bound > 0.30; rejection when bootstrap CI upper bound < 0.30",
+          "direction": "below",
+          "null_mean": 0.010982591571484837,
+          "null_sd": 0.00118440645932749,
+          "observed": 0.023893921491400814,
+          "p_value": 9.999000099990002e-05,
+          "rejection_criterion_met": true,
+          "side": "below",
+          "unmapped_tokens": 0
+        },
+        "RF1b-er": {
+          "bootstrap_ci": {
+            "bias": -0.0002103878678043694,
+            "estimate": 0.023696682464454975,
+            "hi": 0.02688160007782891,
+            "lo": 0.020680897446823217,
+            "mean": 0.023486294596650605,
+            "method": "bias-shifted page-block percentile bootstrap",
+            "n_boot": 1000,
+            "raw_hi": 0.02667121221002454,
+            "raw_lo": 0.020470509579018848,
+            "sd": 0.0015908580147628683,
+            "seed": 1,
+            "unit": "page"
+          },
+          "criterion_met": false,
+          "criterion_note": "support when rate >= 0.30 and bootstrap CI lower bound > 0.30; rejection when bootstrap CI upper bound < 0.30",
+          "direction": "below",
+          "null_mean": 0.011009807793575565,
+          "null_sd": 0.0011797077665257367,
+          "observed": 0.023696682464454975,
+          "p_value": 9.999000099990002e-05,
+          "rejection_criterion_met": true,
+          "side": "below",
+          "unmapped_tokens": 0
+        }
+      },
+      "sensitivity_exclude_uncertain": {
+        "direction_consistent": true,
+        "note": "descriptive only; uncertain=1 tokens excluded; status unchanged",
+        "observed": 0.02486855193974705,
+        "p_value": 9.999000099990002e-05
+      },
+      "split_checks": {
+        "dev": {
+          "direction": "below",
+          "observed": 0.027103818158600433,
+          "p_value": 9.999000099990002e-05
+        },
+        "heldout_dev_direction_consistent": true
+      },
+      "status": "rejected",
+      "tested": true
+    },
+    "H07": {
+      "artifact": "data/processed/phase2/hypotheses.json",
+      "id": "H07",
+      "primary": {
+        "alternative": "greater",
+        "bootstrap_ci": {
+          "bias": 0.015872375565792185,
+          "estimate": 0.26543558628631586,
+          "hi": 0.3230604868037572,
+          "lo": 0.20581876227256554,
+          "mean": 0.28130796185210805,
+          "method": "bias-shifted page-block percentile bootstrap",
+          "n_boot": 1000,
+          "raw_hi": 0.3389328623695494,
+          "raw_lo": 0.22169113783835773,
+          "sd": 0.03022255416030273,
+          "seed": 1,
+          "unit": "page"
+        },
+        "effect_size": 3.799872972901069,
+        "metric": "section_word_separation",
+        "n_perm": 10000,
+        "null_mean": 0.20246540410118644,
+        "null_sd": 0.016571654535349877,
+        "observed": 0.26543558628631586,
+        "p_value": 9.999000099990002e-05,
+        "q_value": 0.00014998500149985002,
+        "secondary": {
+          "alternative": "greater",
+          "bootstrap_ci": {
+            "bias": 0.01715904894396214,
+            "estimate": 0.2658826273459176,
+            "hi": 0.3077449021893177,
+            "lo": 0.22221550221796638,
+            "mean": 0.28304167628987975,
+            "method": "bias-shifted page-block percentile bootstrap",
+            "n_boot": 1000,
+            "raw_hi": 0.32490395113327986,
+            "raw_lo": 0.23937455116192852,
+            "sd": 0.021783000368336705,
+            "seed": 1,
+            "unit": "page"
+          },
+          "effect_size": 5.343059542612149,
+          "metric": "hand_word_separation",
+          "n_perm": 10000,
+          "null_mean": 0.20340295605253095,
+          "null_sd": 0.011693613143386607,
+          "observed": 0.2658826273459176,
+          "p_value": 9.999000099990002e-05
+        }
+      },
+      "reason": "inconclusive: section/hand separation criteria and replication agreement were not jointly met",
+      "replications": {
+        "IT2a-n": {
+          "criterion_met": false,
+          "criterion_note": "section separation one-sided nominal p < 0.05 with positive observed-minus-null sign",
+          "direction": "equal",
+          "null_mean": 0.0,
+          "null_sd": 0.0,
+          "observed": 0.0,
+          "p_value": 1.0,
+          "unmapped_tokens": 0
+        },
+        "RF1b-er": {
+          "criterion_met": false,
+          "criterion_note": "section separation one-sided nominal p < 0.05 with positive observed-minus-null sign",
+          "direction": "equal",
+          "null_mean": 0.0,
+          "null_sd": 0.0,
+          "observed": 0.0,
+          "p_value": 1.0,
+          "unmapped_tokens": 0
+        }
+      },
+      "sensitivity_exclude_uncertain": {
+        "direction_consistent": true,
+        "note": "descriptive only; uncertain=1 tokens excluded; status unchanged",
+        "observed": 0.2712368359599472,
+        "p_value": 9.999000099990002e-05
+      },
+      "split_checks": {
+        "dev": {
+          "direction": "above",
+          "observed": 0.21343636943029384,
+          "p_value": 9.999000099990002e-05
+        },
+        "heldout_dev_direction_consistent": true
+      },
+      "status": "inconclusive",
+      "tested": true
+    },
+    "H08": {
+      "artifact": "data/processed/phase2/hypotheses.json",
+      "id": "H08",
+      "reason": "deferred: requires image-region labels not in frozen text corpus",
+      "status": "inconclusive",
+      "tested": false
+    }
+  },
+  "input_hashes": {
+    "IT2a-n.txt": "7f27a8b0feed8f6de0a99900df6bf912dd1d295c38e5f830bac8b41c3f536fb5",
+    "RF1b-er.txt": "eb857a1f353b18983fbc25b954e1bbce227a26d99cefabfda9206ff9b57644d2",
+    "ZL3b-n.txt": "bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc",
+    "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402",
+    "de_gsd-ud-dev.conllu": "01e8e674973592747ffe9a8c77fcf9d2f5936a8484e731ad4f76254318a8952c",
+    "he_htb-ud-test.conllu": "026fcebd2e953776fe9e954ae5506a2c9d1a7449266ce0cbe76b3297ed793ce7",
+    "it_isdt-ud-dev.conllu": "1bc7dda04c58a4d87e2e6607a0e612462b87e7da6dde56be610d3749521af744",
+    "la_proiel-ud-test.conllu": "bd3d538cf242e8940f09247fd55dc8f9417706f88c6685edd3c0873ebcea05bc"
+  },
+  "phase1_nulls_sha256": "eca16b7b6a5716a4cff4c86649711ba73b6a5fe94958fc62df600e8638170570",
+  "registration": {
+    "commit": "f4563a94c604e9116ab8d9e2e1ccc379a34527c3",
+    "file": "HYPOTHESES.md",
+    "sha256": "541fb269d4d193d5c7d9c6fc12420d6bd7b255fd37ddebc2055c69f08be9120e"
+  },
+  "schema_version": "voynich-phase2/1.0",
+  "split": {
+    "primary": {
+      "pages": {
+        "dev": 181,
+        "heldout": 46
+      },
+      "strata": {
+        "astronomical|4": {
+          "dev": 6,
+          "heldout": 2
+        },
+        "biological|2": {
+          "dev": 15,
+          "heldout": 4
+        },
+        "cosmological|1": {
+          "dev": 1,
+          "heldout": 0
+        },
+        "cosmological|2": {
+          "dev": 2,
+          "heldout": 1
+        },
+        "cosmological|4": {
+          "dev": 5,
+          "heldout": 1
+        },
+        "herbal|1": {
+          "dev": 76,
+          "heldout": 19
+        },
+        "herbal|2": {
+          "dev": 16,
+          "heldout": 4
+        },
+        "herbal|3": {
+          "dev": 6,
+          "heldout": 2
+        },
+        "herbal|5": {
+          "dev": 5,
+          "heldout": 1
+        },
+        "pharmaceutical|1": {
+          "dev": 13,
+          "heldout": 3
+        },
+        "unknown|1": {
+          "dev": 1,
+          "heldout": 0
+        },
+        "unknown|2": {
+          "dev": 3,
+          "heldout": 1
+        },
+        "unknown|3": {
+          "dev": 21,
+          "heldout": 5
+        },
+        "unknown|4": {
+          "dev": 10,
+          "heldout": 3
+        },
+        "unknown|5": {
+          "dev": 1,
+          "heldout": 0
+        }
+      },
+      "tokens": {
+        "dev": 31325,
+        "heldout": 7701
+      }
+    },
+    "replications": {
+      "IT2a-n": {
+        "dev_tokens": 30301,
+        "heldout_tokens": 7618,
+        "unmapped_tokens": 0
+      },
+      "RF1b-er": {
+        "dev_tokens": 30928,
+        "heldout_tokens": 7597,
+        "unmapped_tokens": 0
+      }
+    }
+  },
+  "summary_counts": {
+    "inconclusive": 5,
+    "rejected": 1,
+    "supported": 1,
+    "unstable": 1
+  }
+}

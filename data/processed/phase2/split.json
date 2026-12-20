@@ -1,0 +1,987 @@
+{
+  "counts": {
+    "pages": {
+      "dev": 181,
+      "heldout": 46
+    },
+    "strata": {
+      "astronomical|4": {
+        "dev": 6,
+        "heldout": 2
+      },
+      "biological|2": {
+        "dev": 15,
+        "heldout": 4
+      },
+      "cosmological|1": {
+        "dev": 1,
+        "heldout": 0
+      },
+      "cosmological|2": {
+        "dev": 2,
+        "heldout": 1
+      },
+      "cosmological|4": {
+        "dev": 5,
+        "heldout": 1
+      },
+      "herbal|1": {
+        "dev": 76,
+        "heldout": 19
+      },
+      "herbal|2": {
+        "dev": 16,
+        "heldout": 4
+      },
+      "herbal|3": {
+        "dev": 6,
+        "heldout": 2
+      },
+      "herbal|5": {
+        "dev": 5,
+        "heldout": 1
+      },
+      "pharmaceutical|1": {
+        "dev": 13,
+        "heldout": 3
+      },
+      "unknown|1": {
+        "dev": 1,
+        "heldout": 0
+      },
+      "unknown|2": {
+        "dev": 3,
+        "heldout": 1
+      },
+      "unknown|3": {
+        "dev": 21,
+        "heldout": 5
+      },
+      "unknown|4": {
+        "dev": 10,
+        "heldout": 3
+      },
+      "unknown|5": {
+        "dev": 1,
+        "heldout": 0
+      }
+    },
+    "tokens": {
+      "dev": 31325,
+      "heldout": 7701
+    }
+  },
+  "holdout_fraction": 0.2,
+  "pages": {
+    "f100r": {
+      "split": "heldout",
+      "stratum": "pharmaceutical|1"
+    },
+    "f100v": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f101r": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f101v": {
+      "split": "heldout",
+      "stratum": "pharmaceutical|1"
+    },
+    "f102r1": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f102r2": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f102v1": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f102v2": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f103r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f103v": {
+      "split": "heldout",
+      "stratum": "unknown|3"
+    },
+    "f104r": {
+      "split": "heldout",
+      "stratum": "unknown|3"
+    },
+    "f104v": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f105r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f105v": {
+      "split": "heldout",
+      "stratum": "unknown|3"
+    },
+    "f106r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f106v": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f107r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f107v": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f108r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f108v": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f10r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f10v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f111r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f111v": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f112r": {
+      "split": "heldout",
+      "stratum": "unknown|3"
+    },
+    "f112v": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f113r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f113v": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f114r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f114v": {
+      "split": "heldout",
+      "stratum": "unknown|3"
+    },
+    "f115r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f115v": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f116r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f116v": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f11r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f11v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f13r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f13v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f14r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f14v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f15r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f15v": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f16r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f16v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f17r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f17v": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f18r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f18v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f19r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f19v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f1r": {
+      "split": "dev",
+      "stratum": "unknown|1"
+    },
+    "f1v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f20r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f20v": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f21r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f21v": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f22r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f22v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f23r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f23v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f24r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f24v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f25r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f25v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f26r": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f26v": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f27r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f27v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f28r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f28v": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f29r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f29v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f2r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f2v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f30r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f30v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f31r": {
+      "split": "heldout",
+      "stratum": "herbal|2"
+    },
+    "f31v": {
+      "split": "heldout",
+      "stratum": "herbal|2"
+    },
+    "f32r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f32v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f33r": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f33v": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f34r": {
+      "split": "heldout",
+      "stratum": "herbal|2"
+    },
+    "f34v": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f35r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f35v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f36r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f36v": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f37r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f37v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f38r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f38v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f39r": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f39v": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f3r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f3v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f40r": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f40v": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f41r": {
+      "split": "dev",
+      "stratum": "herbal|5"
+    },
+    "f41v": {
+      "split": "dev",
+      "stratum": "herbal|5"
+    },
+    "f42r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f42v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f43r": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f43v": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f44r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f44v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f45r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f45v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f46r": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f46v": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f47r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f47v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f48r": {
+      "split": "heldout",
+      "stratum": "herbal|5"
+    },
+    "f48v": {
+      "split": "dev",
+      "stratum": "herbal|5"
+    },
+    "f49r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f49v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f4r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f4v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f50r": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f50v": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f51r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f51v": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f52r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f52v": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f53r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f53v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f54r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f54v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f55r": {
+      "split": "dev",
+      "stratum": "herbal|2"
+    },
+    "f55v": {
+      "split": "heldout",
+      "stratum": "herbal|2"
+    },
+    "f56r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f56v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f57r": {
+      "split": "dev",
+      "stratum": "herbal|5"
+    },
+    "f57v": {
+      "split": "dev",
+      "stratum": "cosmological|1"
+    },
+    "f58r": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f58v": {
+      "split": "dev",
+      "stratum": "unknown|3"
+    },
+    "f5r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f5v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f65r": {
+      "split": "dev",
+      "stratum": "herbal|3"
+    },
+    "f65v": {
+      "split": "dev",
+      "stratum": "herbal|3"
+    },
+    "f66r": {
+      "split": "dev",
+      "stratum": "unknown|5"
+    },
+    "f66v": {
+      "split": "dev",
+      "stratum": "herbal|5"
+    },
+    "f67r1": {
+      "split": "dev",
+      "stratum": "astronomical|4"
+    },
+    "f67r2": {
+      "split": "dev",
+      "stratum": "astronomical|4"
+    },
+    "f67v1": {
+      "split": "dev",
+      "stratum": "astronomical|4"
+    },
+    "f67v2": {
+      "split": "dev",
+      "stratum": "cosmological|4"
+    },
+    "f68r1": {
+      "split": "heldout",
+      "stratum": "astronomical|4"
+    },
+    "f68r2": {
+      "split": "dev",
+      "stratum": "astronomical|4"
+    },
+    "f68r3": {
+      "split": "dev",
+      "stratum": "astronomical|4"
+    },
+    "f68v1": {
+      "split": "heldout",
+      "stratum": "astronomical|4"
+    },
+    "f68v2": {
+      "split": "dev",
+      "stratum": "astronomical|4"
+    },
+    "f68v3": {
+      "split": "dev",
+      "stratum": "cosmological|4"
+    },
+    "f69r": {
+      "split": "heldout",
+      "stratum": "cosmological|4"
+    },
+    "f69v": {
+      "split": "dev",
+      "stratum": "cosmological|4"
+    },
+    "f6r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f6v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f70r1": {
+      "split": "dev",
+      "stratum": "cosmological|4"
+    },
+    "f70r2": {
+      "split": "dev",
+      "stratum": "cosmological|4"
+    },
+    "f70v1": {
+      "split": "heldout",
+      "stratum": "unknown|4"
+    },
+    "f70v2": {
+      "split": "heldout",
+      "stratum": "unknown|4"
+    },
+    "f71r": {
+      "split": "heldout",
+      "stratum": "unknown|4"
+    },
+    "f71v": {
+      "split": "dev",
+      "stratum": "unknown|4"
+    },
+    "f72r1": {
+      "split": "dev",
+      "stratum": "unknown|4"
+    },
+    "f72r2": {
+      "split": "dev",
+      "stratum": "unknown|4"
+    },
+    "f72r3": {
+      "split": "dev",
+      "stratum": "unknown|4"
+    },
+    "f72v1": {
+      "split": "dev",
+      "stratum": "unknown|4"
+    },
+    "f72v2": {
+      "split": "dev",
+      "stratum": "unknown|4"
+    },
+    "f72v3": {
+      "split": "dev",
+      "stratum": "unknown|4"
+    },
+    "f73r": {
+      "split": "dev",
+      "stratum": "unknown|4"
+    },
+    "f73v": {
+      "split": "dev",
+      "stratum": "unknown|4"
+    },
+    "f75r": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f75v": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f76r": {
+      "split": "heldout",
+      "stratum": "unknown|2"
+    },
+    "f76v": {
+      "split": "heldout",
+      "stratum": "biological|2"
+    },
+    "f77r": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f77v": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f78r": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f78v": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f79r": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f79v": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f7r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f7v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f80r": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f80v": {
+      "split": "heldout",
+      "stratum": "biological|2"
+    },
+    "f81r": {
+      "split": "heldout",
+      "stratum": "biological|2"
+    },
+    "f81v": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f82r": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f82v": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f83r": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f83v": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f84r": {
+      "split": "dev",
+      "stratum": "biological|2"
+    },
+    "f84v": {
+      "split": "heldout",
+      "stratum": "biological|2"
+    },
+    "f85r1": {
+      "split": "dev",
+      "stratum": "unknown|2"
+    },
+    "f85r2": {
+      "split": "dev",
+      "stratum": "cosmological|2"
+    },
+    "f86v3": {
+      "split": "heldout",
+      "stratum": "cosmological|2"
+    },
+    "f86v4": {
+      "split": "dev",
+      "stratum": "cosmological|2"
+    },
+    "f86v5": {
+      "split": "dev",
+      "stratum": "unknown|2"
+    },
+    "f86v6": {
+      "split": "dev",
+      "stratum": "unknown|2"
+    },
+    "f87r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f87v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f88r": {
+      "split": "heldout",
+      "stratum": "pharmaceutical|1"
+    },
+    "f88v": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f89r1": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f89r2": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f89v1": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f89v2": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f8r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f8v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f90r1": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f90r2": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f90v1": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f90v2": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f93r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f93v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f94r": {
+      "split": "dev",
+      "stratum": "herbal|3"
+    },
+    "f94v": {
+      "split": "heldout",
+      "stratum": "herbal|3"
+    },
+    "f95r1": {
+      "split": "dev",
+      "stratum": "herbal|3"
+    },
+    "f95r2": {
+      "split": "dev",
+      "stratum": "herbal|3"
+    },
+    "f95v1": {
+      "split": "dev",
+      "stratum": "herbal|3"
+    },
+    "f95v2": {
+      "split": "heldout",
+      "stratum": "herbal|3"
+    },
+    "f96r": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f96v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "f99r": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f99v": {
+      "split": "dev",
+      "stratum": "pharmaceutical|1"
+    },
+    "f9r": {
+      "split": "heldout",
+      "stratum": "herbal|1"
+    },
+    "f9v": {
+      "split": "dev",
+      "stratum": "herbal|1"
+    },
+    "fRos": {
+      "split": "dev",
+      "stratum": "unknown|4"
+    }
+  },
+  "schema_version": "voynich-split/1.0",
+  "seed": 1
+}

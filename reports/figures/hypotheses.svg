@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-label="Voynich Phase 2 standardized effects">
+  <rect x="0" y="0" width="720" height="360" fill="#ffffff"/>
+  <text x="96.0" y="24" font-family="sans-serif" font-size="14" fill="#111111">Voynich Lab Phase 2 — standardized effect sizes (primary held-out split)</text>
+  <line x1="390.00" y1="40.00" x2="390.00" y2="336.00" stroke="#666666" stroke-width="1"/>
+  <text x="390.00" y="352.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">0</text>
+  <text x="86.0" y="67.88" text-anchor="end" font-family="sans-serif" font-size="12" fill="#111111">H01</text>
+  <rect x="390.00" y="54.04" width="33.61" height="19.66" fill="#2b6cb0"/>
+  <text x="427.61" y="67.88" text-anchor="start" font-family="sans-serif" font-size="10" fill="#333333">37.884</text>
+  <text x="86.0" y="103.62" text-anchor="end" font-family="sans-serif" font-size="12" fill="#111111">H02</text>
+  <rect x="390.00" y="89.79" width="1.53" height="19.66" fill="#2b6cb0"/>
+  <text x="395.53" y="103.62" text-anchor="start" font-family="sans-serif" font-size="10" fill="#333333">1.724</text>
+  <text x="86.0" y="139.38" text-anchor="end" font-family="sans-serif" font-size="12" fill="#111111">H03</text>
+  <rect x="390.00" y="125.54" width="0.59" height="19.66" fill="#2b6cb0"/>
+  <text x="394.59" y="139.38" text-anchor="start" font-family="sans-serif" font-size="10" fill="#333333">0.664</text>
+  <text x="86.0" y="175.12" text-anchor="end" font-family="sans-serif" font-size="12" fill="#111111">H04</text>
+  <text x="396.00" y="175.12" font-family="sans-serif" font-size="11" fill="#555555">n/a</text>
+  <text x="86.0" y="210.88" text-anchor="end" font-family="sans-serif" font-size="12" fill="#111111">H05</text>
+  <rect x="96.00" y="197.04" width="294.00" height="19.66" fill="#c05621"/>
+  <text x="96.00" y="210.88" text-anchor="end" font-family="sans-serif" font-size="10" fill="#333333">-331.394</text>
+  <text x="86.0" y="246.62" text-anchor="end" font-family="sans-serif" font-size="12" fill="#111111">H06</text>
+  <rect x="390.00" y="232.79" width="9.89" height="19.66" fill="#2b6cb0"/>
+  <text x="403.89" y="246.62" text-anchor="start" font-family="sans-serif" font-size="10" fill="#333333">11.150</text>
+  <text x="86.0" y="282.38" text-anchor="end" font-family="sans-serif" font-size="12" fill="#111111">H07</text>
+  <rect x="390.00" y="268.54" width="3.37" height="19.66" fill="#2b6cb0"/>
+  <text x="397.37" y="282.38" text-anchor="start" font-family="sans-serif" font-size="10" fill="#333333">3.800</text>
+  <text x="86.0" y="318.12" text-anchor="end" font-family="sans-serif" font-size="12" fill="#111111">H08</text>
+  <text x="396.00" y="318.12" font-family="sans-serif" font-size="11" fill="#555555">n/a</text>
+</svg>

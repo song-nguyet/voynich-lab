@@ -80,17 +80,82 @@ and writes under `data/processed/`:
   so glyph-inventory comparisons are approximate. These separations are not
   evidence of meaning or decipherment.
 
+## Phase 2 results (pre-registered, 2026-12-19)
+
+`HYPOTHESES.md` was committed before the real-data run at
+`f4563a94c604e9116ab8d9e2e1ccc379a34527c3` (SHA-256
+`541fb269d4d193d5c7d9c6fc12420d6bd7b255fd37ddebc2055c69f08be9120e`).
+The deterministic 20% held-out split (seed 1, stratified by dominant
+section/hand) contains 46 held-out pages / 7,701 tokens and 181 development
+pages / 31,325 tokens. Replication held-out page matches contain 7,618
+(`IT2a-n`) and 7,597 (`RF1b-er`) tokens, with 0 unmapped tokens.
+
+Six primary p-values entered the Benjamini-Hochberg family at alpha 0.05.
+Primary results from `data/processed/phase2/hypotheses.json` (effect is the
+standardized effect against the permutation null; CI is the bias-shifted
+page-block bootstrap interval on the observed metric):
+
+| ID | Status | p | BH q | Std. effect | 95% CI | Replication check |
+|---|---|---|---|---|---|---|
+| H01 | inconclusive | 9.999e-05 | 1.4999e-04 | 37.8839 | [-2598.3950, 25854.5050] | both replications met; primary CI includes 0 |
+| H02 | inconclusive | 0.1105 | 0.1326 | 1.7241 | [0.0761, 0.0790] | mixed; both support criteria false |
+| H03 | unstable | 0.2386 | 0.2386 | 0.6642 | [0.0235, 0.0404] | development below vs held-out above |
+| H04 | inconclusive (deferred) | n/a | n/a | n/a | n/a | no p-value; excluded from BH |
+| H05 | supported | 9.999e-05 | 1.4999e-04 | -331.3942 | [2.0288, 2.1632] | both replications met |
+| H06 | rejected | 9.999e-05 | 1.4999e-04 | 11.1502 | [0.0211, 0.0283] | both rejection checks met (upper bound < 0.30) |
+| H07 | inconclusive | 9.999e-05 | 1.4999e-04 | 3.7999 | [0.2058, 0.3231] | held-out section separation 0 in both replications |
+| H08 | inconclusive (deferred) | n/a | n/a | n/a | n/a | no p-value; excluded from BH |
+
+Summary: supported 1 (`H05`), rejected 1 (`H06`), inconclusive 5 (`H01`,
+`H02`, `H04`, `H07`, `H08`; H04/H08 deferred), unstable 1 (`H03`).
+
+- `H05`: conditional glyph entropy 2.0982 bits vs balanced-control mean
+  3.3973 (Cohen's d -3.629), nearest generator mean 2.1433; replicated.
+- `H06`: adjacent copy rate 0.0247, bootstrap CI [0.0211, 0.0283], so the
+  upper bound is below the pre-registered 0.30 equivalence threshold on the
+  primary split and on both replications. The artifact's `criterion_met` field
+  records the support criterion (false); the separate rejection criterion is
+  true.
+- `H01`: word-pair count 6,991 vs permutation null mean 3,564.2 and both
+  replications point the same way, but the primary bootstrap CI includes 0, so
+  the pre-registered support rule is not jointly met.
+- `H02`: index of coincidence is compatible with the pooled controls, but
+  glyph entropy is below the control interval; the both-metric compatibility
+  rule is not met.
+- `H03` is `unstable` because the development direction (below) conflicts with
+  the held-out direction (above); it is not a rejection.
+- `H07`: held-out section separation 0.2654 vs permutation null mean 0.2025,
+  but both replication held-out page sets yield 0 separation; the section and
+  replication criteria are not jointly met. The hand secondary statistic is
+  p = 9.999e-05, effect 5.3431 (not in BH).
+- `H04` and `H08` were deferred before testing and have no fabricated
+  p-values.
+
+Full artifacts: [`HYPOTHESES.md`](HYPOTHESES.md) (pre-registration),
+[`LEDGER.md`](LEDGER.md), [`reports/final.md`](reports/final.md),
+[`reports/figures/hypotheses.svg`](reports/figures/hypotheses.svg), and
+[`FALSIFICATION.md`](FALSIFICATION.md). Reproduce with `./reproduce.sh` or
+`make reproduce`; the Phase 2 outputs are byte-identical on rerun with the
+same frozen inputs and seeds.
+
+These outcomes are pre-registered statistical decisions, not a decipherment.
+Control texts retain punctuation/diacritics and occasional foreign-script
+tokens, and glyph inventories differ across scripts, so control comparisons
+are approximate. No external independent reproduction or expert review exists
+yet. The Voynich ledger is separate from Neuralese `CLAIMS.md` and is never
+cross-validated with it.
+
 ## Status
 
 - Phase 1 (P0–P2): complete on real data (data freeze, reconciliation,
   descriptive baseline, null models and controls).
-- Phase 2 (P3–P5): plan at
-  `docs/superpowers/plans/2026-12-18-voynich-lab-phase2.md`; pre-registered
-  hypotheses in `HYPOTHESES.md`, P4 falsification gate in `FALSIFICATION.md`,
-  implementation through `make phase2`/`make report`/`make reproduce`
-  complete. Phase 2 results are recorded in `LEDGER.md` and
-  `reports/final.md` when run on real data; the Voynich ledger is separate
-  from Neuralese `CLAIMS.md`, and no outcome is a claim of decipherment.
+- Phase 2 (P3–P5): complete on real data; pre-registration commit
+  `f4563a94c604e9116ab8d9e2e1ccc379a34527c3`; split 46 held-out pages /
+  7,701 tokens; statuses supported 1, rejected 1, inconclusive 5 (including
+  deferred H04/H08), unstable 1. See `HYPOTHESES.md`, `LEDGER.md`,
+  `reports/final.md`, `FALSIFICATION.md`, and `reproduce.sh`. The Voynich
+  ledger is separate from Neuralese `CLAIMS.md`; no outcome is a claim of
+  decipherment.
 - No external expert review or independent reproduction yet.
 
 ## Rights
