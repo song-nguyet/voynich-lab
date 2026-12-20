@@ -71,7 +71,7 @@ Shared split for every test: deterministic 20% held-out pages (folio sides) of `
 - Empty `records` returns `{}`; summary returns zero counts; no crash.
 - Do not mutate `TokenRecord` or use global random.
 
-- [ ] **Step 1: Write failing tests in `tests/test_splits.py`**
+- [x] **Step 1: Write failing tests in `tests/test_splits.py`**
 
 Required test cases:
 - `test_split_deterministic_and_disjoint`: synthetic records on 10 pages across 2 strata; same call twice yields identical dict; every page assigned; `dev` and `heldout` disjoint and union equals page set.
@@ -81,21 +81,21 @@ Required test cases:
 - `test_manifest_roundtrip`: `write_split_manifest` creates parent dirs and writes JSON with sorted pages, `counts`, and schema; reloaded dict equals returned dict.
 - `test_empty_records`: empty input returns empty mapping and zero summary counts.
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_splits -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.splits'`.
 
-- [ ] **Step 3: Implement `scripts/splits.py`**
+- [x] **Step 3: Implement `scripts/splits.py`**
 
 Implement the interfaces exactly; use `pathlib.Path`, UTF-8, `json.dumps(..., indent=2, sort_keys=True, allow_nan=False) + "\n"`. Add module docstring explaining page = folio side and stratum = dominant section/hand.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_splits -v`
 Expected: `OK` (6 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/splits.py tests/test_splits.py
@@ -133,7 +133,7 @@ git -c user.name='Voynich Lab' -c user.email='voynich-lab@localhost' commit -m "
 - Numerical tolerances: zero variance effect size `None`; entropy computations return `0.0` for single glyph.
 - Tests must use small `n_perm` / `n_boot` (e.g., 99 / 20) except one deterministic 1000-resample multinomial test that still runs in <1s.
 
-- [ ] **Step 1: Write failing tests in `tests/test_hypothesis_stats.py`**
+- [x] **Step 1: Write failing tests in `tests/test_hypothesis_stats.py`**
 
 Required test cases:
 - `test_permutation_summary_three_alternatives`: fixed null `[0,1,2,3,4]`, observed `4`: greater p `(1+1)/6`, less p `(5+1)/6`, two-sided p computed by documented formula; `standardized_effect` equals `(4-2)/sd`.
@@ -146,21 +146,21 @@ Required test cases:
 - `test_glyph_multinomial_null_matches_metrics`: one control `{"a":1,"b":1}`, target 100, `n_resamples=500`, seed 1; lengths 500; IC values between 0 and 1; mean IC near 0.5 (for 2 equally likely glyphs, expected IC ≈ (n-1)/(2n-...)? assert `0.45 < mean < 0.55`), mean entropy near ~1 bit (assert `0.85 < mean < 1.0`); repeated call identical.
 - `test_standardized_effect_none_when_constant_null`: `null_draws=[1.0,1.0,1.0]` → `standardized_effect is None`.
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_hypothesis_stats -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.hypothesis_stats'`.
 
-- [ ] **Step 3: Implement `scripts/hypothesis_stats.py`**
+- [x] **Step 3: Implement `scripts/hypothesis_stats.py`**
 
 Use `scripts.stats.js_divergence`, `scripts.stats.shannon_entropy` helpers; implement vectorized `periodicity_score` loops over periods with `np.bincount` or `Counter` (small tests); implement permutation null generation in evaluator modules, not here. Keep everything pure and offline.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_hypothesis_stats -v`
 Expected: `OK` (9 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/hypothesis_stats.py tests/test_hypothesis_stats.py
@@ -212,7 +212,7 @@ git -c user.name='Voynich Lab' -c user.email='voynich-lab@localhost' commit -m "
 - H07 null: map records to pages, build each page's word-count vector over sorted vocabulary; permute labels among pages `n_perm` times; compute weighted JS separation from aggregated group counts; one-sided greater; hand secondary same loop with hand labels (optimize by precomputing page-word matrix). Tests use `n_perm=99`.
 - All evaluators must accept tiny synthetic datasets without division-by-zero crashes; return `None`/`0.0` appropriately and test edge cases.
 
-- [ ] **Step 1: Write failing tests in `tests/test_hypotheses.py`**
+- [x] **Step 1: Write failing tests in `tests/test_hypotheses.py`**
 
 Required test cases:
 - `test_suite_has_all_eight_ids_and_deferred` on tiny synthetic records (3 pages, sections/hands, 2 transcriptions) with `n_perm=49`, `n_boot=10`, `include_sensitivity=True`: keys exactly `H01..H08`; H04/H08 `tested is False`, `status == "inconclusive"`, reasons contain `deferred`; tested IDs have `tested is True`, required fields (`status`, `primary`, `split_checks`, `replications`, `primary["bootstrap_ci"]`, `artifact`).
@@ -225,21 +225,21 @@ Required test cases:
 - `test_effect_svg_writes_markup`: `render_effect_svg` returns string starting `<svg`, contains H01 label and `n/a` when effects missing.
 - `test_replication_unmapped_counted`: replication missing one primary page in split → `replications[name]["unmapped_tokens"] > 0` and no crash.
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_hypotheses -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.hypotheses'`.
 
-- [ ] **Step 3: Implement `scripts/hypotheses.py`**
+- [x] **Step 3: Implement `scripts/hypotheses.py`**
 
 Implement constants, evaluators, `decide_status`, `run_hypothesis_suite`, renderers. Reuse `scripts.hypothesis_stats`, `scripts.stats.benjamini_hochberg`, `scripts.compare.token_metrics`/`sample_tokens`, `scripts.splits.partition_records`. Keep functions small and pure where possible; isolate slow permutation loops in helper functions. Do not read real files inside suite; inputs are passed in.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_hypotheses -v`
 Expected: `OK` (8 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/hypotheses.py tests/test_hypotheses.py
@@ -265,28 +265,28 @@ git -c user.name='Voynich Lab' -c user.email='voynich-lab@localhost' commit -m "
 - State Phase 2 has **no candidate**; the gate is implemented in Task 5 and not invoked on a claim.
 - Include a checklist table with all 7 criteria and "required evidence" column.
 
-- [ ] **Step 1: Write failing doc tests in `tests/test_docs.py`**
+- [x] **Step 1: Write failing doc tests in `tests/test_docs.py`**
 
 Required test cases:
 - `test_hypotheses_has_all_ids_and_fields`: file exists; contains `H01` through `H08`; for H01,H02,H03,H05,H06,H07 contains each required field marker (`ID`, `Hypothesis`, `Prediction`, `Test`, `Metric`, `Threshold`, `Split`, `Decision rule`, `Date`, `Registration commit`); contains `2026-12-18`; contains `H04` and `H08` with `deferred`; mentions `10,000`, `1,000`, `Benjamini`, `separate from Neuralese`.
 - `test_falsification_has_seven_criteria_and_no_candidate`: contains criteria 1–7 keywords, `independent expert`, `no candidate`, `not`/`negative`, and checklist table rows.
 - `test_docs_do_not_claim_decipherment`: neither doc contains `"we deciphered"`, `"has been deciphered"`, `"solved the Voynich"` (case-insensitive).
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_docs -v`
 Expected: FAIL with `FileNotFoundError` / missing files.
 
-- [ ] **Step 3: Write `HYPOTHESES.md` and `FALSIFICATION.md`**
+- [x] **Step 3: Write `HYPOTHESES.md` and `FALSIFICATION.md`**
 
 Follow the rules above. Commit these files BEFORE Task 8; no test code can run real data in Tasks 1–7.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_docs -v`
 Expected: `OK` (3 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add HYPOTHESES.md FALSIFICATION.md tests/test_docs.py
@@ -310,7 +310,7 @@ Record this commit hash (`git log -1 --format=%H -- HYPOTHESES.md`) in the execu
   - `passed` is True only if all six evidence criteria pass; otherwise `verdict: "negative"`, `allowed_label: "not a decipherment"`, and note says failing any criterion forbids calling it deciphered (criterion 7).
   - Never raises on arbitrary mapping input; handle `None`, wrong types gracefully (treat as failed).
 
-- [ ] **Step 1: Write failing tests in `tests/test_falsification.py`**
+- [x] **Step 1: Write failing tests in `tests/test_falsification.py`**
 
 Required test cases:
 - `test_complete_candidate_passes`: record with all six keys `{passed: True, evidence: "..."}`, expert with reviewer/date → `passed True`, `verdict "candidate"`, `allowed_label "decipherment candidate"`, `missing []`.
@@ -318,21 +318,21 @@ Required test cases:
 - `test_expert_review_requires_reviewer_and_date`: expert evidence without reviewer/date fails; with fields passes.
 - `test_malformed_record_does_not_crash`: `{}`, `{"majority_translation": "yes"}`, and `None`-like values produce negative verdict without exception.
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_falsification -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.falsification'`.
 
-- [ ] **Step 3: Implement `scripts/falsification.py`**
+- [x] **Step 3: Implement `scripts/falsification.py`**
 
 Add module docstring mapping each key to the numbered P4 criteria and citing `FALSIFICATION.md`. Pure stdlib; deterministic.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_falsification -v`
 Expected: `OK` (4 tests).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/falsification.py tests/test_falsification.py
@@ -388,7 +388,7 @@ git -c user.name='Voynich Lab' -c user.email='voynich-lab@localhost' commit -m "
 - Deterministic ordering in JSON and summaries; include `tested` and deferred counts.
 - No `date` timestamps inside deterministic JSON (or if included use provided? Keep deterministic by excluding wall-clock time; registration date is in HYPOTHESES.md only). This allows hash reproduction.
 
-- [ ] **Step 1: Write failing tests in `tests/test_phase2.py`**
+- [x] **Step 1: Write failing tests in `tests/test_phase2.py`**
 
 Required test cases:
 - `test_registration_provenance_requires_clean_commit`: create temp dir, `git init`, write `HYPOTHESES.md`, `git add`/commit; `registration_provenance(tmp, tmp/"HYPOTHESES.md")` returns 40-char commit hex and matching `sha256_file`; modify file → raises `PreregistrationError`; untracked repo without commit → raises.
@@ -399,21 +399,21 @@ Required test cases:
 - `test_input_hashes_and_registration_fields`: result `input_hashes` contains primary/replication/control filenames with 64-hex hashes; registration has `commit` and `sha256`.
 - `test_replication_unmapped_pages_counted`: fixture replication missing a page present in primary split → result split/replications records unmapped count.
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_phase2 -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.phase2'`.
 
-- [ ] **Step 3: Implement `scripts/phase2.py` and fixture**
+- [x] **Step 3: Implement `scripts/phase2.py` and fixture**
 
 Implement interfaces and docstring schema. Use `scripts.fetch.sha256_file` (no network) and `scripts.splits.write_split_manifest`. Make CLI help clear (`Run the Voynich Lab Phase 2 hypothesis pipeline.`). Ensure error handling returns nonzero.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_phase2 -v`
 Expected: `OK` (6 tests). Tests must finish in under ~30 seconds with small `n_perm`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/phase2.py tests/test_phase2.py tests/fixtures/phase2
@@ -511,7 +511,7 @@ exec make reproduce
 (`chmod +x reproduce.sh`).
 Update `README.md` commands/status: add `make phase2`, `make report`, `make reproduce`; note Phase 2 plan/implementation, `LEDGER.md` separate from Neuralese, no decipherment promise; leave result numbers filled in Task 8 only.
 
-- [ ] **Step 1: Write failing tests in `tests/test_final_report.py`**
+- [x] **Step 1: Write failing tests in `tests/test_final_report.py`**
 
 Required test cases:
 - `test_final_report_sections_and_caveats`: create temp phase1/phase2 dirs with minimal `baseline.json` (keys `n_tokens`, `n_types`, `entropy_glyph`, `entropy_glyph_conditional`, `entropy_word`, `index_of_coincidence`, `zipf_slope`), `hypotheses.json` with all 8 statuses/artifacts/registration/input_hashes/summary_counts, `manifest.json` with 12 sources (11 ok, 1 error HTTP 403); call `render_final_markdown` → contains all eight `## ...` section headings, `H04`, `H08`, `deferred`, `no candidate`, `not a decipherment`, `10,000`, `1,000`, `Neuralese`, `LEDGER.md`, `make reproduce`, and does not contain `we deciphered` / `has been deciphered` (case-insensitive).
@@ -520,21 +520,21 @@ Required test cases:
 - `test_reproduce_package_files`: `Makefile` contains targets `phase2:`, `report:`, `reproduce:`, `$(MAKE) fetch`/`phase1`/`phase2`/`report`; `reproduce.sh` exists, executable, starts `#!/bin/sh`, contains `exec make reproduce`; `requirements.txt` contains `numpy==2.5.5`.
 - `test_makefile_targets_dry_run`: `subprocess.run(["make", "-n", "phase2"], ...)` returns 0 and output contains `scripts.phase2` with all five `--control` arguments and `--hypotheses-file HYPOTHESES.md` (no real network/run).
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `python3 -m unittest tests.test_final_report -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'scripts.final_report'` / missing files.
 
-- [ ] **Step 3: Implement `scripts/final_report.py`, `reproduce.sh`, Makefile, requirements, README updates**
+- [x] **Step 3: Implement `scripts/final_report.py`, `reproduce.sh`, Makefile, requirements, README updates**
 
 Implement report rendering and CLI; update Makefile exactly; create executable script; update README commands/status only (do not invent Phase 2 results). Ensure Makefile tabs (not spaces) for recipes.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `python3 -m unittest tests.test_final_report -v`
 Expected: `OK` (5 tests). `make -n phase2` must show the exact recipe without running it.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/final_report.py tests/test_final_report.py reproduce.sh Makefile requirements.txt README.md
@@ -553,7 +553,7 @@ git -c user.name='Voynich Lab' -c user.email='voynich-lab@localhost' commit -m "
 - `data/raw/transcriptions/{ZL3b-n,IT2a-n,RF1b-er}.txt` and `data/raw/controls/*.conllu` exist (if not, run `make fetch`; Yale HTTP 403 remains a recorded error).
 - All offline tests pass before running real data.
 
-- [ ] **Step 1: Verify preconditions and full test suite**
+- [x] **Step 1: Verify preconditions and full test suite**
 
 Run:
 ```bash
@@ -563,7 +563,7 @@ python3 -m unittest discover -s tests -v
 ```
 Expected: clean HYPOTHESES status, 40-char commit hash, all tests `OK` (count = 82 existing Phase 1 tests including the determinism regression + new Phase 2 tests; record actual count and wall time).
 
-- [ ] **Step 2: Run Phase 2 on real data**
+- [x] **Step 2: Run Phase 2 on real data**
 
 Run: `make phase2`
 Expected: exit 0; writes `data/processed/phase2/{split.json,hypotheses.json,hypotheses.md}`, `LEDGER.md`, `reports/figures/hypotheses.svg`. Record wall time (target: feasible on this CPU within a few minutes; if a default 10,000-permutation step is too slow, optimize the vectorized loop without changing definitions/thresholds/seeds—do not reduce n_perm).
@@ -586,18 +586,18 @@ PY
 ```
 Expected: schema printed; registration commit matches HYPOTHESES commit; BH ids exactly six; H04/H08 `tested False`; all tested entries have artifact; held-out ~20% pages; strict JSON loads without NaN. Check `LEDGER.md` includes separation sentence, all 8 rows, statuses; no decipherment claim; figure parses as XML/SVG.
 
-- [ ] **Step 3: Run final report and verify one-command reproduction**
+- [x] **Step 3: Run final report and verify one-command reproduction**
 
 Run: `make report`
 Expected: `reports/final.md` created; sections 1–8 present; references all hypotheses including deferred/negative; no decipherment claim.
 
 Run: `make reproduce` (network fetch + Phase 1 + Phase 2 + report; if network unavailable, run `make phase1 && make phase2 && make report` and record the network limitation). Before/after compare SHA-256 of deterministic outputs (`data/processed/phase2/hypotheses.json`, `data/processed/phase2/hypotheses.md`, `reports/final.md`, `LEDGER.md`) to confirm reproducible. Expected: identical hashes (manifest fetch timestamp may differ; raw data re-hashed). Record wall time and any mismatch.
 
-- [ ] **Step 4: Update README with actual Phase 2 status/results**
+- [x] **Step 4: Update README with actual Phase 2 status/results**
 
 Replace the Phase 2 "plan at ..." status line with implementation/result summary: registration commit, split counts, hypothesis statuses and key numbers (from `hypotheses.json`, no embellishment), link `HYPOTHESES.md`, `LEDGER.md`, `reports/final.md`, `FALSIFICATION.md`, `reproduce.sh`; repeat caveats and separate-ledger statement. Do not edit `HYPOTHESES.md` after seeing results.
 
-- [ ] **Step 5: Final verification and commits**
+- [x] **Step 5: Final verification and commits**
 
 Run:
 ```bash
