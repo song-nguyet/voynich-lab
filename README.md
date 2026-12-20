@@ -1,5 +1,9 @@
 # Voynich Lab
 
+[![Tests](https://github.com/song-nguyet/voynich-lab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/song-nguyet/voynich-lab/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Content: CC BY 4.0](https://img.shields.io/badge/Content-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
+
 Reproducible research workbench for the Voynich Manuscript (Beinecke MS 408):
 data freeze, multi-transcription reconciliation, descriptive baseline, seeded
 null models, known-language controls, and pre-registered hypothesis tests.
@@ -162,3 +166,15 @@ cross-validated with it.
 
 See `RIGHTS.md`. The manuscript images are public domain; transcriptions and
 papers retain their own terms; control corpora keep their upstream licenses.
+
+## License and citation
+
+- **Code** (scripts, tests, configuration): MIT — see `LICENSE`.
+- **Original text, reports and figures**: CC BY 4.0 — see `LICENSE-CONTENT`.
+- Third-party manuscript images, transcriptions, control corpora and papers
+  are **not** relicensed or redistributed; see `RIGHTS.md`.
+- Citation metadata is in `CITATION.cff` (version `0.2.0`). No DOI or external
+  independent reproduction exists yet.
+- CI (`.github/workflows/tests.yml`) verifies the frozen SHA-256 of
+  `HYPOTHESES.md` and runs the offline unit tests (no network, no raw data)
+  on every push and pull request.

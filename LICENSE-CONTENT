@@ -1,0 +1,55 @@
+Voynich Lab — content license notice
+====================================
+
+Copyright (c) 2026 Song Nguyệt
+
+Unless a file says otherwise, all original non-code content in this
+repository — written text, documentation, READMEs, reports, figures,
+diagrams, charts, tables, and presentation material — is licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to:
+
+  Share — copy and redistribute the material in any medium or format.
+  Adapt — remix, transform, and build upon the material for any purpose,
+          even commercially.
+
+Under the following terms:
+
+  Attribution — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made. You may do so in any
+  reasonable manner, but not in any way that suggests the licensor endorses
+  you or your use.
+
+  No additional restrictions — You may not apply legal terms or
+  technological measures that legally restrict others from doing anything
+  the license permits.
+
+Canonical license deed: https://creativecommons.org/licenses/by/4.0/
+Legal code:             https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution:
+  "Voynich Lab by Song Nguyệt (@song-nguyet), CC BY 4.0.
+   Changes: <describe changes>."
+
+Scope and exclusions
+--------------------
+
+1. Code, scripts, tests, configuration, and software in this repository are
+   licensed under the MIT License in LICENSE, not under CC BY 4.0.
+
+2. Manuscript images, transcriptions, known-language control corpora, papers,
+   and other third-party material are not relicensed by this notice and are
+   not redistributed in this repository. They remain under their own terms;
+   see RIGHTS.md. Raw downloads live in gitignored paths.
+
+3. CC BY 4.0 does not grant trademark rights, patent rights, or rights to
+   imply endorsement. The names "Voynich Lab" and the @song-nguyet identity
+   are not licensed as trademarks. The Voynich Manuscript itself is a
+   public-domain historical artifact; no claim of decipherment is made.
+
+4. If a file carries its own license header or a third-party notice, that
+   header or notice controls for that file.
+
+5. This notice is not legal advice. If you need certainty for a particular
+   reuse, consult the canonical license text linked above.

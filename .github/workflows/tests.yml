@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    name: Offline tests + pre-registration hash
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install pinned NumPy
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Verify frozen HYPOTHESES.md SHA-256
+        run: |
+          expected="541fb269d4d193d5c7d9c6fc12420d6bd7b255fd37ddebc2055c69f08be9120e"
+          actual="$(sha256sum HYPOTHESES.md | awk '{print $1}')"
+          echo "HYPOTHESES.md SHA-256: $actual"
+          test "$actual" = "$expected"
+          echo "Pre-registration hash matches the commit made before the real-data run."
+
+      - name: Run offline test suite
+        run: python -m unittest discover -s tests -v

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use Voynich Lab or its results, please cite this work below."
+type: software
+title: "Voynich Lab: reproducible workbench for Beinecke MS 408 (Phase 1-2)"
+authors:
+  - family-names: "Song"
+    given-names: "Nguyệt"
+    website: "https://song-nguyet.github.io/"
+version: "0.2.0"
+date-released: "2026-12-20"
+license: "MIT"
+repository-code: "https://github.com/song-nguyet/voynich-lab"
+keywords:
+  - voynich-manuscript
+  - reproducible-research
+  - pre-registration
+  - statistics
+  - digital-humanities
+references:
+  - type: generic
+    title: "Pre-registered Phase 2 hypotheses (HYPOTHESES.md, SHA-256 541fb269d4d193d5c7d9c6fc12420d6bd7b255fd37ddebc2055c69f08be9120e)"
+    url: "https://github.com/song-nguyet/voynich-lab/blob/main/HYPOTHESES.md"
+  - type: generic
+    title: "Phase 2 hypothesis ledger (LEDGER.md)"
+    url: "https://github.com/song-nguyet/voynich-lab/blob/main/LEDGER.md"
+  - type: generic
+    title: "Phase 2 final report"
+    url: "https://github.com/song-nguyet/voynich-lab/blob/main/reports/final.md"

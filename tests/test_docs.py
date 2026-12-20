@@ -1,12 +1,19 @@
+import hashlib
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HYPOTHESES = ROOT / "HYPOTHESES.md"
 FALSIFICATION = ROOT / "FALSIFICATION.md"
+FROZEN_PREREG_SHA256 = (
+    "541fb269d4d193d5c7d9c6fc12420d6bd7b255fd37ddebc2055c69f08be9120e"
+)
 
 
 class DocsTests(unittest.TestCase):
+    def test_hypotheses_hash_matches_frozen_preregistration(self):
+        digest = hashlib.sha256(HYPOTHESES.read_bytes()).hexdigest()
+        self.assertEqual(digest, FROZEN_PREREG_SHA256)
     def test_hypotheses_has_all_ids_and_fields(self):
         text = HYPOTHESES.read_text(encoding="utf-8")
         for number in range(1, 9):
